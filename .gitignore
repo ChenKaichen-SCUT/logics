@@ -1,0 +1,10 @@
+# Local research material and instructions
+/reference/
+/AGENTS.md
+
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
