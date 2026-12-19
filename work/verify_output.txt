@@ -1,0 +1,19 @@
+m 2 certificates 1 all labelled blocks 1
+direct comparison OK
+recovered omitted control: 2
+uncovered block: UNSAT
+m 3 certificates 10 all labelled blocks 44
+direct comparison OK
+recovered omitted control: 004
+uncovered block: UNSAT
+m 4 certificates 17 all labelled blocks 354
+direct comparison OK
+recovered omitted control: 000005
+uncovered block: UNSAT
+m 5 certificates 10 all labelled blocks 750
+recovered omitted control: 0000116144
+uncovered block: UNSAT
+m 6 certificates 9 all labelled blocks 4050
+recovered omitted control: 000071177245477
+uncovered block: UNSAT
+edits, characters and orbits verified

@@ -1,0 +1,13 @@
+m 2 all labelled in search 1 classes 1
+(D,(R,T,U),certified edits) classes {(4, (2, 0, 0), 1): 1}
+m 3 all labelled in search 44 classes 10
+(D,(R,T,U),certified edits) classes {(4, (0, 1, 0), 1): 2, (6, (0, 0, 1), 1): 1, (6, (1, 1, 0), 1): 2, (8, (2, 1, 0), 1): 5}
+m 4 all labelled in search 354 classes 17
+(D,(R,T,U),certified edits) classes {(8, (0, 2, 0), 1): 9, (8, (0, 2, 0), 2): 7, (8, (2, 1, 0), 2): 1}
+m 5 R2T labelled in search 9 classes 2
+(D,(R,T,U),certified edits) classes {(8, (2, 1, 0), 2): 2}
+m 5 TT1 labelled in search 44 classes 8
+(D,(R,T,U),certified edits) classes {(8, (0, 2, 0), 1): 3, (8, (0, 2, 0), 2): 5}
+m 6 TT0 labelled in search 405 classes 9
+(D,(R,T,U),certified edits) classes {(8, (0, 2, 0), 2): 9}
+certificates: 47

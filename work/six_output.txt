@@ -1,0 +1,11 @@
+direct comparison OK 2 2
+direct comparison OK 3 20
+direct comparison OK 4 272
+direct comparison OK 5 6505
+n=6 D<=8 labelled 187866 classes 342
+D labelled classes
+0 22566 53
+2 0 0
+4 32820 65
+6 30960 55
+8 101520 169
