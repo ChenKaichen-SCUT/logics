@@ -1,0 +1,17 @@
+2 direct found 0 multiplier 1 classes 0
+2 labelled 0 classes 0 costs {}
+3 direct found 18 multiplier 1 classes 3
+3 labelled 18 classes 3 costs {((2, 0, 1), 1): 2, ((3, 1, 0), 1): 1}
+4 direct found 384 multiplier 1 classes 16
+4 labelled 384 classes 16 costs {((0, 1, 1), 1): 3, ((1, 2, 0), 1): 12, ((1, 2, 0), 2): 1}
+5 RT+RR found 2 multiplier 60 classes 2
+5 U+RR found 2 multiplier 10 classes 1
+5 TU found 2 multiplier 30 classes 1
+5 RTT-01 found 8 multiplier 60 classes 5
+5 RTT-10 found 13 multiplier 60 classes 7
+5 RTT-12 found 0 multiplier 60 classes 0
+5 labelled 1460 classes 16 costs {((0, 1, 1), 1): 1, ((1, 2, 0), 1): 2, ((1, 2, 0), 2): 10, ((2, 0, 1), 2): 1, ((3, 1, 0), 2): 2}
+6 TU found 72 multiplier 20 classes 7
+6 RTT-01 found 90 multiplier 120 classes 18
+6 labelled 12240 classes 25 costs {((0, 1, 1), 2): 7, ((1, 2, 0), 2): 18}
+D=10 certified classes 60

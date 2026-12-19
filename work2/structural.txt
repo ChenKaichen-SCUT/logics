@@ -1,0 +1,2 @@
+D=10 witnesses checked 60 maximum structural cost and example (7, 6, '000471117245477')
+additional reproducible block samples checked 600

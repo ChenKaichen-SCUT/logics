@@ -1,0 +1,2 @@
+n 37 64 active assignments checked, lower counts by s {1: 11, 2: 9, 3: 11}
+n 42 64 active assignments checked, lower counts by s {1: 11, 2: 9, 3: 11}

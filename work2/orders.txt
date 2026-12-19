@@ -1,0 +1,4 @@
+n 2 target count 2 labelled 2 above 3 0 min D by distance upper bound {}
+n 3 target count 9 labelled 27 above 3 0 min D by distance upper bound {}
+n 4 target count 76 labelled 4096 above 3 68 min D by distance upper bound {4: 32}
+n 5 target count 1065 labelled 9765625 above 3 7914266 min D by distance upper bound {4: 26, 5: 38, 6: 44, 7: 76, 8: 100}

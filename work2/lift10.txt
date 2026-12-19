@@ -1,0 +1,4 @@
+merged 011 duplicate 1 edits [(0, 1, 1), (0, 8, 1)]
+merged 040 duplicate 0 edits [(0, 2, 0), (2, 9, 0)]
+extensions 60 orders 6 to 42
+sum [('layer', 1, (0, 2), '2'), ('layer', 6, (3, 4, 5), '021')] edits [(0, 2, 0), (3, 4, 4)]

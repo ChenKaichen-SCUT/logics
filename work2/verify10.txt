@@ -1,0 +1,14 @@
+2 labelled 0 one/two 0 0
+2 direct comparison OK
+2 control None uncovered UNSAT
+3 labelled 18 one/two 3 0
+3 direct comparison OK
+3 control 010 uncovered UNSAT
+4 labelled 384 one/two 15 1
+4 direct comparison OK
+4 control 000151 uncovered UNSAT
+5 labelled 1460 one/two 3 13
+5 control 0001111144 uncovered UNSAT
+6 labelled 12240 one/two 0 25
+6 control 000001117235355 uncovered UNSAT
+verified 14102 labelled 60 classes

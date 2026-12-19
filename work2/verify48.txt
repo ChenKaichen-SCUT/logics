@@ -1,0 +1,8 @@
+table 37 D 48 edits 13 new D 0
+four disjoint query sets OK
+SAT positive control at 13
+UNSAT at <=12, added meet requirements 6
+table 42 D 48 edits 13 new D 0
+four disjoint query sets OK
+SAT positive control at 13
+UNSAT at <=12, added meet requirements 3
