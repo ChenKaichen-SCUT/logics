@@ -1,0 +1,12 @@
+m,h 2 2 bases 1 tags 5 counts [(('<48', 'product'), 2)] first {}
+m,h 3 2 bases 66 tags 5 counts [(('48', 'product'), 61), (('<48', 'product'), 209)] first {}
+m,h 3 3 bases 23 tags 109 counts [(('48', 'product'), 448), (('<48', 'product'), 177)] first {}
+m,h 4 2 bases 4575 tags 5 counts [(('48', 'product'), 3552), (('50', 'product'), 588), (('<48', 'product'), 14157)] first {}
+m,h 4 3 bases 910 tags 109 counts [(('48', 'product'), 12892), (('50', 'product'), 144), (('<48', 'product'), 24588)] first {}
+distinct-generator total [(('48', 'product'), 16953), (('50', 'product'), 732), (('<48', 'product'), 39133)]
+four 004 (0, 1, 2, 0) [(('48', 'obstruction'), 8), (('48', 'product'), 166)] first {('48', 'obstruction'): ((0, 1, 2, 0), (768, 789504, 3840, 786432), 16, 48)}
+four 004 (0, 1, 2, 1) [(('48', 'product'), 254)] first {}
+four 004 (0, 1, 2, 2) [(('48', 'product'), 254)] first {}
+four 024 (0, 1, 2, 0) [(('48', 'product'), 88)] first {}
+four 024 (0, 1, 2, 1) [(('48', 'product'), 142)] first {}
+four 024 (0, 1, 2, 2) [(('48', 'product'), 148)] first {}

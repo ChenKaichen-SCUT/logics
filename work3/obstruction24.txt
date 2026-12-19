@@ -1,0 +1,4 @@
+n 17 D 24 kernel-preserving SAT: UNSAT
+n 19 D 24 kernel-preserving SAT: UNSAT
+n 12 D 12 kernel-preserving SAT: SAT
+n 13 D 12 kernel-preserving SAT: SAT

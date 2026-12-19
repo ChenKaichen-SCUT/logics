@@ -1,0 +1,6 @@
+# Local TeX intermediates and review renders
+/tmp/
+/paper.aux
+/paper.log
+/paper.out
+/__pycache__/

@@ -1,0 +1,8 @@
+12 ordinary 2 nodes 45
+12 kernel 5 nodes 166
+13 ordinary 4 nodes 28069
+13 kernel 5 nodes 421
+17 forced meets and projection contradiction OK
+17 ordinary 2 nodes 65
+19 forced meets and projection contradiction OK
+19 ordinary 2 nodes 73

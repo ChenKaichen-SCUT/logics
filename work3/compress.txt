@@ -1,0 +1,4 @@
+base 12 expanded 37 sub 13 trace 13 D 12 obstruction False
+base 13 expanded 41 sub 13 trace 13 D 12 obstruction False
+base 17 expanded 48 sub 19 trace 19 D 24 obstruction True
+base 19 expanded 56 sub 19 trace 19 D 24 obstruction True

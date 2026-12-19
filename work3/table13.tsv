@@ -1,0 +1,14 @@
+*	0	p	q	r	s	t	u	x	y	f	g	v	w
+0	0	0	0	0	0	0	0	0	0	0	0	0	0
+p	0	p	0	0	0	0	0	p	0	p	0	0	0
+q	0	0	q	0	0	0	0	q	0	q	0	0	0
+r	0	0	0	r	0	0	0	0	r	0	r	0	0
+s	0	0	0	0	s	0	0	0	s	0	s	0	0
+t	0	0	0	0	0	t	0	0	0	t	t	t	t
+u	0	0	0	0	0	0	u	u	u	u	u	0	0
+x	0	p	q	0	0	0	u	x	u	x	u	0	0
+y	0	0	0	r	s	0	u	u	y	u	y	0	0
+f	0	p	q	0	0	t	u	x	u	f	t	t	t
+g	0	0	0	r	s	t	u	u	y	t	g	t	t
+v	0	0	0	0	0	t	0	0	0	t	t	v	t
+w	0	0	0	0	0	t	0	0	0	t	t	t	w
