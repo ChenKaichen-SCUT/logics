@@ -1,0 +1,1264 @@
+\pdfoutput=1
+\documentclass[a4paper,UKenglish,cleveref,autoref]{lipics-v2021}
+\bibliographystyle{plainurl}
+\hideLIPIcs
+\title{Testing Identities on Finite Magmas: A Dichotomy for Linear-Regular Laws}
+\titlerunning{Testing Identities on Finite Magmas}
+% Replace the entire metadata block after confirming authorship.
+\author{Author details pending}{Affiliation and country pending}{}{}{}
+\authorrunning{Submission candidate}
+\Copyright{Author confirmation pending}
+\ccsdesc[500]{Theory of computation~Streaming, sublinear and near linear time algorithms}
+\ccsdesc[300]{Theory of computation~Finite Model Theory}
+\keywords{property testing, magma identities, query complexity, associativity, stability}
+\category{Research paper (candidate for author review)}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\YES}{\textup{\textsf{YES}}}
+\newcommand{\NO}{\textup{\textsf{NO}}}
+\newcommand{\tr}{\mathsf{Tr}}
+\newcommand{\F}{\mathbb F}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the syntax of an identity tell us whether a few table queries suffice to detect operations far from satisfying it? Consider binary operations and laws using the same variables once per side. A constant query bound at each fixed distance exists precisely for identical terms and exchanges of the two root subterms. Every other law, including associativity, requires at least logarithmically many queries at some fixed positive distance, even for adaptive randomised testers. Two four-leaf exchanges share a sharp stability exponent but have quadratic and cubic query costs in the inverse distance. Both results persist when repairs may add elements for free.
+\end{abstract}
+
+\section{Introduction}
+
+Suppose a multiplication table is too large to read. You can ask for the
+product of any two elements, and you may use an answer in your next
+question. Can you tell from the way a law is written whether a few such
+queries suffice to catch a table that needs extensive changes?
+
+For commutativity, try a random pair in both orders. If disagreements
+are rare, copying one direction over the other repairs the whole table
+at little cost. For associativity the analogous experiment uses three
+random elements and compares $(xy)z$ with $x(yz)$. Here changing the
+output of just one cell can change which cells a later multiplication
+will read. Even a proof that random triples can be misleading would
+leave the algorithmic question open. A tester might deliberately reuse
+earlier products, compare two routes to the same element, or decide
+where to look next from the labels it has seen.
+
+We give a syntactic criterion that rules out \emph{every} bounded-query
+strategy in the second example. A magma is simply a set with a total
+binary operation. An identity is \emph{linear-regular} if it uses the
+same variables once each on both sides. Linearity here refers to
+occurrences of variables. The operation can be arbitrary. For this
+fragment the following check on the two labelled term trees decides
+constant-query testability.
+\begin{enumerate}
+\item Accept if the two trees are identical.
+\item Otherwise accept exactly if the two subtrees immediately below
+the root have traded places, with every detail inside each subtree
+unchanged.
+\end{enumerate}
+For instance $(xy)(zw)=(zw)(xy)$ passes the check, whereas
+$(xy)(zw)=(wz)(xy)$ fails it. A change at a single inner node suffices
+to move a law to the negative side. In particular, detecting distance
+from the class of \emph{all semigroups} requires at least a constant
+times $\log n$ queries at a fixed positive distance, for every sufficiently
+large order $n$. We allow adaptive randomised algorithms with error on
+both sides. Even if the algorithm only has to reject tables that remain
+far when arbitrarily many new points may be added, the lower bound holds.
+
+\paragraph*{Why the shape still matters on the positive side.}
+There are two ways to quantify the difficulty of a testable law. One
+asks how the probability of a failed random substitution controls the
+fraction of entries needed for a repair. The other minimises the number
+of queries over all algorithms. The two four-variable laws
+\begin{equation}\label{eq:trees}
+  (xy)(zw)=(zw)(xy)
+  \qquad\text{and}\qquad
+  x((yz)w)=((yz)w)x
+\end{equation}
+have the same sharp exponent $1/3$ for repairs. At distance $\eta$,
+their optimal worst-order query costs are respectively
+$\Theta(\eta^{-2})$ and $\Theta(\eta^{-3})$. In the first law a useful
+intermediate observation need not itself be a counterexample.
+A tester can guess one endpoint of a comparison, then pay for finding
+a real witness only on promising trials.
+
+\paragraph*{Proof ideas.}
+Our first lower bound starts from a split of the variables that occurs
+in just one of the two trees. We encode this split in a multiplication
+table. One world evaluates every complete legal computation to a bit of
+a vector. The other flips one coordinate at the distinguished split.
+A third variable determines which coordinate is eventually read.
+For a fixed table we correlate three leaf labels so that the flip is
+always detected, yet the two addresses entering each multiplication
+are jointly uniform in their respective blocks. This makes repairs
+expensive, even though an algorithm does not have access to the
+correlated assignment.
+
+Making this into an oracle lower bound requires more than hiding the
+coordinate. Two computations can leak information simply by returning
+the same name. We give every vector many copies and assign copies by
+permutations. We first bound the cost of replacing each table by a
+process that uses fresh names. Then, along one complete trajectory of
+the unshifted process, we count the shifts that can cause a first
+visible difference. This order of conditioning is important. Earlier
+answers actually can rule out particular shifts.
+
+For finite model theory this gives a classification inside the
+universal sentences with a single binary function symbol. It also
+limits what one can gain by adding more local checks. For any fixed
+finite list of universal consequences of a law on the negative side,
+a single far table can make random substitutions fail rarely for every
+sentence on the list (Corollary~\ref{consequence}).
+
+The second lower bound, which distinguishes the two trees in
+\eqref{eq:trees}, uses a different source of hidden information. A
+sequence of successful random products must propagate a change of
+colour along a longest path. An algorithm can branch and reuse a
+product many times. We trace the possible causes of its first
+distinguishing answer backwards, conditional on exactly the random
+choices inspected in the reference world.
+
+\subsection{Relation to earlier work}
+
+\paragraph*{Logical syntax and the oracle.}
+Alon, Fischer, Krivelevich and Szegedy~\cite{afks} established a positive
+result for existential-universal graph sentences and exhibited an
+untestable universal-existential property.
+Jordan and Zeugmann~\cite[Theorem 15]{jz} proved testability for the
+relational Ramsey class with equality, using a reduction to hereditary
+properties and the work of Austin and Tao~\cite{at}.
+The exclusion of function symbols matters. A product query returns an
+element that can be used as an address. In the ternary relation
+$G_f(a,b,c)$ meaning $f(a,b)=c$, a membership query only tests a proposed
+output. Moreover, if two tables differ on $r$ entries, their graphs
+differ on $2r$ triples. In the direct dense ternary encoding the
+normalised distance is $2r/n^3$, which tends to zero even when $r/n^2$
+stays positive. Restricting the graph to an induced substructure may also
+destroy totality. These observations explain why the direct encoding
+does not transfer the relational theorem.
+
+\paragraph*{Algebraic testing.}
+Becker, Lubotzky and Mosheiff~\cite[Definitions 1.6, 1.10 and Theorem 3]{blm}
+distinguish stability under sampling and substitution from general
+testability for relations between permutations. Their characterisation
+uses local stabiliser statistics, with further group-theoretic criteria
+in~\cite{blm2}. Their oracle gives a fixed number of permutations and
+their inverses. A magma can have $n$ different rows, none invertible.
+The coincidence of stability and testability proved here has a
+syntactic explanation for a single binary operation.
+
+Goldreich and Tauber~\cite[Section 1.2 and Theorem 5.1]{gt} discuss
+semigroups as a direction for testing and prove a logarithmic lower
+bound for isomorphism-closed classes of finite groups containing all
+cyclic groups of prime order. Their lower bound uses randomly labelled
+cyclic groups of nearby orders. Its negative distribution retains a
+group on a subset $S$ of size $(1-o(1))n<n$. Assigning a fixed element
+outside $S$ to every cell outside $S^2$ gives an associative operation
+at cost at most $1-(|S|/n)^2=o(1)$. Hence this distribution cannot give
+the semigroup lower bound by using the same table.
+
+The abstract of Bshouty's report~\cite{bs} announces an adaptive
+two-sided lower bound of $\Omega(n^{1/5}+1/\eta)$ for group testing
+on infinitely many orders, using relabelled abelian groups and a
+coupling of transcripts. Its distance promise concerns groups on the
+given set. Other distinctions in testing groups include access to the
+underlying set~\cite{expo} and the cost of insertions and deletions
+when orders differ~\cite{lg}. We keep the names known throughout, and
+our second distance charges only for old input pairs.
+
+\paragraph*{Verification and repair.}
+Rajagopalan and Schulman~\cite{rs} study exact verification, including
+read-once identities. Their randomised associativity verification
+takes $O(n^2\log(1/\delta))$ time for error probability $\delta$.
+Exact verification must detect even isolated failures. The quantum
+semigroup problem of D\"orn and Thierauf~\cite{dt} also has a different
+oracle and promise. For associativity the unnormalised repair cost on
+the original set is the classical semigroup distance, discussed for
+example in~\cite[Section 2.1]{kt}. Partial associativity with separate
+injectivity and approximate representations in metric groups
+\cite{gl}, and agreement under injections into groups~\cite{green},
+involve different hypotheses or targets.
+
+The Equational Theories Project~\cite[Section 14, question (8)]{etp}
+asks about perturbing finite magmas that nearly satisfy a law. We
+address this aspect for the fragment above. The same question also
+asks about perturbations that preserve an already exact law, a separate
+issue. The testing problem here asks how much a general algorithm can
+learn about the cost of a repair.
+
+\paragraph*{Adaptivity and sampling.}
+Canonne and Gur~\cite[Theorem 1.2]{cg} already obtain a constant
+versus square-root separation for suitable round budgets in bounded-degree
+graphs. We give such a separation for a single three-variable law in
+the table model. Our faster test for the balanced tree uses the
+Bernoulli race of Dughmi, Hartline, Kleinberg and Niazadeh
+\cite[Algorithm 1]{dh}. The key is arranging two preliminary checks
+so that their probabilities pay for the expected running time of the
+race, while a winning outcome supplies an actual assignment.
+%
+\section{Laws, repairs and tests}\label{model}
+
+A term is a rooted ordered full binary tree with variables at its leaves.
+We write $UV$ for a node with children $U,V$, $|U|$ for the number of
+leaves, and $h(U)$ for the height in edges. A variable has height zero.
+Fix a linear-regular identity $E:L=R$ on $k$ variables. A
+\emph{root exchange} has the form $PQ=QP$, with exactly the same
+ordered, labelled subterms $P,Q$ on the two sides. For $k=1$ the law is
+trivial, and for $k=2$ the only other possibility is commutativity.
+
+\paragraph*{Distances.}
+The input is a function $f:A^2\to A$ on $A=[n]=\{1,\ldots,n\}$,
+$n\ge 1$. Products are evaluated using $f$ unless otherwise specified.
+We impose no algebraic conditions. An exact table satisfies the identity
+on all assignments, including those that identify variables.
+For a finite exact table $g:B^2\to B$ and injection $\iota:A\to B$ put
+\begin{equation}
+ F(g,\iota)=\{(a,b)\in A^2:g(\iota a,\iota b)\ne\iota f(a,b)\}.
+\end{equation}
+Write $d_E$ for the minimum of $|F(g,\iota)|/n^2$ on the original set
+with the identity injection and $d_E^+$ for the minimum over all such
+$B,g,\iota$. Both charge for ordered cells, including the diagonal.
+The latter permits arbitrary new elements, charging nothing for pairs
+involving them. The minima exist, since constant products work for
+$k\ge2$ and costs are multiples of $1/n^2$. Clearly $d_E^+\le d_E$.
+At cost zero the image is a subalgebra on which term evaluation agrees
+with the original one via $\iota$. Thus either distance vanishes
+exactly on the exact inputs.
+
+\paragraph*{Queries.}
+The algorithm knows $E,n$, all names in $A$ and a threshold
+$0<\eta\le1$. It may compute freely. One query at $(a,b)$ returns the
+full name $f(a,b)$. A strategy may randomise, reuse answers, branch on
+any information obtained and stop early. A nonadaptive strategy fixes
+its list of addresses before seeing answers. For $\Delta=d,d^+$ let
+$Q_E^\Delta(n,\eta)$ be the least worst-case number of queries, over
+inputs and random tapes, sufficient to accept each exact input with
+probability at least $2/3$ and reject each input with
+$\Delta_E(f)\ge\eta$ with probability at least $2/3$. There is no
+requirement in between. We write $Q_E$ for either complexity and
+$Q_E^*(\eta)=\sup_{n\ge1} Q_E(n,\eta)$ for the corresponding supremum.
+Testability means $Q_E^*(\eta)<\infty$ for every fixed $\eta$.
+Our upper bounds handle $d$-far tables and our lower bounds use
+$d^+$-far tables, so both apply to each complexity.
+
+\begin{theorem}[Dichotomy]\label{dichotomy}
+For either distance a fixed linear-regular law is testable if and only
+if $L=R$ syntactically or the law is a root exchange. In those cases
+one-sided tests suffice. In every other case, putting
+$b=2^k-2$ and $\eta_E=1/(8b^2)$, there are $c_E>0$ and $n_0(E)$ with
+\begin{equation}
+ Q_E(n,\eta_E)\ \ge\ c_E\log n \qquad(n\ge n_0(E)).
+\end{equation}
+\end{theorem}
+\begin{corollary}\label{assoc}
+Testing whether a table is a semigroup requires $\Omega(\log n)$
+queries at distance $1/288$ for all sufficiently large $n$.
+\end{corollary}
+Indeed, associativity is outside the two testable cases and $b=6$.
+The bound extends to smaller positive thresholds by inclusion of
+promises. We do not determine the optimal query cost for associativity.
+
+\paragraph*{Stability.}
+Write $\ep_E(f)$ for the failure probability of $E$ on independent
+uniform variables sampled with replacement. Stability for $\Delta$ means
+that for each $\eta>0$ there is a $\delta>0$ independent of $n$ such
+that $\ep_E(f)<\delta$ implies $\Delta_E(f)<\eta$. Stability implies
+testability. On a far table, $\lceil\log(3)/\delta\rceil$ independent
+evaluations miss all failures with probability at most $1/3$, and each
+costs at most $2(k-1)$ queries. Here and below $\log$ without a base
+denotes the natural logarithm.
+
+\begin{theorem}\label{stability}
+Within this fragment stability coincides with testability for either
+distance. For every root exchange,
+\begin{equation}
+ d_E^+(f)\le d_E(f)\le 2k\,\ep_E(f)^{1/(k-1)}.
+\end{equation}
+No larger power works uniformly, even for $d_E^+$ and a constant
+depending on the law.
+\end{theorem}
+
+Section~\ref{negative} proves the hard direction of
+Theorem~\ref{dichotomy}. It also rules out stability by the implication
+just proved. Section~\ref{positive} establishes the repair inequality
+and sharpness. This completes both theorems, since identical terms
+need no queries. Sections~\ref{algorithm} and~\ref{random} compare the
+optimal query costs of root exchanges. For $T=PQ$ we prove
+\begin{equation}
+ Q_E^*(\eta)=\Omega_E(\eta^{-h(T)})\quad\text{and}\quad
+ Q_E^*(\eta)=O_E(\eta^{-\max(|P|,|Q|)}) \qquad(\eta\downarrow0),
+\end{equation}
+with a refinement of the upper bound in Section~\ref{further}.
+The two bounds already match on both trees in~\eqref{eq:trees}.
+%
+\section{A hidden coordinate for every other law}\label{negative}
+
+Fix $E$ outside the two testable cases. We construct two distributions
+of tables, called \YES{} and \NO. A correlated substitution witnesses
+large distance in every \NO{} table. To see why these witnesses are
+difficult to find, we will compare entire oracle interactions.
+
+\subsection{A split that can be marked}
+
+\begin{lemma}\label{split}
+Some non-root internal node of $L$ has an ordered pair $(P_0,Q_0)$ of
+child variable sets that occurs at no node of $R$.
+\end{lemma}
+\begin{proof}
+Record all such pairs except the root pair. There are $k-2$ distinct
+records in each tree. Their unions, together with all singletons, are
+the leaf sets of all proper subtrees. They are nested or disjoint, so
+inclusion recovers the parent relation after adjoining the full set.
+Each non-singleton proper set has a record specifying the order of
+its two children. The only ambiguity is the order of the two maximal
+proper sets at the root. Equal records would give one of the two
+excluded cases. A missing pair cannot be the root pair of $R$ since
+its union is proper.
+\end{proof}
+
+Use a copy $K$ of the variable set as a set of roles. We identify the
+sets in the lemma with sets of roles. Choose
+$x\in P_0$, $y\in Q_0$, $z\in K\setminus(P_0\cup Q_0)$, in particular
+$k\ge3$. Give the roles a total priority order beginning with $x,z,y$.
+A role describes an element. A variable can be assigned an element
+with any roles or with none.
+
+\subsection{The table and its names}
+
+Take integers $m,C\ge1$ and put $I=\mathbb Z/m\mathbb Z$, $N=m2^m$.
+There are $b$ types, one for each nonempty proper subset $S$ of $K$.
+An ordinary element has coordinates
+\begin{equation}
+ (S,i,a,c),\quad i\in I,\quad a\in\F_2^I,\quad c\in[C].
+\end{equation}
+We call $i$ the scalar, $a$ the vector and $c$ the copy. Each type
+has $NC$ elements. The block of names for each $(S,i)$ can be public.
+Within each block an independent uniform bijection assigns the names
+to the $2^m C$ slots $(a,c)$. There are also three distinct public
+elements $0,t_0,t_1$ and $n-bNC-3\ge0$ public padding elements. Choose
+$H$ uniformly in $I$, independently of all bijections. Only \NO{}
+will use $H$.
+
+Define each ordered product by the following rules.
+\begin{enumerate}
+\item If either input is special (zero, a terminal $t_0,t_1$, or
+padding), or if the ordinary types intersect, return $0$.
+\item For disjoint types $A_1,A_2$ in input order, the input containing
+the first role of $A_1\cup A_2$ in priority order leads. Take its
+scalar $i$ and vector $a$. Write $s$ for the other scalar. Apply the
+following changes to $a$, with $e_v$ denoting the vector supported
+on coordinate $v$ with value one there.
+\begin{itemize}
+\item In \NO{} only, if $(A_1,A_2)=(P_0,Q_0)$, replace $a$ by
+$a+e_{i+s+H}$. We call this the mark.
+\item In both worlds, if $x,z$ belong to different inputs, rotate by
+$s$, replacing $a$ by the vector with coordinates $a_{u+s}$ for $u\in I$.
+\end{itemize}
+The mark excludes $z$, so these rules never act together.
+\item If $A_1\cup A_2=K$, return $t_{a_0}$, using the resulting vector.
+Otherwise return the ordinary element of type $A_1\cup A_2$, scalar
+$i$, resulting vector $a$ and copy specified below.
+\end{enumerate}
+For each key consisting of the \emph{entire} left input and the right
+type, scalar and vector, choose an independent uniform permutation of
+$[C]$, independently of all other randomness. Apply it to the right
+copy to obtain the output copy. Table lookups use the names assigned
+by the block bijections. The permutation rule will have two separate
+uses. It preserves uniformity in a fixed table and makes a fresh
+address use a fresh argument of a permutation in a random table.
+
+\begin{lemma}
+Every \YES{} table satisfies $E$.
+\end{lemma}
+\begin{proof}
+In a nonzero complete evaluation no proper subterm can be zero or a
+terminal, and all leaves must be ordinary. Induction up the tree gives
+$k$ pairwise disjoint nonempty leaf types. These must be all the
+singletons, once each. Conversely, any such permutation makes both
+evaluations legal all the way to the root. Thus both sides vanish on
+all other assignments, including repeated elements and instances of
+premature termination.
+
+In a legal evaluation the vector of the leaf with role $x$ reaches
+the root. It rotates exactly once, where the paths from $x$ and $z$
+first meet. In the child containing $z$ but missing $x$, role $z$
+has priority, so its scalar $j$ causes the rotation. Both terms
+return the terminal selected by coordinate $j$ of the original
+$x$-vector. This holds for every permutation of roles among the
+variables.
+\end{proof}
+%
+\subsection{A witness distribution inside a fixed table}
+
+\begin{lemma}\label{witness}
+Fix any \NO{} table, including $H$, all bijections and all permutations.
+There is a distribution on failing assignments such that at any given
+internal node of either tree the two inputs are jointly uniform on
+the product of their prescribed types.
+\end{lemma}
+\begin{proof}
+Give each variable its own singleton role. Choose the scalars $i,s$
+of $x,y$ independently and uniformly and give $z$ scalar
+\begin{equation}\label{eq:shift}
+ j=i+s+H .
+\end{equation}
+Choose all remaining scalars, all leaf vectors and all copies
+independently and uniformly, independently of $i,s$. At the marked
+node the two leaders are $x,y$, because $z$ is absent. The mark on
+the left flips coordinate $j$ before the rotation. The right has no
+mark. The terminals therefore differ for every sample.
+
+Consider the two children of any internal node, including the root.
+Their leaders are distinct leaves determined by the types. Any two
+of $i,s,j$ are independent uniforms, since fixing two determines
+the third with a unique choice of the original pair. The other scalars were chosen independently. These pairwise
+statements suffice for the two scalars at the node.
+
+Condition on all leaf scalars. Each child vector is obtained from
+its own leader's vector by a fixed coordinate permutation and a fixed
+translation. The two are independent uniforms. Condition further on all
+leaf vectors. The copy of each child depends only on the leaf copies
+below that child. Inductively each such copy is uniform. Indeed, at an
+ordinary product the left and right subtrees have independent copy
+randomness, and after fixing the entire left input the right copy is
+still uniform. Its permutation is now fixed and preserves uniformity.
+Thus the two child copies are jointly uniform under this conditioning,
+even though the table is fixed throughout. Removing the conditions in
+reverse order gives probability
+$m^{-2}2^{-2m}C^{-2}=(NC)^{-2}$ for each allowed ordered address.
+\end{proof}
+
+\begin{lemma}\label{far}
+Every \NO{} table has $d_E^+\ge (NC)^2/(2n^2)$, hence
+$d_E^+\ge\eta_E$ if $bNC+3\le n\le 2bNC$.
+\end{lemma}
+\begin{proof}
+An ordered pair of types occurs at most once per tree, since its union
+identifies the node. By Lemma~\ref{witness} a given old cell is read
+by either evaluation with probability at most $2/(NC)^2$ in total.
+For any exact target and injection, every sample must read a cell in
+$F(g,\iota)$. Otherwise, induction on the two computations reproduces
+every old value under the injection, including the distinct final
+terminals. The union bound gives $1\le 2|F(g,\iota)|/(NC)^2$.
+This argument needs neither independence between nodes nor any
+restriction on new outputs.
+\end{proof}
+
+\begin{example}[Associativity]
+For $(xy)z=x(yz)$ the mark is $(\{x\},\{y\})$. Take $m=5$, $H=2$,
+$i=4$ and $s=2$, so $j=3$. With $x$-vector $(1,0,0,1,0)$ indexed
+from zero, the product $xy$ changes bit $3$ from one to zero.
+Multiplying by $z$ rotates by three and returns $t_0$. On the other
+side $yz$ inherits scalar three from $z$, so $x(yz)$ reads the
+original one and returns $t_1$. Preserving $(x,y),(xy,z),(y,z)$
+and $(x,yz)$, here written using the assigned elements, preserves the
+conflict. Varying the assignment as in Lemma~\ref{witness} distributes
+this obligation over the table. The tester knows which blocks are
+which, but it lacks the shift in~\eqref{eq:shift}.
+\end{example}
+
+\subsection{Real answers and fresh names}\label{coupling}
+
+Fix an arbitrary strategy of cost at most $q$ and fix its random tape.
+It may know the construction and all public blocks. Its transcript
+$\tr$ records ordered questions, complete answers, stopping time and
+decision. Extend the decision rule arbitrarily up to depth $q$ on
+histories outside its usual domain. This lets us run it on artificial
+answers. We use total variation distance $\TV$, the maximum difference
+in probability of an event in absolute value. Any coupling bounds this
+distance by the probability of different transcripts.
+
+The analyst also keeps a private record. In the real experiment it
+contains $H$, both directions of each exposed partial block bijection,
+all exposed argument-image pairs for each permutation key, and an
+ordered-cell cache. In every experiment consult the cache first.
+On a new question process the two inputs in order. A name seen before,
+including an earlier output or the first input just processed, always
+keeps its data. Call a previously unseen ordinary name introduced by
+the strategy an \emph{external} name.
+%
+\paragraph*{Real experiment.}
+Assign an external name a uniform unused slot in its block. Compute
+the product by the table rules. A new ordinary output uses a fresh
+permutation argument for its key. Indeed, reusing both key and argument
+would repeat every coordinate of both inputs. Injectivity of the names
+would then give a cache hit. Draw a uniform unused image for the key
+and record it. If the resulting slot already has a name, return that
+name. Otherwise draw a uniform unseen name in its block and record
+the correspondence. Cache the answer in all cases.
+
+This is exact deferred sampling. Given a real private record and the
+fixed strategy, every completion of the partial bijections and
+permutations produces the same history up to that point. This follows
+inductively since all data used for any earlier answer have been
+recorded, and the next address is determined by the preceding answers.
+Conversely a completion giving that record must agree with all its
+entries. The original uniform choices therefore admit independent
+uniform completions on their remaining domains. This argument conditions
+on the private record, which is never given to the strategy.
+
+\paragraph*{Ideal experiment.}
+Give each external name an independent uniform slot in its whole block.
+Compute zero, terminals and ordinary output types, scalars and vectors
+as before. For a new ordinary answer take an independent uniform copy
+in $[C]$ and a uniform unseen name in the output block, even if the slot
+has already occurred. Keep the data indexed by name, with no inverse
+requirement. Cache the answer. Different names can now have identical
+internal data. At most $3q$ ordinary names are ever used, so $3q<C$
+suffices for all these choices.
+
+\begin{lemma}\label{defer}
+For $3q<C$, in each world separately the real and ideal transcript
+distributions have total variation distance at most $10q^2/C$.
+\end{lemma}
+\begin{proof}
+Start with the same shift. Couple the conditional steps until the
+first of the conflicts below. Thereafter finish the current question
+and the two runs by their respective rules, retaining every choice
+already made.
+\begin{enumerate}
+\item Propose the ideal external slot to both. If it is occupied,
+declare a conflict and redraw for the real side uniformly among free
+slots. Each of at most two proposals per question conflicts with
+probability at most $3q/(2^m C)$.
+\item For an ordinary answer propose the ideal copy as the permutation
+image. If already used for this key, declare a conflict and redraw for
+the real side uniformly from unused images. There are at most $q$
+forbidden images, giving risk at most $q/C$.
+\item If the proposed image is legal but the output slot has a name,
+declare a conflict. The real side \emph{returns the old name}.
+The ideal side still chooses a fresh name. Before drawing the proposal,
+the probability of this joint event is at most $3q/C$, since the
+output vector is fixed and at most $3q$ copies can hit named slots.
+\item If a new name is needed on both sides without a conflict,
+choose it jointly. All other steps agree until a conflict.
+\end{enumerate}
+
+To check the marginals, given the joint past use fresh randomness at
+each step. When $l$ out of $D$ proposals are legal, uniform proposal
+and redraw on illegality gives each legal real value probability
+$1/D+(1-l/D)/l=1/l$. This applies only to the first two steps.
+An image redrawn in step two may itself yield a named slot, in which
+case the real process again returns the old name. Step three bounds
+the risk of a first conflict on a legal proposal, without conditioning
+the proposal on legality. Thus each transition has the required
+marginals given the joint past, including after a conflict. Induction
+gives the correct two experiments. Summing the conditional risks up
+to the first conflict gives
+\begin{equation}
+ q\left(\frac{6q}{2^m C}+\frac qC+\frac{3q}C\right)
+ \le 10q^2/C .
+\end{equation}
+\end{proof}
+
+The distinction between a forbidden image and an old name is
+observable. Ask for a product at the mark and its reverse. In \YES{}
+the vector and scalar agree in both outputs and the two independent
+permutation keys give the same copy with probability $1/C$. In \NO{}
+the vectors differ. With just one copy these two questions perfectly
+distinguish the distributions. The next comparison will take place
+only after accounting for this source of information.
+
+\subsection{The first visible difference}
+
+\begin{lemma}\label{ideal}
+For $3q<C$, the ideal \YES{} and \NO{} transcript distributions have
+total variation distance at most $q/m$.
+\end{lemma}
+\begin{proof}
+Run ideal \YES{} with independent random choices indexed by question
+and substep, then draw an independent uniform $H$. Run ideal \NO{}
+with the same choices until the first different public answer. Share
+the slots of external names, copies of ordinary outputs and ranks
+for sampling unseen names. After divergence use fresh independent
+randomness for \NO. Viewed in chronological order, each shared choice
+is independent of the joint past when taken, and the decision to switch
+to fresh choices uses only the past. This verifies the marginals.
+
+Now fix the complete ideal \YES{} trajectory, including its private
+choices. We count the shifts that could cause a first difference
+anywhere along this fixed trajectory. No assertion about the posterior
+law of $H$ in an ongoing \NO{} interaction is needed.
+%
+For every ordinary name seen along the trajectory record either an
+empty annotation or an offset $d\in I$. Inductively, for every shift
+still agreeing on the public prefix, its type, scalar and copy agree
+in both runs. Its vectors agree for an empty annotation and differ by
+$e_{H+d}$ otherwise. An offset requires the type to contain
+$P_0\cup Q_0$. The annotations depend only on the fixed trajectory.
+Indeed, the following rules propagate them.
+\begin{itemize}
+\item External names start empty. Special inputs and overlapping types
+give zero on both sides.
+\item At the mark neither child can contain the whole marked set.
+Both annotations are empty, and the output has offset $i+s$.
+\item In any other legal product at most one input can carry an offset,
+since both such inputs would contain $x$. If present, that input
+leads, again because it contains $x$. Its offset passes unchanged
+unless there is a rotation by $s$, in which case the offset becomes
+$d-s$. With two empty annotations the vectors still agree.
+\end{itemize}
+The output block is the same in both runs, and an ordinary output
+receives the same fresh name. Even if two paths reach the same slot,
+distinct new questions still receive fresh names. Reusing an answer
+as input preserves its annotation, and repeating a question gives the
+cached answer. In particular a repeated question cannot produce the
+first difference.
+
+For a new terminal question apply the rules up to the final bit read.
+An empty annotation gives the same bit. An offset $d$ after any
+rotation gives a different bit only for $H=-d$. Thus each question
+on the fixed trajectory contributes at most one shift that can
+cause a first divergence. Decisions to branch or stop agree while
+answers agree. The union of the exceptional shifts has size at most
+$q$, proving the bound by independence of $H$ from this trajectory.
+\end{proof}
+
+\paragraph*{Why conditioning on the wrong history fails.}
+Take the forward and reversed marked products with scalars $i,s$ as
+above. Multiply each on the right by the same element of complementary
+type and scalar $j$. Their terminal bits in \NO{} differ precisely
+when $H=j-i-s$. A miss rules out that shift. Even a strategy that
+uses only these equality tests and tries distinct candidates has
+conditional success probability $1/(m-t)$ on the next candidate after
+$t$ misses. The proof counts all possible first differences along
+one independent path. It does not assign probability $1/m$ to each
+next test conditional on what the strategy has learnt.
+
+\subsection{Quantifiers and consequences}
+
+\begin{proposition}\label{lower}
+The negative assertion in Theorem~\ref{dichotomy} holds for randomised
+adaptive strategies with two-sided error.
+\end{proposition}
+\begin{proof}
+By the triangle inequality and Lemmas~\ref{defer} and~\ref{ideal},
+whenever $3q<C$ the real transcript laws satisfy
+\begin{equation}\label{eq:tv}
+ \TV(\tr_{\YES},\tr_{\NO})\le q/m+20q^2/C .
+\end{equation}
+This was proved for every fixed strategy tape. Mixing with a common
+tape preserves the bound, even if the tape is included in the record.
+Given $n$, set
+\begin{equation}
+ m=\lfloor(\log_2 n)/2\rfloor,\qquad
+ C=\lfloor(n-3)/(bN)\rfloor .
+\end{equation}
+Then $bN=O_E(\sqrt n\log n)$ and $n-3-bN<bNC\le n-3$.
+Consequently $bNC+3\le n\le2bNC$ eventually and $C/m^2\to\infty$.
+For every sufficiently large $n$ and $q\le m/10$ we have $3q<C$ and
+the right side of~\eqref{eq:tv} is at most $1/10+o(1)<1/3$.
+Yet every \YES{} table is exact and every \NO{} table is far by
+Lemma~\ref{far}. For a successful tester the mean acceptance probability is at least
+$2/3$ on the former distribution and at most $1/3$ on the latter.
+Their difference contradicts~\eqref{eq:tv}.
+\end{proof}
+
+\begin{corollary}\label{consequence}
+Fix a law $E$ on the negative side. Let $\Gamma$ be a fixed finite
+set of universal sentences in this binary operation and equality,
+with quantifier-free matrices, true in all finite models of $E$.
+For each sufficiently large $n$ there is one table with
+$d_E^+\ge\eta_E$ on which each matrix has failure probability
+$O_{E,\Gamma}(1/\log n)$ under uniform random substitution.
+\end{corollary}
+\begin{proof}
+Sample one assignment for each sentence and reject if any matrix fails.
+This uses a bounded number of queries and never rejects in \YES.
+By~\eqref{eq:tv} the average rejection probability in \NO{} has the
+claimed bound. Take a table with rejection probability at most that
+average. Each individual failure event implies rejection.
+\end{proof}
+%
+\section{From failed substitutions to repairs}\label{positive}
+
+Consider a root exchange $E:PQ=QP$. The variables of the two children
+are disjoint. Hence their values can be realised simultaneously whenever
+each can be realised separately. Under random substitution they are
+independent. Both facts also hold at every internal node of $T=PQ$.
+
+\begin{proposition}\label{repair}
+For $k=|T|\ge2$, every table has $d_E\le 2k\ep_E^{1/(k-1)}$.
+\end{proposition}
+\begin{proof}
+Let $D=n^k\ep_E$ count failing assignments. The case $D=0$ is immediate.
+Put $t=\ep_E^{1/(k-1)}$. Call a pair bad if its products in the two
+orders are unequal.
+
+\proofsubparagraph*{Few failures, $0<D<n$.}
+All proper subterms share a possible value. Let $H$ be their maximum
+height. Start at any $a_0\in A$ and put $a_{j+1}=f(a_j,a_j)$. For
+each such term separately, give a leaf at depth $i$ within it value
+$a_{H-i}$. Every node at depth $j$ then has value $a_{H-j}$, so the
+root has value $a_H$.
+
+In the product of the old images of $P$ and $Q$ there are at most $D$
+bad ordered pairs, since each accounts for a disjoint nonempty set
+of failures. Change all of them and their transposes to $a_H$.
+Inductively every new subterm value below the root belongs to its old
+image. On a changed cell this follows from the common value, and on
+an unchanged cell the two child values can be attained together in
+the old table. The root comparison now succeeds, since the set of
+overwritten cells is symmetric. The cost is at most $2D/n^2\le 2t$,
+where the last inequality follows from $(D/n)^{k-2}\le1$.
+
+\proofsubparagraph*{Many failures, $D\ge n$.}
+Now $t\ge1/n$. Write $\mu_W$ for the old distribution of the value
+of a subterm $W$. For each proper subterm define
+\begin{equation}
+ F_W=\{a:\mu_W(a)\ge t^{|W|-1}/n\}.
+\end{equation}
+This gives $A$ at a leaf. At each proper internal node $W=UV$ mark
+the cells of $F_U\times F_V$ with output outside $F_W$. The latter
+outputs have total probability at most $t^{|W|-1}$, while each cell
+in the rectangle has probability at least $t^{|W|-2}/n^2$. There are
+at most $tn^2$ marks at the node. At the root mark bad cells in
+$F_P\times F_Q$. Their number is at most
+$\ep_E n^2/t^{k-2}=tn^2$.
+
+Choose $o\in A$. Overwrite all marks, their transposes and the row
+and column of $o$ by $o$ in one operation. Every proper subterm now
+takes values in its indicated set or returns $o$. Indeed an input $o$
+or an overwritten cell gives $o$, and every remaining eligible cell
+leads into the set of its parent. At the root either both directions
+were overwritten, or the old products agree. This argument allows
+the same cell to be used at several nodes. The cost is at most
+$2(k-1)t+2/n\le2kt$.
+\end{proof}
+
+\begin{proposition}\label{sharp}
+The power in Proposition~\ref{repair} is optimal for both distances.
+\end{proposition}
+\begin{proof}
+Take $\ell$ disjoint two-element blocks and a zero, so $n=2\ell+1$.
+Use left projection within a block and zero everywhere else.
+A term with at least two leaves is nonzero precisely when all its leaves are in a
+single block, in which case it returns its leftmost leaf. Thus there
+are exactly $\ell 2^{k-1}$ failures, obtained by choosing distinct
+values for the two leading leaves within one block and assigning the
+other leaves freely there.
+
+In each block $\{a,b\}$ force $P$ to yield $a$ and $Q$ to yield $b$.
+To force a product to yield $a$, force its children to yield $a,b$ in
+order, and reverse the order to obtain $b$. At leaves just assign the
+required values. This recursion reads only $(a,b)$ and $(b,a)$, and
+both root comparisons together witness failure. Even an injection into
+a larger exact table must lose one of these two cells in each block.
+Conversely copying one direction to the other in each block makes the
+whole table commutative. Hence $d_E^+=d_E=\ell/n^2$, whereas
+$\ep_E=\Theta_E(n^{1-k})$. Letting $\ell$ grow proves the claim.
+\end{proof}
+
+\begin{example}[Outside the fragment]\label{outside}
+The laws $xy=x$ and $x(yz)=x$ define the same exact tables.
+The second gives $y(uv)=y$, whence $xy=x(y(uv))=x$. The converse
+is immediate. Sampling entries tests left projection and its failure
+rate equals its distance. But choose $0\in A$ and let $f(x,0)=x$,
+with every other entry zero. The nested law fails exactly for
+$x,y\ne0$, $z=0$, with probability $(n-1)^2/n^3$. Both distances to
+left projection are $(n-1)^2/n^2$, since every exact extension must
+also project. Thus exact equivalence preserves the testing problem
+while stability can depend on the written law.
+\end{example}
+%
+\section{Testing a root exchange by sampling one child}\label{algorithm}
+
+Straight substitution and Proposition~\ref{repair} give a query bound
+of order $\eta^{-(k-1)}$ for a fixed root exchange. For a balanced
+tree we can do better by starting with a guess. A bad comparison
+involving the guess will trigger a search for a genuine witness.
+
+\subsection{Counting cells in the child rectangles}
+
+Put $\alpha=\eta/(8k)$. For each leaf put $S_W=A$. Recursively for
+a product $W=UV$ let
+\begin{equation}
+ S_W=\{a:|\{(u,v)\in S_U\times S_V:f(u,v)=a\}|\ge\alpha n\}.
+\end{equation}
+These sets count distinct cells in the indicated rectangle. They play
+a different role from the probability thresholds $F_W$ used for
+stability. The algorithm never has to construct them.
+
+\begin{lemma}\label{support}
+For any subtree $W$, if $a\in S_W$, then $\mu_W(a)\ge\alpha^{|W|-1}/n$.
+If $n\ge8/\eta$ and $d_E\ge\eta$, more than $\alpha n^2$ ordered pairs
+in $S_P\times S_Q$ are bad.
+\end{lemma}
+\begin{proof}
+The first assertion holds at a leaf. For a product sum the products
+of the child probabilities over at least $\alpha n$ distinct cells.
+Each contributes at least $\alpha^{|W|-2}/n^2$.
+
+For the second assertion, at each proper internal node $W=UV$ mark
+cells in $S_U\times S_V$ yielding values outside $S_W$. Each excluded
+value costs fewer than $\alpha n$ marks, so the node contributes at
+most $\alpha n^2$. If there were at most $\alpha n^2$ bad pairs in
+the root rectangle, marking them as well and doing the simultaneous
+absorbing repair of Proposition~\ref{repair} with the sets $S_W$ would
+cost at most $2(k-1)\alpha+2/n<\eta$. The same induction applies even
+when some sets are empty.
+\end{proof}
+
+\subsection{A trial with a verifiable output}
+
+Here is a sampling procedure for any deterministic predicate $R(u,v)$
+of bounded query cost. We will use it first for inequality of
+$f(u,v)$ and $f(v,u)$. Let $U,V$ be the values of $P,Q$ on independent
+uniform assignments. Define
+\begin{equation}
+ a_u=\Pr[R(u,V)],\qquad b_v=\Pr[R(U,v)].
+\end{equation}
+A coin of bias $a_u$ or $b_v$ can be tossed using fresh variables for
+the unspecified child. The actual assignments are retained.
+The algorithm never needs the numerical biases.
+
+\begin{enumerate}
+\item With equal probabilities choose which side to guess. On the
+left branch guess $u$ uniformly in $A$ and sample $v$ by evaluating
+$Q$. On the right branch sample $u$ by evaluating $P$ and guess $v$
+uniformly in $A$.
+\item Check $R(u,v)$. If false, end the trial without a witness.
+\item Run a two-coin Bernoulli race~\cite[Algorithm 1]{dh}.
+Choose a coin uniformly from $a_u,b_v$, toss it and repeat with
+independent choices until a head occurs.
+\item On the left branch report a witness only if $b_v$ wins.
+Combine its sampled assignment to $P$ with the assignment that
+produced $v$. On the right branch report a witness only if $a_u$
+wins, using the assignment that produced $u$ and the winning
+assignment to $Q$. Otherwise end the trial without a witness.
+\end{enumerate}
+In particular an unreachable guess can never by itself cause rejection.
+Both branches check the predicate in the same argument order.
+
+\begin{lemma}\label{race}
+On every fixed table the expected query cost of one trial is bounded
+in terms of the terms and predicate cost alone. For
+$r=\max(|P|,|Q|)$, if $D_R$ pairs in $S_P\times S_Q$ satisfy $R$,
+the probability of returning a genuine witness is at least
+\begin{equation}
+ \frac{D_R\,\alpha^{r-1}}{2n^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a fixed left guess $u$, the preliminary check passes with
+probability $a_u$. If this is zero the race never starts. Otherwise
+for each passing $v$ its expected number of tosses is $2/(a_u+b_v)$,
+at most $2/a_u$. Including the preliminary check's chance of success,
+the expected number of tosses is at most two. For a right guess the
+same bound uses $b_v$. For the bad-pair predicate a check or toss
+costs at most $k+2$ queries, giving the bound $B_E=3(k+2)$ per trial
+in expectation.
+
+Fix a passing pair in the rectangle. The winning probabilities are
+proportional to the two biases, by summing the geometric series for
+the first head. Including both ways to reach this initial pair, its
+contribution to success is
+\begin{equation}
+ \frac{\mu_Q(v)b_v+\mu_P(u)a_u}{2n(a_u+b_v)}
+ \ \ge\ \frac{\alpha^{r-1}}{2n^2}.
+\end{equation}
+Both child probabilities are positive by Lemma~\ref{support}, so the
+denominator is positive. These events are disjoint by the
+\emph{initial} pair, regardless of the distribution of the final
+witness. Summing proves the claim.
+\end{proof}
+%
+\begin{proposition}\label{upper}
+For a root exchange $Q_E^*(\eta)=O_E(\eta^{-r})$, with one-sided error.
+\end{proposition}
+\begin{proof}
+For $k=2$ use direct substitution. For $k\ge3$ and $n<8/\eta$
+read the whole table, at cost $O(\eta^{-2})$ with $r\ge2$.
+Otherwise, by Lemmas~\ref{support} and~\ref{race} a trial for bad
+pairs finds a witness with probability at least $\alpha^r/2$ on a
+far table. Plan
+$L=\lceil2\log(6)/\alpha^r\rceil$ independent trials. Without a cap
+they miss with probability at most $1/6$. Reject on a witness.
+Accept if the next query would exceed the single budget
+$\lceil6B_E L\rceil$, or if the trials finish without a witness.
+The sum of the costs of all planned trials, run to completion even
+after success, has expectation at most $B_E L$. Markov's inequality
+bounds the additional loss by $1/6$. This is a worst-case query
+bound, and an exact table always passes.
+\end{proof}
+
+\section{A lower bound from the height}\label{random}
+
+In this section $T=PQ$ has height $h$. We use $s=2k-1$ colours, one
+for each non-root node of $T$, leaves included, and one spare colour
+$\bot$. For fixed $0<\rho<1$ give each colour $M\ge2$ names, with the
+balanced colouring of $n=sM$ names chosen uniformly and kept private.
+Choose a deepest leaf and call its parent $v_*$. There are $h$
+internal nodes on the path from $v_*$ through the root, endpoints
+included.
+
+\paragraph*{Distributions.}
+An unordered pair of inputs matches a node if the two colours are
+those of its children, in either order. The match is unique when
+it exists. In \YES{} disable $v_*$, and in \NO{} enable every node.
+For each unordered pair, including diagonals, independently draw a
+coin of bias $\rho$. Call a match successful if the node is enabled
+and the coin is heads. Conditional on the colouring, use independent
+choices across unordered pairs as follows.
+\begin{itemize}
+\item A successful non-root match gives both orders the same uniform
+output of the node's colour.
+\item A successful root match assigns the two orders a uniform ordered
+pair of distinct outputs of colour $\bot$, with the two directions
+indexed in a fixed public order.
+\item All remaining pairs give both orders a common uniform output of
+colour $\bot$.
+\end{itemize}
+%
+\subsection{Exactness and resilience to editing}
+
+\begin{lemma}\label{layers}
+Every \YES{} table is exact. A \NO{} table satisfies
+$d_E^+\ge\rho/(16s^2)$ except with probability at most
+\begin{equation}
+ (k-1)2^{3M}\exp(-\rho M^2/64).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A variable can be assigned a name of any internal colour. To control
+this possibility, observe that any term evaluating to a non-spare
+colour $v$ has at most as many leaves as the subtree at $v$. For
+a variable this holds immediately. For a product, the only way to
+produce that colour is a successful match of the two child colours,
+so the two bounds add. Equality for an internal colour requires a
+successful match there and equality in both child bounds, recursively.
+Failure of the root exchange requires a successful root match. The
+two child bounds sum to $k$, and the actual subterms together use
+$k$ leaves. Both must attain equality, even if the matching order is
+reversed. Hence all nodes must be enabled, impossible in \YES.
+When $h=1$ the root itself is disabled.
+
+For \NO{} fix the colouring. At any node restrict each child colour
+to an arbitrary set of at least $M/2$ names. For a non-root node also
+restrict the allowed outputs to an arbitrary set of at least $M/2$
+names of that node's colour. In the resulting child rectangle there
+are at least $M^2/4$ independent unordered pairs, since the two
+colours differ. The expected number of successful matches satisfying
+the output restriction is at least $\rho M^2/8$. At the root just
+count successes. By the multiplicative Chernoff bound the probability
+of fewer than $\rho M^2/16$ qualifying pairs is at most
+$\exp(-\rho M^2/64)$. A union bound over all nodes and restrictions
+gives the stated exception. The restrictions are simultaneous, so a
+repair may depend on the whole table.
+
+Suppose this event of many matches holds and a repair loses fewer
+than $\rho M^2/16$ ordered cells. Mark an unordered pair unusable if
+either order was lost. At each non-root node more than half of its
+colour can still be obtained by its subtree using only usable pairs
+and original values. At a leaf all names of its colour are available.
+If the claim failed at a parent, restrict the two children to their
+attainable sets and the output to the missing set. Some qualifying
+pair is usable. Joining the two assignments would realise a missing
+output, a contradiction. At the root there is likewise a usable
+successful match on the attainable sets. Its distinct outputs survive
+under every injection. This contradicts exactness and proves the
+distance bound after division by $s^2M^2$.
+\end{proof}
+
+\subsection{A path of unread coins}
+
+\begin{lemma}\label{path}
+Even if a question returns both orders, for $4q<M$ the transcript
+distance between the two unconditioned experiments is at most
+\begin{equation}
+ O(q^2/M)+q2^{h-1}\rho^h .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Give the strategy a fixed tape and cache each unordered pair.
+We again pass to ideal answers, with a new argument for comparing
+the two ideal processes.
+
+\proofsubparagraph*{Hiding the colouring.}
+View the colouring as a random bijection to $sM$ slots, $M$ of each
+colour. Keep the slots of all seen names privately. Conditional on this
+record and the choices used to answer earlier questions, the remaining
+bijection is uniform. Indeed, permuting the unseen names cannot change
+any previous answer when those choices are expressed in slots.
+At most $4q$ names appear. In the ideal process an external name gets
+an independent uniform colour. A fresh output gets a uniform unseen
+name and retains its prescribed colour. For two unequal outputs choose
+a uniform ordered pair of distinct unseen names. Old names keep their
+colour, and repeated pairs receive their cached answers.
+
+For an external name couple a full uniform slot to a uniform remaining
+slot by redrawing only on a hit to exposed slots, with risk at most
+$4q/n$. For each real output the chance of an exposed slot is at most
+$4q/M$. Use a union bound over both uniform marginals for a distinct
+pair. When no such collision occurs, the real fresh names are uniform
+among unseen names, subject only to the required equality pattern,
+by the remaining bijection. Share these names with the ideal process.
+On collision use the actual old names where required, draw ideal
+fresh names and finish each process according to its own law.
+The fresh-name distribution on the ideal side is the same in either
+case. This costs $O(q^2/M)$ in transcript distance per world. We
+have not conditioned on the far event.
+%
+\proofsubparagraph*{Coupling the ideal processes.}
+Index independent bias-$\rho$ coins by public unordered pairs.
+Consult a coin only for a new enabled match. Share the whole coin
+family, external colours and fresh-name choices up to the first visible
+difference, using the same rank in the set of possible fresh names
+when the equality patterns agree. After a difference continue each
+run with its own correct choices. Each run separately uses independent
+coins at distinct new matches and the required name laws.
+
+Fix the complete ideal \YES{} trajectory, including the private colours,
+random choices actually used and \emph{only the coins it read}.
+Every completion of the other coins gives that same trajectory.
+Therefore all unread coins remain independent with bias $\rho$.
+Some of them may be read by \NO{} before any visible difference.
+We will bound the probability over their completions without conditioning
+on any additional part of the \NO{} run.
+
+Along a common public prefix, each name either has the same colour in
+both runs or has colour $\bot$ in \YES{} and a non-root colour on
+the path from $v_*$ upwards in \NO. To see the induction, external
+colours agree and any enabled match in \YES{} uses two non-spare
+colours, hence the very same match in \NO. A match enabled only in
+\NO{} either occurs at $v_*$ with agreeing inputs or involves a
+different input colour. Such a colour can be used only at its unique
+parent. On a tail both runs give the spare colour. On a head below
+the root we get a new difference of colours, hidden by a common
+fresh name. At the root a head in this extra match gives two different
+names in \NO{} and a single name in \YES. This is the only possible
+first public difference.
+
+\proofsubparagraph*{Counting possible causes.}
+Starting at a question giving that first difference, trace back an
+input whose colour differs, until the disabled node is reached.
+Each such name must have been created by one earlier question with
+an extra successful match in \NO. External names have agreeing colours,
+and fresh names have unique producers. Producer times strictly decrease,
+even when an answer is used many times. The traced nodes go down the
+chosen path one edge at a time. Hence we need $h$ different pairs
+with heads. All their coins were unread in \YES, at the bottom because
+of the disabled node and higher up because of a spare input.
+
+On the fixed \YES{} trajectory one can list the possible traces before
+looking at any unread coin. Choose an ending question and at each of
+$h-1$ steps choose one of the two inputs and look up its original
+producer. Discard traces with an external input at a required step,
+a repeated question in place of a new one, a nondecreasing time or
+a read coin. This leaves at most $q2^{h-1}$ traces, each requiring
+$h$ specified independent heads. For $h=1$ just the unread root coin
+is required. The union bound gives the claimed term even for
+overlapping traces. Averaging over trajectories and strategy tapes
+and adding the two replacements proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{height}
+For every root exchange, $Q_E^*(\eta)=\Omega_E(\eta^{-h})$
+as $\eta\downarrow0$.
+\end{proposition}
+\begin{proof}
+First fix $\eta$ small enough that $\rho=16s^2\eta<1$. For
+$q\le c_E\eta^{-h}$ take $c_E>0$ small enough to make the second
+term of Lemma~\ref{path} less than $1/6$. Now choose $M$ sufficiently
+large. Conditioning the real \NO{} distribution on being $d_E^+$-far
+changes transcript probabilities by at most the exceptional probability
+in Lemma~\ref{layers}. This and the collision cost together are less
+than $1/6$. The acceptance gap is thus less than $1/3$, even with
+both orders revealed per question. A tester with ordinary queries
+could ignore the extra answers, so it obeys the same lower bound.
+Here we choose the order after fixing the distance and budget.
+\end{proof}
+
+\begin{theorem}[Two four-leaf laws]\label{four}
+For either distance, as $\eta\downarrow0$, the first law
+in~\eqref{eq:trees} has $Q_E^*(\eta)=\Theta(\eta^{-2})$ and the
+second has $Q_E^*(\eta)=\Theta(\eta^{-3})$. Both have optimal
+stability exponent $1/3$.
+\end{theorem}
+\begin{proof}
+The balanced tree has $h=r=2$, and the second tree has $h=r=3$.
+Apply Propositions~\ref{upper} and~\ref{height}, then
+Theorem~\ref{stability} with $k=4$.
+\end{proof}
+%
+\section{Two refinements}\label{further}
+
+\subsection{A recursive upper bound}
+
+The race is useful when both children are expensive. An alternative
+is to sample one child and search recursively in the other. Set
+$c(W)=0$ at a leaf. At $W=UV$ put $p=|U|$, $q=|V|$ and define
+\begin{equation}
+ c(W)=\min\{\max(p,q),\,p+c(V),\,q+c(U)\}.
+\end{equation}
+
+\begin{proposition}\label{rec}
+A root exchange on $T$ has a one-sided test with
+$Q_E^*(\eta)=O_E(\eta^{-c(T)})$.
+\end{proposition}
+\begin{proof}
+For a deterministic predicate $B$ on outputs, evaluable with bounded
+query cost, put
+$\delta_W=|\{a\in S_W:B(a)\}|/n$.
+We claim that a trial of bounded expected cost returns an actual
+assignment to $W$ satisfying $B$ with probability at least
+$2^{-|W|}\alpha^{c(W)}\delta_W$. The cost bound can depend on the
+tree and the predicate cost, uniformly over the predicate's parameters.
+
+At a leaf take a uniform value. Otherwise put $R(u,v)=B(f(u,v))$.
+At least $\alpha\delta_W n^2$ cells of $S_U\times S_V$ satisfy $R$,
+by the definition of $S_W$ and disjointness of cells giving different
+outputs. There are three possible trials.
+\begin{enumerate}
+\item Use Lemma~\ref{race} on the two children with $R$ in its given
+order. This yields success at least $\alpha^{\max(p,q)}\delta_W/2$.
+\item Sample an assignment to $U$, obtaining $u$, and use the
+inductive trial for $V$ with predicate $R(u,\cdot)$. The probability
+of success is at least
+\begin{equation}
+ 2^{-q}\alpha^{c(V)}
+ \sum_{u\in S_U}\mu_U(u)\frac{|\{v\in S_V:R(u,v)\}|}{n}
+ \ \ge\ 2^{-q}\alpha^{p+c(V)}\delta_W ,
+\end{equation}
+by Lemma~\ref{support} and the cell count. The conditional expected
+cost is bounded uniformly in $u$.
+\item Sample $V$ and use the inductive trial for $U$ with predicate
+$R(\cdot,v)$. This gives at least $2^{-p}\alpha^{q+c(U)}\delta_W$.
+\end{enumerate}
+Choose by syntax the trial with smallest exponent. Each success gives
+a combined assignment. This proves the claim, which only uses the
+count of eligible cells at the product step.
+
+At the root use the bad-pair predicate directly. Lemma~\ref{support}
+provides the same cell count with $\delta=1$ on far tables for
+$n\ge8/\eta$. Amplify using the resulting probability bound and cap the
+total cost as in Proposition~\ref{upper}. Each candidate exponent is
+at least $h(W)$ by induction, since a child of size $p$ has height at
+most $p-1$. Hence reading small orders in full still suffices for
+$k\ge3$, and $k=2$ uses direct comparison.
+\end{proof}
+
+The guarantee is for total success. For example partition the domain
+into equal blocks of size $\alpha n$, taking $1/\alpha$ and $\alpha n$
+integral. Use left projection within blocks and a fixed $o$ outside
+them. Every $S_W$ is full by induction. For a balanced four-leaf term
+and an always true predicate, the race returns two independent actual
+child products with their original distributions, since the coin
+winner is independent of the samples. For a fixed element outside
+the block of $o$, the first child produces that element with probability
+$\alpha/n$, and the other lands in its block with probability
+$\alpha^2$. Its final mass is only $\alpha^3/n$. Thus a pointwise
+lower bound of order $\alpha^2/n$ for this trial would fail.
+
+\subsection{What adaptivity buys for a three-variable law}
+
+\begin{theorem}\label{nonadapt}
+For $E:x(yz)=(yz)x$ and either distance, the nonadaptive query
+complexity at every fixed $0<\eta\le1/100$ is
+$\Theta_\eta(\sqrt n)$ as $n\to\infty$. The adaptive complexity
+satisfies $Q_E^*(\eta)=\Theta(\eta^{-2})$ as $\eta\downarrow0$.
+\end{theorem}
+\begin{proof}
+The adaptive claim follows from $h=r=2$. Exactness means every output
+commutes with every element. Write $m_a$ for the number of cells with
+output $a$, and $c_a$ for the number of elements that fail to commute
+with $a$. The set $J=\{a:m_a\ge c_a\}$ is nonempty since
+$\sum_a m_a=n^2>n(n-1)\ge\sum_a c_a$. Map all outputs outside $J$ to
+one fixed member of $J$. Equal products stay equal. For each remaining
+bad unordered pair touching $J$, copy one order to the other.
+All outputs are still in $J$ and commute with everything. Thus
+\begin{equation}
+ n^2d_E\le \sum_{a\notin J}m_a+\sum_{a\in J}c_a
+ =\sum_a\min(m_a,c_a).
+\end{equation}
+Each minimum is at most $n$. On a far table at least $\eta n/2$ names
+have both counts at least $\eta n/2$, or the sum would be less than
+$\eta n^2$. Call these names useful.
+%
+\proofsubparagraph*{Two lists fixed in advance.}
+Take two independent lists of $l=\lceil10\eta^{-3/2}\sqrt n\rceil$
+uniform ordered pairs each, sampled with replacement. Query the first
+list and both orders of the second. Reject if some first-list output
+is the first endpoint of a bad second-list pair. This gives an actual
+failure. For fixed $\eta$ and sufficiently large $n$, $l\le\eta n/4$.
+At each first-list step the probability of a new useful output,
+conditional on earlier samples, is at least $\eta^2/8$ since at
+least $\eta n/4$ useful names are still unseen as outputs. Coupling
+each step to an independent uniform threshold gives stochastic
+domination by $\mathrm{Bin}(l,\eta^2/8)$ for the total count.
+The chance of fewer than $l\eta^2/16$ distinct useful outputs is at
+most $\exp(-l\eta^2/64)$. Otherwise the chance the second list misses
+all their witnesses is at most $\exp(-l^2\eta^3/(32n))$. The sum is
+less than $1/3$ for large $n$. The algorithm need not identify which
+outputs are useful. For the finitely many smaller orders read the
+table.
+
+\proofsubparagraph*{A hidden output set.}
+Choose a uniform partition $A=T_0\sqcup H_0$ with
+$|T_0|=\lfloor n/2\rfloor$. Use output pool $H_0$ in \YES{} and $T_0$
+in \NO. Independently for each unordered pair, use two uniform distinct
+outputs from the pool in the two directions for distinct inputs both
+in $T_0$, and one common uniform output otherwise. Every \YES{} output
+commutes with all elements.
+
+In \NO{}, count for each $a\in T_0$ the unordered pairs of distinct
+$H_0$ inputs producing $a$. The mean is
+$\binom{|H_0|}{2}/|T_0|\sim n/4$. By a Chernoff bound and a union
+bound all these counts are at least $n/10$ with probability $1-o(1)$.
+If half or more of the names in $T_0$ lose all these witnesses in a
+repair, at least $|T_0|n/20$ cells change, by disjointness across
+outputs. Otherwise more than half survive as outputs and all pairs
+among the survivors must commute. This costs at least
+$\binom{\lceil |T_0|/2\rceil}{2}$ cells, since their old directions
+disagree. Either cost exceeds $n^2/100$ for large $n$, also under an
+injection.
+
+\proofsubparagraph*{What a fixed list reveals.}
+Fix a list of at most $q$ questions. Merge repeated pairs and provide
+both orders. Condition on the colours of the at most $2q$ input
+names. This fixes the equality pattern within every answer in both
+worlds. For each completion of the colouring, the probability that
+an output hits an input name or an output of a different pair is
+$O(q^2/n)$ by uniform marginals and independence across pairs.
+Average over the remaining colouring. Given the input colours and
+no such collision, the output list is uniform over all lists obeying
+the equality pattern with fresh distinct names across pairs.
+Indeed permutations fixing all inputs act transitively on those lists
+and preserve the conditional law. This symmetry uses the averaging
+over unobserved colours.
+
+Thus each world is within its own collision probability of the same
+fresh-name law. These probabilities need not agree. Mixing over input
+colours and fixed lists and conditioning \NO{} on the far event gives
+distance $O(q^2/n)+o(1)$. For $q\le c\sqrt n$ with $c$ small this
+is less than $1/3$, precluding a successful test.
+\end{proof}
+
+\section{Scope}
+
+For this fragment a change below the root has consequences even for
+algorithms that can choose the next multiplication after seeing its
+predecessors. On the testable side the number of variables predicts
+the sharp repair power, yet two laws with that same power can require
+different query budgets. The classification concerns a single
+linear-regular identity in one operation. It supplies neither a
+classification for arbitrary identities nor matching rates for every
+root exchange. All arguments here are mathematical and require no
+enumeration of finite tables.
+
+\section*{Use of Generative AI}
+
+The human project initiator posed the questions, supplied research
+materials and set the scope. ChatGPT was used in earlier work to
+develop constructions, proofs and drafts. Codex wrote checking programs for earlier exploratory work, for which
+there are recorded runs.
+In preparing this candidate, Codex reconstructed arguments, sought
+counterexamples, developed the presentation of the couplings and
+repair proofs, compared sources, processed bibliographic records,
+wrote substantial parts of the English manuscript and checked the
+build. No earlier experiments were rerun for this draft. None of the
+proofs relies on their output. The current checks are AI-assisted
+author-side work. Human verification of the mathematics, sourcing,
+contributions and final text and the extent of human editorial control
+remain to be confirmed by the authors before submission.
+
+\bibliography{references}
+\end{document}

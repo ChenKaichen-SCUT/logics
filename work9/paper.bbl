@@ -1,0 +1,129 @@
+\begin{thebibliography}{10}
+
+\bibitem{afks}
+Noga Alon, Eldar Fischer, Michael Krivelevich, and Mario Szegedy.
+\newblock Efficient testing of large graphs.
+\newblock {\em Combinatorica}, 20(4):451--476, 2000.
+\newblock \href {https://doi.org/10.1007/s004930070001}
+  {\path{doi:10.1007/s004930070001}}.
+
+\bibitem{at}
+Tim Austin and Terence Tao.
+\newblock On the testability and repair of hereditary hypergraph properties.
+\newblock arXiv:0801.2179, 2009.
+\newblock URL: \url{https://arxiv.org/abs/0801.2179}.
+
+\bibitem{blm}
+Oren Becker, Alexander Lubotzky, and Jonathan Mosheiff.
+\newblock Testability of relations between permutations.
+\newblock arXiv:2011.05234, 2021.
+\newblock URL: \url{https://arxiv.org/abs/2011.05234}, \href
+  {https://doi.org/10.1109/FOCS52979.2021.00037}
+  {\path{doi:10.1109/FOCS52979.2021.00037}}.
+
+\bibitem{blm2}
+Oren Becker, Alexander Lubotzky, and Jonathan Mosheiff.
+\newblock Testability in group theory.
+\newblock arXiv:2204.04539, 2022.
+\newblock URL: \url{https://arxiv.org/abs/2204.04539}, \href
+  {https://doi.org/10.1007/s11856-023-2503-y}
+  {\path{doi:10.1007/s11856-023-2503-y}}.
+
+\bibitem{etp}
+Matthew Bolan, Joachim Breitner, Jose Brox, Nicholas Carlini, Mario Carneiro,
+  Floris van Doorn, Martin Dvorak, Andr{\'e}s Goens, Aaron Hill, Harald Husum,
+  Hern{\'a}n~Ibarra Mejia, Zoltan~A. Kocsis, Bruno~Le Floch, Amir~Livne Bar-on,
+  Lorenzo Luccioli, Douglas McNeil, Alex Meiburg, Pietro Monticone, Pace~P.
+  Nielsen, Emmanuel~Osalotioman Osazuwa, Giovanni Paolini, Marco Petracci,
+  Bernhard Reinke, David Renshaw, Marcus Rossel, Cody Roux, J{\'e}r{\'e}my
+  Scanvic, Shreyas Srinivas, Anand~Rao Tadipatri, Terence Tao, Vlad
+  Tsyrklevich, Fernando Vaquerizo-Villar, Daniel Weber, and Fan Zheng.
+\newblock The {Equational Theories Project}: Advancing collaborative
+  mathematical research at scale.
+\newblock arXiv:2512.07087, 2025.
+\newblock URL: \url{https://arxiv.org/abs/2512.07087}.
+
+\bibitem{bs}
+Nader Bshouty.
+\newblock On testing finite groups.
+\newblock {\em Electron. Colloquium Comput. Complex.}, TR26(264), 2026.
+\newblock URL: \url{https://eccc.weizmann.ac.il/report/2026/264/}.
+
+\bibitem{expo}
+Nader~H. Bshouty.
+\newblock Sublinear time algorithms for {Abelian} group property testing.
+\newblock arXiv:2606.23162, 2026.
+\newblock URL: \url{https://arxiv.org/abs/2606.23162}.
+
+\bibitem{cg}
+Cl{\'e}ment Canonne and Tom Gur.
+\newblock An adaptivity hierarchy theorem for property testing.
+\newblock arXiv:1702.05678, 2017.
+\newblock URL: \url{https://arxiv.org/abs/1702.05678}.
+
+\bibitem{dt}
+Sebastian D{\"o}rn and Thomas Thierauf.
+\newblock The quantum query complexity of algebraic properties.
+\newblock arXiv:0705.1446, 2007.
+\newblock URL: \url{https://arxiv.org/abs/0705.1446}.
+
+\bibitem{dh}
+Shaddin Dughmi, Jason Hartline, Robert Kleinberg, and Rad Niazadeh.
+\newblock {Bernoulli} factories and black-box reductions in mechanism design.
+\newblock arXiv:1703.04143, 2020.
+\newblock URL: \url{https://arxiv.org/abs/1703.04143}.
+
+\bibitem{gt}
+Oded Goldreich and Laliv Tauber.
+\newblock On testing group properties.
+\newblock In Oded Goldreich, editor, {\em Computational Complexity and Local
+  Algorithms: On the Interplay Between Randomness and Computation}, pages
+  431--450. Springer Nature Switzerland, Cham, 2025.
+\newblock \href {https://doi.org/10.1007/978-3-031-88946-2_23}
+  {\path{doi:10.1007/978-3-031-88946-2_23}}.
+
+\bibitem{gl}
+W.~T. Gowers and Jason Long.
+\newblock Partial associativity and rough approximate groups.
+\newblock arXiv:1904.08732, 2021.
+\newblock URL: \url{https://arxiv.org/abs/1904.08732}.
+
+\bibitem{green}
+Ben Green.
+\newblock On a conjecture of {Gowers} and {Long}.
+\newblock arXiv:1911.11866, 2019.
+\newblock URL: \url{https://arxiv.org/abs/1911.11866}, \href
+  {https://doi.org/10.1112/blms.12388} {\path{doi:10.1112/blms.12388}}.
+
+\bibitem{jz}
+Charles Jordan and Thomas Zeugmann.
+\newblock Testable and untestable classes of first-order formulae.
+\newblock {\em Journal of Computer and System Sciences}, 78(5):1557--1578,
+  2012.
+\newblock \href {https://doi.org/10.1016/j.jcss.2012.01.007}
+  {\path{doi:10.1016/j.jcss.2012.01.007}}.
+
+\bibitem{kt}
+Kamilla K{\'a}tai-Urb{\'a}n and Tam{\'a}s Waldhauser.
+\newblock Measuring associativity: graph algebras of undirected graphs.
+\newblock {\em Algebra universalis}, 85(2), 2024.
+\newblock Article 25.
+\newblock \href {https://doi.org/10.1007/s00012-024-00854-8}
+  {\path{doi:10.1007/s00012-024-00854-8}}.
+
+\bibitem{lg}
+Fran{\c c}ois {Le Gall} and Yuichi Yoshida.
+\newblock Property testing for cyclic groups and beyond.
+\newblock arXiv:1105.1842, 2011.
+\newblock URL: \url{https://arxiv.org/abs/1105.1842}, \href
+  {https://doi.org/10.1007/s10878-011-9445-8}
+  {\path{doi:10.1007/s10878-011-9445-8}}.
+
+\bibitem{rs}
+Sridhar Rajagopalan and Leonard~J. Schulman.
+\newblock Verification of identities.
+\newblock {\em SIAM Journal on Computing}, 29(4):1155--1163, 2000.
+\newblock \href {https://doi.org/10.1137/s0097539797325387}
+  {\path{doi:10.1137/s0097539797325387}}.
+
+\end{thebibliography}

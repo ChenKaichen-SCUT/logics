@@ -1,0 +1,21 @@
+Build QA, not a verification of mathematical correctness
+2026-12-20T09:54:35.733004+00:00
+SHA256 source.zip ea3031984fefdf232fa3ca2aca93c80df7036c8c0a9ecbe68d3a799f9b830d5c
+SHA256 paper.tex 8d9ae7057a7e28a997e9e23b9e909314c0dec75cf865a7190f2d06838b5e0e50
+SHA256 references.bib b48763e11fd40fd588217a250afc37f937d1434885761c3dfe42d7c92697b2e2
+SHA256 lipics-v2021.cls ecae53dfd29c7b22d02a9065327c104760fb726a028b146d556732021a5977f0
+SHA256 paper.pdf 038f41b45e2e76a0afef313f3bc1fbee95f6ef2566aa555699055812b75ba137
+Archive exactly matches local files LIPIcs-LICENSE.md, cc-by.pdf, lipics-logo-bw.pdf, lipics-v2021.cls, orcid.pdf, paper.bbl, paper.tex, plainurl.bst, references.bib
+Title and short abstract match. Words, by whitespace 103
+> pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex exit 0
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+Traceback (most recent call last):
+  File "E:\Logics\work9\checks\verify_build.py", line 106, in <module>
+    verify(Path(folder))
+    ~~~~~~^^^^^^^^^^^^^^
+  File "E:\Logics\work9\checks\verify_build.py", line 69, in verify
+    first = text_pages(tmp / "paper.pdf")
+  File "E:\Logics\work9\checks\verify_build.py", line 43, in text_pages
+    assert not any("??" in s or "\ufffd" in s for s in texts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

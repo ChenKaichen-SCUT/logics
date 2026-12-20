@@ -1,0 +1,27 @@
+Build QA, not a verification of mathematical correctness
+2026-12-20T09:55:01.595308+00:00
+SHA256 source.zip ea3031984fefdf232fa3ca2aca93c80df7036c8c0a9ecbe68d3a799f9b830d5c
+SHA256 paper.tex 8d9ae7057a7e28a997e9e23b9e909314c0dec75cf865a7190f2d06838b5e0e50
+SHA256 references.bib b48763e11fd40fd588217a250afc37f937d1434885761c3dfe42d7c92697b2e2
+SHA256 lipics-v2021.cls ecae53dfd29c7b22d02a9065327c104760fb726a028b146d556732021a5977f0
+SHA256 paper.pdf 038f41b45e2e76a0afef313f3bc1fbee95f6ef2566aa555699055812b75ba137
+Archive exactly matches local files LIPIcs-LICENSE.md, cc-by.pdf, lipics-logo-bw.pdf, lipics-v2021.cls, orcid.pdf, paper.bbl, paper.tex, plainurl.bst, references.bib
+Title and short abstract match. Words, by whitespace 103
+> pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex exit 0
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+> bibtex paper exit 0
+This is BibTeX, Version 0.99e (TeX Live 2026)
+> pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex exit 0
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+> pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error paper.tex exit 0
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)
+Package epstopdf Warning: Shell escape feature is not enabled.
+Final LaTeX pass. No unexpected warnings, missing characters or overfull boxes.
+Underfull \hbox (badness 1024) in paragraph at lines 53--57
+Citations, BibTeX records and regenerated bibliography match 17
+paper.pdf 19 A4 pages, 22 fonts, all embedded
+paper.pdf 19 A4 pages, 22 fonts, all embedded
+Delivered PDF and clean rebuild have identical page text.
+First-pass pages with supplied BBL 19 (rerun required for references)
+Last main-text page (AI disclosure) 18 References begin 19
+PASS

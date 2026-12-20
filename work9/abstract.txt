@@ -1,0 +1,3 @@
+Testing Identities on Finite Magmas: A Dichotomy for Linear-Regular Laws
+
+Can the syntax of an identity tell us whether a few table queries suffice to detect operations far from satisfying it? Consider binary operations and laws using the same variables once per side. A constant query bound at each fixed distance exists precisely for identical terms and exchanges of the two root subterms. Every other law, including associativity, requires at least logarithmically many queries at some fixed positive distance, even for adaptive randomised testers. Two four-leaf exchanges share a sharp stability exponent but have quadratic and cubic query costs in the inverse distance. Both results persist when repairs may add elements for free.
