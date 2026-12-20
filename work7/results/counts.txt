@@ -1,0 +1,36 @@
+39 checked chains, 165 single rewrites
+Submitted lists agree exactly (16 + 18).
+open 3338 x ◇ y = x ◇ (z ◇ (w ◇ y)) -
+open 3535 x ◇ y = x ◇ ((z ◇ y) ◇ w) -
+open 3541 x ◇ y = x ◇ ((z ◇ w) ◇ y) -
+open 3634 x ◇ y = z ◇ ((w ◇ x) ◇ y) -
+open 3738 x ◇ y = (x ◇ z) ◇ (y ◇ w) -
+open 3744 x ◇ y = (x ◇ z) ◇ (w ◇ y) -
+open 3798 x ◇ y = (z ◇ x) ◇ (w ◇ y) -
+open 3933 x ◇ y = (x ◇ (y ◇ z)) ◇ w -
+open 3947 x ◇ y = (x ◇ (z ◇ w)) ◇ y -
+open 4001 x ◇ y = (z ◇ (x ◇ w)) ◇ y -
+open 4150 x ◇ y = ((x ◇ z) ◇ w) ◇ y -
+open 4371 x ◇ (y ◇ z) = z ◇ (w ◇ x) RR3.1
+open 4513 x ◇ (y ◇ z) = (x ◇ y) ◇ w RL.21
+open 4517 x ◇ (y ◇ z) = (x ◇ z) ◇ w RL.31
+open 4519 x ◇ (y ◇ z) = (x ◇ w) ◇ y RL2.1
+open 4520 x ◇ (y ◇ z) = (x ◇ w) ◇ z RL3.1
+open 4526 x ◇ (y ◇ z) = (y ◇ x) ◇ w RL.12
+open 4535 x ◇ (y ◇ z) = (y ◇ w) ◇ x RL1.2
+open 4537 x ◇ (y ◇ z) = (y ◇ w) ◇ z RL3.2
+open 4543 x ◇ (y ◇ z) = (z ◇ x) ◇ w RL.13
+open 4552 x ◇ (y ◇ z) = (z ◇ w) ◇ x RL1.3
+open 4553 x ◇ (y ◇ z) = (z ◇ w) ◇ y RL2.3
+open 4558 x ◇ (y ◇ z) = (w ◇ x) ◇ y RL21.
+open 4559 x ◇ (y ◇ z) = (w ◇ x) ◇ z RL31.
+open 4562 x ◇ (y ◇ z) = (w ◇ y) ◇ x RL12.
+open 4564 x ◇ (y ◇ z) = (w ◇ y) ◇ z RL32.
+open 4567 x ◇ (y ◇ z) = (w ◇ z) ◇ x RL13.
+open 4568 x ◇ (y ◇ z) = (w ◇ z) ◇ y RL23.
+open 4686 (x ◇ y) ◇ z = (z ◇ w) ◇ x LL3.1
+Counter({('additional-304', 'stable'): 115, ('additional-304', 'unstable'): 85, ('additional-304', 'gap'): 75, ('additional-304', 'open'): 29, ('original-18', 'unstable'): 16, ('original-16', 'unstable'): 13, ('original-18', 'stable'): 2, ('original-16', 'stable'): 2, ('original-16', 'identical'): 1})
+Counter({'stable': 119, 'unstable': 114, 'gap': 75, 'open': 29, 'identical': 1})
+Counter({'none': 114, 'all (vacuous)': 75, '1': 70, '1/2': 49, '?': 29, 'all': 1})
+Counter({'V0': 52, 'BF': 39, '?': 29, 'V1': 26, 'D0': 23, 'UU': 22, 'VU': 20, 'UC': 17, 'LRU': 13, 'U1': 12, 'T0': 12, 'D2': 8, 'Q1': 8, 'BC': 8, 'T2': 6, 'TC': 6, 'U2': 4, 'T1': 4, 'T3': 4, 'D3': 3, 'BL': 2, 'BA': 2, 'BI': 2, 'BP': 2, 'Q2': 2, 'TH': 2, 'T23': 2, 'TS': 2, 'TM': 2, 'I': 1, 'LR2': 1, 'LR3': 1, 'TO': 1})
+empty nontrivial targets 77

@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193C55}
+\definecolor{teal}{HTML}{00695D}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal Hamming stability of linear-regular magma identities}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Hamming stability of magma identities}
+\fancyhead[R]{\small\sffamily\color{teal}Research draft}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\ed}{\operatorname{ed}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{\color{teal}#1.}\enspace}
+\setlength{\parskip}{4pt}
+\linespread{1.045}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Optimal Hamming stability of\\[3pt]linear-regular magma identities\par}
+\end{center}
+\begin{abstract}
+Consider a single identity in which the same $k$ variables occur once on
+each side. A nontrivial identity is stable precisely when its sides differ
+by interchanging the two children of the root. In every such case the
+optimal exponent is $1/(k-1)$, independently of both tree shapes.
+The classification and exponents persist if repairs may add arbitrarily
+many elements. Disjoint two-element submagmas give sharpness examples
+for all the exponents. We also give bounds for every integer failure
+budget and a sharp constant for $x(yz)=(yz)x$.
+\end{abstract}
+\heading{The problem and the classification}
+Question (8) in Section 14 of the Equational Theories Project \cite{ETP}
+asks about perturbing a nearly valid law to an exact one. We give two
+precise versions for one binary operation. We leave aside the separate
+question there of perturbing an already exact model within its class.
+
+Let $f:A^2\to A$, $1\le n=|A|<\infty$. For an identity $E$ in $k$
+distinct variables let $D$ count the failing assignments in $A^k$ and let
+$\ep=D/n^k$. Variables are independent and uniform. Values may coincide.
+Let $\ed$ be the minimum number of ordered entries, including diagonal
+entries, to change to obtain an exact model on $A$. Define
+\[
+ \ed^+=\min_{(B,g),\,\iota}
+ |\{(a,b)\in A^2:g(\iota a,\iota b)\ne\iota f(a,b)\}|,
+\]
+where $(B,g)$ ranges over all finite models of $E$ and $\iota:A\hookrightarrow B$
+is injective. Additional entries are free. Use $d=\ed/n^2$ or
+$d^+=\ed^+/n^2$. Stability means that the distance is bounded by
+$\eta_E(\ep)$ with $\eta_E(t)\to0$ as $t\downarrow0$, uniformly in $n$.
+A positive exponent $\beta$ is admissible if the bound $C_E\ep^\beta$
+holds. We use the term linear-regular in the sense of \cite{BSZ}.
+
+\begin{theorem}\label{main}
+Let each variable occur exactly once on each side. For both distances
+the following list is exhaustive.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Identical terms have cost zero. Every positive exponent works.
+\item For $E:P Q=Q P$ with literal subterms $P,Q$ the largest admissible
+exponent is $1/(k-1)$. More precisely,
+\[
+ \ed^+\le\ed\le 2k B_{n,k}(D),\qquad
+ B_{n,k}(t)=\min\{t,n(t/n)^{1/(k-1)}\}.
+\]
+\item Every other law is unstable, even for $d^+$.
+\end{enumerate}
+\end{theorem}
+Constant operations supply targets when $k\ge2$. The proof of the theorem uses no
+enumeration. For associativity, $\ed$ is the classical semigroup distance
+\cite{KT}. Green \cite{Green} considers group targets and a construction
+with a positive proportion of associative triples.
+Our counterexamples have
+vanishing defect and allow all finite semigroup targets for this law.
+
+\newpage
+\heading{Repairing a root interchange}
+The two child terms use disjoint variables. This ensures both independence
+and simultaneous realizability of any pair of values in their images.
+Both properties also hold at every internal node below the root.
+
+\step{Small defect}
+All subterms of $P,Q$ have a common attainable value $o$.
+Let $h$ be their maximum height, set $a_{j+1}=f(a_j,a_j)$ starting from
+any $a_0$, and put $o=a_h$. In any one subterm assign $a_{h-d}$ to each
+leaf at depth $d$ from its own root. Induction gives $o$. The
+witnesses for distinct occurrences can be chosen separately.
+
+For every noncommuting pair in $\im P\times\im Q$ set both directions
+to $o$, using the original images. There are at most $D$ ordered pairs
+to consider, since each has a nonempty, disjoint set of witnesses.
+Every new subterm image lies in its old image. Indeed a reset value
+is attainable, and at an unchanged cell the two old child witnesses
+can be combined. Thus every newly reachable root pair commutes.
+The cost is at most $2D$.
+
+\step{A frequency threshold}
+For $D\ge n$ let $\alpha=\ep^{1/(k-1)}\ge1/n$.
+For each subterm occurrence $W$ in $P,Q$ write $\mu_W$ for its original
+output distribution and $r_W$ for its number of internal nodes. Put
+\[
+ S_W=\{a:\mu_W(a)\ge \alpha^{r_W}/n\}.
+\]
+Leaves have $S_W=A$. At $W=UV$ mark the cells of $S_U\times S_V$
+whose values lie outside $S_W$. Their total probability is at most
+$\alpha^{r_W}$, and each has probability at least
+$\alpha^{r_U+r_V}/n^2$. Thus at most $\alpha n^2$ cells are marked
+per node. At the root mark noncommuting pairs in $S_P\times S_Q$.
+These number at most $\ep n^2/\alpha^{k-2}=\alpha n^2$.
+
+Reset the union of all marks, their transposes and the row and column
+of one point to that point. This simultaneous rule makes it absorbing.
+Every subterm now gives the absorbing point or a member of its own
+$S_W$ by induction. At the root both directions were reset together or
+both were left equal. This accounts also for marks made elsewhere in
+the tree. The cost is at most $2(k-1)\alpha n^2+2n\le2k\alpha n^2$.
+Combining the two ranges proves the upper bound in Theorem~\ref{main}.
+
+\begin{prop}\label{sharp}
+For $x(yz)=(yz)x$ one has $\ed\le\min(D,\sqrt{nD})$.
+The leading constant one is asymptotically best even for $\ed^+$.
+\end{prop}
+\begin{proof}
+Let $m_a$ count occurrences of $a$ as output and let $c_a$ count elements
+not commuting with $a$. Then $D=\sum_a m_ac_a$. The set
+$H=\{a:m_a\ge c_a\}$ is nonempty since $\sum m_a=n^2>\sum c_a$.
+Send all outputs outside $H$ to a fixed member of $H$. This map on
+outputs preserves equality. For each remaining unequal opposite pair
+meeting $H$, copy one entry over the other. The image stays in $H$
+and now commutes with everything. The cost is at most
+$\sum_a\min(m_a,c_a)$, bounded by $D$ by integrality and by $\sqrt{nD}$
+by Cauchy--Schwarz. For sharpness choose $0,b$ distinct, put
+$ab=a$ for $a\notin\{0,b\}$ and zero elsewhere. Then $D=n-2$.
+Keeping both $ab=a$ and $ba=0$ would leave an output $a$ not commuting
+with $b$. These disjoint witnesses force $\ed^+=\ed=n-2$ since the
+zero table attains that cost. Thus $d^+/\sqrt\ep=\sqrt{1-2/n}$.
+\end{proof}
+
+\newpage
+\heading{Sharpness for every tree and every budget}\label{budgets}
+\step{A common lower bound}
+Take $r$ disjoint blocks of $q\ge2$ points and a zero, with optional
+extra points. Within a block put $ab=a$. Give every other cell value zero.
+A product of at least two leaves is nonzero exactly when all leaves are in
+one block, and then equals its leftmost leaf. This follows by induction,
+including the case of a single leaf child. Thus
+\[
+ D=rq^{k-1}(q-1),\qquad \ed^+=\ed=r\binom q2 .
+\]
+Indeed the first leaves of $P,Q$ must be distinct within the common block.
+For each distinct $a,b$ in that block one can realize $P=a,Q=b$ using
+only the two ordered cells $(a,b),(b,a)$ at all internal nodes. To obtain
+$a$ prescribe $a,b$ to the children, and reverse the prescription for $b$.
+The recursion terminates at leaves and assigns every variable once.
+Keeping the two cells forces failure under any injection. These cell
+sets are disjoint over unordered pairs. Copying one direction over the
+other attains the cost by commutativity.
+
+With $q=2$, $n=2r+1$, one gets $d^+\asymp n^{-1}$ and
+$\ep\asymp_k n^{1-k}$. This proves optimality, in particular exponent
+$1/3$ for both $(xy)(zw)=(zw)(xy)$ and $x((yz)w)=((yz)w)x$.
+
+\begin{prop}\label{budget}
+For $n\ge2k$, $0\le t\le n^k$ integral, let $H^+(t),H(t)$ maximize
+$\ed^+,\ed$ respectively subject to $D\le t$. Apart from $t=1$ with equal ordered
+shapes of $P,Q$, where both maxima vanish, one has
+\[
+ B_{n,k}(t)/32\le H^+(t)\le H(t)\le 2k B_{n,k}(t).
+\]
+\end{prop}
+\begin{proof}
+For $t\ge2$ use $r=\min(\lfloor t/2\rfloor,\lfloor(n-2)/2\rfloor)$
+disjoint pairs $a,b$, two more points $0,w$, products $aa=a$, $bb=b$,
+$ab=w$ in each pair and all other values zero. Only the indicated pairs
+fail to commute. A subterm takes a given active value exactly when every
+leaf equals it. Thus $D=2r$ and both costs equal $r$, by the disjoint
+four-cell witnesses and by deleting the entries $ab=w$.
+Here $r\ge\min(t,n)/5$ for $n\ge4$. This suffices for
+$s=(t/n)^{1/(k-1)}<2$. For $s\ge2$ use the first construction with
+$q=\min(\lfloor s\rfloor,n-1)$ and $r=\lfloor(n-1)/q\rfloor$.
+Then $D\le nq^{k-1}\le t$, $rq\ge(n-1)/2$ and $q-1\ge s/4$.
+Thus $r\binom q2\ge ns/32$.
+
+\smallskip\noindent
+It remains to treat a single allowed failure.
+
+Equal shapes give even $D$ by exchanging the two lists of inputs.
+This involution has no fixed failing assignment.
+Otherwise arrange $|P|\ge|Q|$ by leaf count. Label all $2k-2$ nodes of
+the two trees by distinct points. Set each sibling product in its given
+order to its parent label, the product of the two root labels $a,b$ in
+that order to a fresh $w$, and all else to a fresh zero. To yield a node
+label a term must be a pruning of its tree, since every internal label
+has a unique generating cell and leaf labels have none. Thus $P$ cannot
+yield $b$ or any proper descendant of either root. Only $a,b$ can give a
+failing pair, in that order and under exactly one assignment. Erasing
+$ab=w$ repairs it. Indeed neither root label is an input to any
+remaining nonzero product, and any other noncommuting pair would need
+a proper descendant as the value of $P$. The case $t=0$ is immediate.
+\end{proof}
+\newpage
+\heading{Instability below the root}
+For a term on the set $K$ of $k\ge3$ variables give each proper internal
+node the ordered pair of leaf sets of its children. The $k-2$ signatures
+are distinct. Their unions together with singletons give all proper
+clusters. The two maximal clusters are the root children. On every
+nonsingleton cluster its signature specifies the ordered split, recursively.
+Hence the signatures determine the term up to a root interchange.
+
+Suppose $L=R$ falls outside the first two cases of Theorem~\ref{main}.
+Choose a signature $(P,Q)$ in $L$ absent from $R$ (here $P,Q$ denote
+sets), and roles $x\in P,y\in Q,z\notin P\cup Q$. Give priority to
+$x$, then $z$, then $y$, then the rest in any fixed order.
+
+\step{A finite table}
+Choose a prime $p$ with $p+1\ge k$. Let $I=\F_p$,
+$W=I\times I^I$ and $N=|W|=p^{p+1}$. Take the ordinary points
+$(S,i,a)$ with $\varnothing\ne S\subsetneq K$, $(i,a)\in W$.
+Add a zero and distinct terminals $t_c$ for $c\in I$, all different
+from zero. Thus $n=(2^k-2)N+p+1$.
+
+Return zero unless both inputs are ordinary with disjoint sets $A,B$.
+Copy the label $(i,a)$ of the child containing the highest priority
+role in $S=A\cup B$. Write $s$ for the scalar of the other child.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If $(A,B)=(P,Q)$, add the unit vector $e_{i+s}$ to $a$.
+\item If $x,z$ are in opposite children, replace $a$ by $(a_{h+s})_{h\in I}$.
+\end{itemize}
+The rules are mutually exclusive since $z$ is outside the marked union. In all other cases retain $a$.
+With the resulting vector return $(S,i,a)$ for $S\ne K$ or $t_{a_0}$
+for $S=K$.
+
+\step{Counting violations}
+A nonzero full evaluation requires $k$ pairwise disjoint nonempty sets,
+so the leaf types must permute the singletons. Conversely each such
+permutation gives ordinary proper products and a terminal at the root.
+For a fixed permutation denote the scalars at types $x,y,z$ by $i,s,j$
+and the vector at $x$ by $a$. For a given tree, the output is
+\[
+ t_{a_j+\mathbf{1}_{\{\text{marked split occurs}\}}\mathbf{1}_{\{j=i+s\}}}.
+\]
+Indeed $y$ leads the marked right child, the mark precedes the unique
+rotation at the least common ancestor of $x,z$ whenever present, and
+$z$ leads the other child there. Each tree can mark at most once. Two
+marks, one per tree, cancel in the comparison. Thus if $M$ permutations
+mark exactly one tree, $D=M N^k/p$, by uniform independent scalars.
+In particular $\ep\le1/p$.
+
+\step{A family of forced failures}
+Give variables their own singleton types. Choose $u=(i,a),v=(j,c)$
+freely in $W$ and assign $u,v,v-u$ to $x,z,y$ respectively.
+Use labels $\lambda u+\mu v$ for the remaining roles with all coefficient
+pairs on different lines of $I^2$. There are $p+1$ such lines and the
+three displayed choices use three different ones. Only $L$ marks, and
+$j=i+(j-i)$, so all $N^2$ assignments fail.
+
+\newpage
+\step{Decoding one old cell}
+Fix a tree. The ordered types of a queried cell determine the node, even
+at the root, by their union. Its two inputs carry the labels of distinct
+leading roles, with unchanged scalar coordinates. The two coefficient
+rows form an invertible matrix, so the scalars recover $i,j$. All
+subtree scalars, marks and rotations are now known. Undo each child's
+translations and rotations in reverse order. The recovered priority
+vectors give $a,c$ by the same matrix in every coordinate. Thus the
+queried cell determines the selected assignment in this tree.
+The terminal projection at the root causes no loss here, since the
+two inputs of the cell are ordinary even at the root.
+
+Each old cell occurs at most twice in total, once per tree. If every cell
+of a witness were kept, induction from the leaves would preserve both
+terminal values under the injection, still distinct. Consequently
+\[
+ \ed^+\ge N^2/2,\qquad
+ \liminf_{p\to\infty}d^+\ge\frac1{2(2^k-2)^2}.
+\]
+This proves the remaining assertion of Theorem~\ref{main}.
+
+\heading{Two specializations and a limitation}
+\step{Left-associated products}
+Let $L_1=y_1$, $L_{j+1}=L_j y_{j+1}$ and take $xL_{k-1}=L_{k-1}x$
+for $k\ge3$. On disjoint $X,Y$ of sizes $r,q$ and a zero, set $ab=a$
+on $X\times Y$ and zero elsewhere. A nonzero $L_{k-1}$ requires an
+initial member of $X$ followed only by members of $Y$. Thus
+$D=rq^{k-1}$ and $\ed^+=\ed=rq$. For each $a\in X,b\in Y$ take
+$y_1=a$, all other variables $b$. This forces a change to $ab$ or $ba$,
+and the zero table attains the bound. With $q=1,r=n-2$ the ratio $d^+/\ep^{1/(k-1)}$ tends to one. For $n\ge3$ and $1\le t\le n$
+choose $q=1$, $r=\min(t,n-2)\ge t/3$. For $n\le t\le n^k$ put
+$s=(t/n)^{1/(k-1)}$, $q=\min(\lfloor s\rfloor,\lfloor(n-1)/2\rfloor)
+\ge s/4$, $r=n-1-q\ge n/3$. These choices improve the lower bound
+in Proposition~\ref{budget} to $B_{n,k}(t)/12$ for this family.
+For $k=3$ both maxima equal $t$ through $t=n-2$.
+
+\step{Catalogue and syntax}
+Of the 4,694 entries in \cite{List}, 16 are linear-regular. E1 is
+identical, E43 and E4531 are root interchanges and the other 13 are
+unstable. Beyond this class even equivalent identities can differ.
+E12, $x(yz)=x$, forces surjectivity and hence E4, $xy=x$. Conversely
+E4 implies E12. For E4 both distances equal its defect fraction. For
+E12 put $f(x,0)=x$ and all other entries zero. Failures occur precisely
+for $x,y\ne0$, $z=0$. Thus $\ep=(n-1)^2/n^3$, whereas
+$d^+=d=(n-1)^2/n^2$ since every target is a left projection.
+
+\begingroup\footnotesize
+\begin{thebibliography}{5}\setlength{\itemsep}{2pt}
+\bibitem{ETP} M. Bolan et al., \emph{The Equational Theories Project},
+\href{https://arxiv.org/pdf/2512.07087v2\#page=65}{arXiv:2512.07087v2}, Section 14, question (8).
+\bibitem{List} Equational Theories Project,
+\href{https://github.com/teorth/equational_theories/blob/c680a76783d26778c910823416cc40a48df7518d/data/equations.txt}{\texttt{data/equations.txt}},
+revision \texttt{c680a76783d2}.
+\bibitem{BSZ} M. Boja\'nczyk, S. Szawiel and M. Zawadowski,
+\emph{Rigidity is undecidable}, \href{https://arxiv.org/abs/1204.4906}{arXiv:1204.4906}, p.~2.
+\bibitem{KT} T. Kepka and M. Trch,
+\href{https://dml.cz/handle/10338.dmlcz/142652}{Groupoids and the associative law II},
+\emph{Acta Univ. Carolin. Math. Phys.} \textbf{34} (1993), 67--83.
+\bibitem{Green} B. Green, \emph{On a conjecture of Gowers and Long},
+\href{https://arxiv.org/pdf/1911.11866}{arXiv:1911.11866}, Theorem 1.1.
+\end{thebibliography}
+\endgroup
+\end{document}

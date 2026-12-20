@@ -1,0 +1,2 @@
+E4363 template with two large blocks and two singletons
+PASS [[1, 2, 2, 3], [3, 3, 3, 2], [2, 2, 2, 2], [2, 2, 2, 2]]
