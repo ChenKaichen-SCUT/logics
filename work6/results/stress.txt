@@ -1,0 +1,5 @@
+Constructed instances {'I': 184, 'II': 184, 'extended': 366}
+Example order 17 matches cell by cell. D=4622. 25 disjoint obligations.
+Negative control s=t=2 for I found extra successes. See even_control.txt.
+Arithmetic boundary checks for 17 <= n <= 100000 and selected L passed.
+All even sparse k >=24 for 56 <= n <= 200 passed including control k=26.

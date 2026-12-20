@@ -1,0 +1,177 @@
+{
+  "local_date": "2026-12-20",
+  "note": "Selected live queries. Results are retrieval counts, not numbers of papers solving the problem.",
+  "queries": [
+    {
+      "service": "zbMATH Open",
+      "query": "ti:\"Groupoids and the associative law\"",
+      "total": 13,
+      "utc": "2026-12-20T05:09:08Z",
+      "returned_zbl_identifiers": [
+        "0904.20049",
+        "0889.20040",
+        "0791.20084",
+        "0889.20041",
+        "0828.20071",
+        "0809.20056",
+        "0889.20042",
+        "0828.20072",
+        "1150.20047",
+        "0819.20075",
+        "1181.20062",
+        "1153.20049",
+        "1260.20085"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ci:0889.20042",
+      "total": 1,
+      "utc": "2026-12-20T05:11:54Z",
+      "returned_zbl_identifiers": [
+        "0904.20049"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ci:0791.20084",
+      "total": 2,
+      "utc": "2026-12-20T05:22:52Z",
+      "returned_zbl_identifiers": [
+        "0809.20056",
+        "0819.20075"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ci:0809.20056",
+      "total": 2,
+      "utc": "2026-12-20T05:22:52Z",
+      "returned_zbl_identifiers": [
+        "0828.20071",
+        "0819.20075"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ti:\"associative triples\"",
+      "total": 17,
+      "utc": "2026-12-20T05:15:23Z",
+      "returned_zbl_identifiers": [
+        "1250.94036",
+        "0786.20042",
+        "1373.20082",
+        "0509.05019",
+        "0444.20069",
+        "0612.05003",
+        "0515.20053",
+        "0791.20084",
+        "0563.20055",
+        "0155.23201",
+        "1434.20051",
+        "0482.20046",
+        "0889.20042",
+        "0489.20053",
+        "1078.16051",
+        "1583.20097",
+        "0596.20065"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ti:\"semigroup distance\"",
+      "total": 1,
+      "utc": "2026-12-20T05:15:25Z",
+      "returned_zbl_identifiers": [
+        "0809.20056"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ti:\"semigroup distances\"",
+      "total": 3,
+      "utc": "2026-12-20T05:22:57Z",
+      "returned_zbl_identifiers": [
+        "1181.20062",
+        "1153.20049",
+        "1333.20063"
+      ]
+    },
+    {
+      "service": "zbMATH Open",
+      "query": "ti:\"commutative idempotent groupoids\"",
+      "total": 1,
+      "utc": "2026-12-20T05:31:42Z",
+      "returned_zbl_identifiers": [
+        "1322.08003"
+      ]
+    },
+    {
+      "service": "OpenAlex works filter",
+      "query": "title.search:\"groupoids and the associative law\"",
+      "total": 2,
+      "retrieved": 2,
+      "ids_if_short": [
+        "https://openalex.org/W2600341107",
+        "https://openalex.org/W2599698849"
+      ]
+    },
+    {
+      "service": "OpenAlex works filter",
+      "query": "title.search:associative triples in some classes of groupoids",
+      "total": 0,
+      "retrieved": 0,
+      "ids_if_short": []
+    },
+    {
+      "service": "OpenAlex works filter",
+      "query": "cites:W2736713716",
+      "total": 2,
+      "retrieved": 2,
+      "ids_if_short": [
+        "https://openalex.org/W2008011518",
+        "https://openalex.org/W2009596713"
+      ]
+    },
+    {
+      "service": "OpenAlex works filter",
+      "query": "cites:W2736855133",
+      "total": 2,
+      "retrieved": 2,
+      "ids_if_short": [
+        "https://openalex.org/W2017271227",
+        "https://openalex.org/W2586187096"
+      ]
+    },
+    {
+      "service": "OpenAlex works filter",
+      "query": "title.search:\"associative triples\"",
+      "total": 106,
+      "retrieved": 100,
+      "ids_if_short": []
+    },
+    {
+      "service": "Semantic Scholar bulk",
+      "query": "\"associative triples in some classes of groupoids\"",
+      "total": 0,
+      "retrieved": 0
+    },
+    {
+      "service": "Semantic Scholar bulk",
+      "query": "\"groupoids and the associative law\"",
+      "total": 7,
+      "retrieved": 7
+    },
+    {
+      "service": "Semantic Scholar bulk",
+      "query": "\"associative triples\"",
+      "total": 231,
+      "retrieved": 231
+    },
+    {
+      "service": "Crossref works, query.bibliographic",
+      "query": "Groupoids and the associative law IX Drápal Ježek Kepka 1997 associative triples",
+      "retrieved": 50
+    }
+  ]
+}

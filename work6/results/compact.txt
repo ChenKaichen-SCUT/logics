@@ -1,0 +1,24 @@
+Shifts 11 954 1074 high end 1210
+Shifts 12 1188 1368 high end 1554
+Shifts 13 1446 1686 high end 2016
+Shifts 14 1728 2040 high end 2434
+Shifts 15 2034 2430 high end 3030
+Shifts 16 None 2856 high end 3456
+Double sum 5 mesh 28 complete through 200
+Double sum 7 mesh 28 complete through 588
+Double sum 9 mesh 30 complete through 1296
+Double sum 11 mesh 28 complete through 2420
+Archive-independent interval checks passed.
+Gap codes checked 96
+Full spectrum 5 extra 24 total 50
+Full spectrum 6 extra 18 total 90
+Full spectrum 7 extra 15 total 147
+Full spectrum 8 extra 15 total 224
+Full spectrum 9 extra 4 total 324
+Full spectrum 10 extra 3 total 450
+Full spectrum 11 extra 0 total 605
+Full spectrum 12 extra 0 total 792
+Full spectrum 13 extra 5 total 1014
+Full spectrum 14 extra 12 total 1274
+Full spectrum 15 extra 0 total 1575
+Full spectrum 16 extra 0 total 1920

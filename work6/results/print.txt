@@ -1,0 +1,3 @@
+Printed base words and nine success lists verified.
+Printed order-four witnesses and 96 codes re-evaluated by ordered triples.
+All printed shift endpoints verified.

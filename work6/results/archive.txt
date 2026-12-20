@@ -1,0 +1,18 @@
+n=5 targets 4..100: 49
+n=6 targets 102..180: 40
+n=7 targets 182..294: 57
+n=8 targets 296..448: 77
+n=9 targets 450..648: 100
+n=10 targets 650..900: 126
+n=11 targets 902..1210: 155
+n=12 targets 1212..1584: 187
+n=13 targets 1586..2028: 222
+n=14 targets 2030..2548: 260
+15 padded <= 2548, I 2854..3150 + 2850, II 2654..2950 + 2650
+n=15 targets 2550..2652: 52
+16 padded <= 3150, I 3464..3840 + 3460, II 3164..3540 + 3160
+n=16 targets 3152..3162: 6
+17 padded <= 3840, I 4134..4624 + 4130, II 3714..4204 + 3710
+18 padded <= 4624, I 4864..5508 + 4860, II 4304..4948 + 4300
+Derived 1331 SHA256 a6a1e07912bc09fb6595432becbbebe91f53e6e73c4fc4453b0f6c61769f2a5c
+Verified 1331 distinct targets, 2203331 ordered triples.

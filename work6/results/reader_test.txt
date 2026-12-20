@@ -1,0 +1,9 @@
+Clean reader bundle, without source directory
+verify.py  PASS  stdout matches results/seeds.txt
+compact.py  PASS  stdout matches results/compact.txt
+check_print.py  PASS  stdout matches results/print.txt
+Restored two source TSV files only
+verify.py archive  PASS  stdout matches results/archive.txt
+stress.py  PASS  stdout matches results/stress.txt
+derive_codes.py  PASS  stdout matches results/discovery.txt
+All files within the extracted bundle match SHA256SUMS after execution.

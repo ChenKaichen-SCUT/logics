@@ -1,0 +1,383 @@
+% Standalone mathematical note. Compile with pdflatex twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,geometry,xcolor,fancyhdr}
+\geometry{left=23mm,right=23mm,top=25mm,bottom=24mm,headheight=26pt,headsep=8mm,footskip=12mm}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{173453}
+\definecolor{accent}{HTML}{006C6A}
+\definecolor{soft}{HTML}{EDF6F5}
+\definecolor{muted}{HTML}{516879}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,
+ pdftitle={The full defect spectrum and semilattice repair},
+ pdfauthor={ChatGPT, working note for the logics project}}
+\newcommand{\repo}{https://github.com/ChenKaichen-SCUT/logics/blob/623d347af39775b196c949faeb63e69ad441d845/work5}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}\bfseries FINITE ALGEBRA\quad / \quad RESEARCH NOTE}
+\fancyhead[R]{\sffamily\small\color{accent}20 DEC 2026 \quad $\cdot$ \quad DRAFT}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Semilattice repair \quad / \quad Companion to revision 623d347}
+\fancyfoot[R]{\sffamily\small\color{ink}\bfseries \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.1pt plus 0.8pt minus 0.5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\newcounter{partnote}
+\newcommand{\topic}[2]{\stepcounter{partnote}\pdfbookmark[1]{#2}{sect\arabic{partnote}}{\sffamily\bfseries\color{accent}\small #1\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{20.74}{24}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\lead}[1]{\par\noindent{\color{ink}\sffamily\bfseries #1}\enspace}
+\newcommand{\panel}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\colorbox{soft}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gap}{\mathord R}
+\newcommand{\wref}{\href{\repo/paper.tex}{[W]}}
+\newcommand{\dref}{\href{https://dml.cz/dmlcz/142683}{[DJK]}}
+\newcommand{\subhead}[1]{\par\vspace{2pt}{\sffamily\bfseries\large\color{ink}#1}\par}
+\renewcommand{\baselinestretch}{1.075}
+\raggedbottom
+\begin{document}
+\topic{01 \quad RESULTS AND DEPENDENCIES}{The full defect spectrum and semilattice repair}
+{\large\color{muted}A proposed extension of the growth theorem to the largest possible defect}
+\par\smallskip
+\lead{Setting.} A table $T$ of order $n\ge1$ is a commutative idempotent binary
+operation on an $n$-element set. Define
+\[
+ D(T)=\#\{(x,y,z):(xy)z\ne x(yz)\},\qquad
+ M(n)=n^2(n-1),\qquad R(T)=M(n)-D(T).
+\]
+We count ordered triples, including repetitions. All $n^2$ triples with $x=z$
+associate by commutativity. Thus $R$ counts the remaining successful triples.
+Write $\D_n$ for the set of attainable $D$ at order $n$.
+
+A repair replaces $T$ by a semilattice operation on exactly the same set.
+Its cost is the number of changed unordered pairs of distinct elements.
+Let $\delta(T)$ be the minimum cost and $g_n(k)$ the largest $\delta(T)$ among
+tables of order $n$ and defect exactly $k$.
+
+\panel{\textbf{Theorem A \quad Exact spectrum.} For every $n\ge5$,
+\[
+  \D_n=\{0\}\cup\{4,6,8,\ldots,M(n)\}.
+\]
+At orders one and two the spectrum is $\{0\}$. At orders three and four it is
+$\{0,4,6,10,18\}$ and $\{0\}\cup\{4,6,\ldots,42\}$, respectively.}
+
+\panel{\textbf{Theorem B \quad Uniform growth.} Whenever $k\in\D_n$,
+$k\ge24$ and $k\ne26$,
+\[
+  \frac{n\min\{k,n\}}{3072}\ \le\ g_n(k)\ \le\ n\min\{k,n\}.
+\]
+In particular the same constants work as $k/n^3$ tends to one.
+The exception at $26$ concerns distance. That defect is attainable.}
+
+\subhead{Which parts need finite witnesses?}
+\lead{Elementary extremal result.} Pages 2--3 determine the two endpoints
+among nonassociative tables, as asked in \dref, Problem 11.2(ii).
+Four displayed even-order tables suffice for the general minimum.
+
+\lead{Independent asymptotic route.} Page 4 proves Theorem B for all
+sufficiently large $n$, using Theorem 1 of \wref\ for one fixed density and
+five small tables printed here. It does not use the archive.
+
+\lead{All orders.} Pages 5--6 use 1,331 positive witnesses for Theorem A.
+Theorem B then uses only the shared construction and upper bound of \wref.
+There is no SAT exclusion step in this note.
+
+\medskip
+{\small\color{muted}Working draft by ChatGPT for independent review.
+The referenced project results are inputs. No claim of priority or peer review is made.}
+
+\newpage
+\topic{02 \quad CONSTRUCTION}{Counting successes across three blocks}
+Let $s\ge3$ be odd, $s\le t\le2s$, and $n=2s+t$. Use disjoint blocks $A,B,C$
+of sizes $s,s,t$. Each has any commutative idempotent internal table, with
+outputs in that block. Index $A,B$ by $\Z_s$. The $C$-labels are the ordinary
+residues in $\Z_s$ and $t-s$ extra labels $\bar p$ with distinct underlying
+residues $p$. All index arithmetic is modulo $s$.
+
+\panel{The mixed products in both constructions are
+\[
+ A_aB_b=C_a,\qquad A_aC_c=B_{Q_c(a)},\qquad B_bC_c=A_{P_c(b)}.
+\]
+\textbf{I.} For ordinary $c$ set $P_c(x)=Q_c(x)=c-x$. For barred labels set
+$Q_{\bar p}(x)=x+p$ and $P_{\bar p}(x)=x+1-p$.\\[3pt]
+\textbf{II.} Take $P_c=Q_c=\mathrm{id}$ for every label.}
+
+\lead{Gluing identities.} Put $J=2s\,t(t-1)$. Then
+\[
+ R_{\rm I}=R_A+R_B+R_C,\qquad R_{\rm II}=R_A+R_B+R_C+J.
+\]
+To see this, project to the three blocks indexed by $\Z_3$. Their induced
+operation is $i\circ j=-i-j$. Its two evaluations are $i+j-k$ and $-i+j+k$,
+equal precisely when $i=k$. Thus different outer blocks always fail.
+
+Consider mixed triples with distinct outer elements of the same block.
+The following entries are the two output indices, in the same output block.
+Here $c,d$ may be barred, and $a,a',b,b',x$ are ordinary.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Outer elements & Middle & Indices compared\\
+\midrule
+$A_a,A_{a'}$ & $B_b$ & $Q_a(a'),\,Q_{a'}(a)$\\
+$A_a,A_{a'}$ & $C_c$ & $a',\,a$\\
+$B_b,B_{b'}$ & $A_a$ & $P_a(b'),\,P_a(b)$\\
+$B_b,B_{b'}$ & $C_c$ & $P_c(b),\,P_c(b')$\\
+$C_c,C_d$ & $A_x$ & $P_dQ_c(x),\,P_cQ_d(x)$\\
+$C_c,C_d$ & $B_x$ & $Q_dP_c(x),\,Q_cP_d(x)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first four comparisons are unequal by oddness and bijectivity.
+In I the last two differences are $2(d-c)$ for ordinary labels,
+$\pm2(p-q)$ for $\bar p,\bar q$, and $1$ for $c$ ordinary and $d$ barred
+($-1$ in reverse order). None vanishes. In II the last two comparisons
+always agree, giving exactly $J$ extra successes.
+
+\lead{Distance in either construction.} For each $(a,b)$, keeping
+$A_aB_b=C_a$ forces $B_b\star C_a=C_a$ by absorption in a repair.
+The old output of the latter pair lies in $A$. Hence at least one of
+$\{A_a,B_b\}$ and $\{B_b,C_a\}$ must change. These $s^2$ two-pair sets
+are disjoint, so $\delta\ge s^2$. This also holds inside a larger table
+with all outside outputs available in the repair.
+
+\newpage
+\topic{03 \quad EXTREMA}{The two endpoints and the small orders}
+\lead{The universal restrictions.} Reversing a triple pairs failures without
+fixed points. For three distinct inputs the three possible values are
+$(xy)z,(yz)x,(zx)y$. Every pair of bracketings is compared twice, so the
+contribution is $0,4$ or $6$. With two distinct inputs $x,y$ and $v=xy$,
+the contribution is two per failed equality $xv=v$ or $yv=v$.
+If $xv\ne v=yv$, then $v$ differs from $x,y$ and
+$(xy)v=v\ne x(yv)$ gives a distinct-input failure. Thus $D=2$ is impossible.
+
+\lead{The largest defect.} At every odd order $m$ the midpoint table
+$xy=(x+y)/2$ in $\Z_m$ has $R=0$. Indeed the difference of its evaluations
+is $(z-x)/4$. At even orders $6,8,10,14$ the following tables have $R=0$.
+Digits encode the strict upper triangle in row order, starting at index zero,
+with $\mathtt{A}=10,\ldots,\mathtt{D}=13$. Concatenate the two lines at 14.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Order & Upper triangle\\
+\midrule
+6 & \texttt{315324504431220}\\
+8 & \texttt{2146116053374013507270213262}\\
+10 & \texttt{918713523785686579339463605958180704227941254}\\
+14 & \texttt{DC98314136D14DD70DC26290079C944A1DA890C126D77A05}\\
+ & \texttt{5A80C8389AB87A38C348971326343442B6118C2BA43}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use I with $(s,t)=(3,6)$ and $(5,6)$ for $12,16$, respectively. For
+$n\ge17$ take $s$ the least odd integer at least $n/4$ and $t=n-2s$.
+Then $s\le n/3$ by inspection for $17\le n\le23$ and since $s<n/4+2$
+thereafter. Thus $s\le t\le2s$, and induction gives $R=0$.
+
+\lead{Orders one through three.} Up to order two all tables are chains.
+Call a distinct pair conservative when it returns one input. At order three,
+zero or one conservative pair gives respectively the words
+$\mathtt{210},\mathtt{010}$ up to relabelling. With two such pairs the
+possibilities are $\mathtt{201},\mathtt{202},\mathtt{221},\mathtt{222}$ after
+fixing $01=2$. With three, the winners form a chain or a cycle.
+These give exactly the spectrum in Theorem A. Adjoining an absorbing
+element preserves $D$, so $4$ is attained at every $n\ge3$.
+
+\lead{Order four.} Each conservative pair adds four to $R$. If none is
+conservative, orient each edge of $K_4$ toward the product of the
+complementary pair. The four tournaments up to isomorphism have
+representatives $\mathtt{332321},\mathtt{212001},\mathtt{332301},\mathtt{332001}$
+with $R=10,6,6,6$. Indeed a source or sink reduces to three vertices,
+and the remaining score sequence $(1,1,2,2)$ has one type.
+
+If only $ab=a$ is conservative, $ac=b$ or $ad=b$ forces two equal
+bracketings on $abc$ or $abd$. Otherwise $ac=d,ad=c$. For
+$(bc,bd)=(a,a),(d,c)$ one has $(ac)b=(bc)a$. For $(a,c),(d,a)$ one has
+$(bc)d=(bd)c$. Thus $R\ge6$ and $D\le42$.
+For $D=4,6,\ldots,42$ in order, the following words suffice.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\texttt{120012}&\texttt{110212}&\texttt{133033}&\texttt{123102}&\texttt{112123}\\
+\texttt{100310}&\texttt{021111}&\texttt{320332}&\texttt{102131}&\texttt{203210}\\
+\texttt{223121}&\texttt{220310}&\texttt{301210}&\texttt{220303}&\texttt{012031}\\
+\texttt{331323}&\texttt{212100}&\texttt{301201}&\texttt{210321}&\texttt{232021}
+\end{tabular}
+\end{center}
+
+\newpage
+\topic{04 \quad A ROUTE WITHOUT THE WITNESS ARCHIVE}{Removing the density cutoff for large orders}
+This proof of Theorem B for all sufficiently large $n$ uses only
+construction I, the explicit tables on page 3, one five-element table,
+and the growth theorem of \wref\ at the single constant $\lambda=511/512$.
+
+\subhead{Every fixed even gap occurs at all large odd orders}
+At order five the word $\mathtt{2112040432}$ has $D=98$, hence $R=2$.
+The midpoint has $R=0$. Given $R=2j$ choose $d\ge0$ with $3^d\ge j$.
+Take $3^d$ tables of order five, exactly $j$ of gap two and the others of
+gap zero. Apply I repeatedly to groups of three equal-sized blocks. This
+gives an odd order $a=5\cdot3^d$ with gap $R$.
+
+If an odd $s\ge5$ realizes this gap, so does every odd $n$ from $3s$ to
+$4s-1$. Place that table in one $s$-block of I, filling the two remaining
+odd blocks by midpoints. For consecutive odd $s$ the output intervals
+have no missing odd order, since $3(s+2)\le4s+1$.
+
+Consequently an interval of attainable odd orders $[a_i,b_i]$ gives
+$[a_{i+1},b_{i+1}]=[3a_i,4b_i-1]$ on the odd integers. From $a_0=b_0=a$
+we obtain $a_i=3^ia$ and $b_i=4^i(a-1/3)+1/3$. Hence $b_i/a_i$ tends
+to infinity. All successive intervals eventually overlap, as required.
+
+\subhead{A growing gap reduces to one fixed density}
+Take an even $k$ with $\lambda n^3<k\le M(n)$ and write
+$R=M(n)-k<n^3/512$. Use the split $s,s,t$ from page 3. It suffices to
+realize $R$ at odd order $s$, since the other two blocks admit gap zero.
+In particular $s\ge n/4>2R^{1/3}$.
+
+For large $R$, start at $s$ and repeatedly take the least odd integer at
+least one quarter of the current order, stopping before the next step would
+go below $2R^{1/3}$. Each step uses a valid split from page 3.
+The final odd order $z$ satisfies
+\[
+  2R^{1/3}\le z<8R^{1/3}.
+\]
+The strict upper bound follows since the proposed next order is at
+least $z/4$. Thus $k'=M(z)-R$ is even and satisfies
+\[
+  (7/8)z^3-z^2\le k'<(511/512)z^3 .
+\]
+Choose a fixed threshold on $R$ large enough that $k'>26$, all splits are
+valid and $z$ is above the order threshold of \wref, Theorem 1 at this
+fixed $\lambda$. That theorem gives the desired table at $z$.
+Undo each step with I, using midpoints in the other two odd blocks.
+The finitely many gaps below the threshold are handled simultaneously
+by the preceding fixed-gap argument once $n$ is large.
+
+\lead{Example.} At order 17 take $(s,s,t)=(5,5,7)$. Use the word of
+gap two in $A$ and midpoints in $B,C$. Construction I gives
+$D=17^2\cdot16-2=4622$ and forces at least $25$ edits.
+The example file records the resulting table, without claiming optimality.
+
+\panel{The outer application of I gives $\delta\ge s^2\ge n^2/16$ in the
+entire upper tail. For $k\le\lambda n^3$ use \wref, Theorem 1 directly,
+with its original exception at $26$. Its general upper bound also applies
+to the tail. No limit of order thresholds as $\lambda$ varies is needed.}
+
+\newpage
+\topic{05 \quad EXACT SPECTRUM}{Realizing each even defect from four onward}
+\lead{Interval addition.} Suppose that each of the three block sizes
+$s,s,t$ has the full spectrum in Theorem A, with $s\ge5$.
+Put $S=2M(s)+M(t)$ and $J=2s\,t(t-1)$. Sums of the three defects attain
+$0$ and every even integer from $4$ to $S$. Indeed, fill successive blocks
+up to capacity. If this leaves a remainder of two, reduce the last full
+allocation by two and use four in the next block. All capacities are at
+least $100$. Therefore the local gaps sum to every even number from zero
+to $S-4$, as well as $S$.
+
+By I and II the attainable gaps include the even integers in
+$[0,S-4]$ and $[J,J+S-4]$. To see that these intervals overlap, write
+$v=t/s\in[1,2]$. Then
+\[
+ S-J=2s^2(s-1)-(2s-t)t(t-1)
+ \ \ge\ (22/27)s^3-2s^2>4 ,
+\]
+since $v^2(2-v)\le32/27$. Thus every even defect in the interval
+\[
+             M(n)-S-J+4\ \le\ k\ \le\ M(n)                  \tag{1}
+\]
+is realized with distance at least $s^2$.
+
+\lead{Induction for $n\ge17$.} Use the split on page 3. By convexity
+of $M(x)=x^3-x^2$ on $[1,\infty)$ and $n/3\le t\le n/2$,
+\[
+ S\ge 3M(n/3)=n^2(n-3)/9,\qquad
+ J=(n-t)t(t-1)\ge 2n^2(n-3)/27 .
+\]
+The second inequality uses that $t(n-t)$ and $t-1$ increase over this range.
+For $n\ge18$ we have
+\[
+ S+J\ge 5n^2(n-3)/27\ge 3n^2-5n+4=M(n)-M(n-1)+2 .
+\]
+Check $18,19$ directly. From $20$ onward $5(n-3)/27>3$ suffices.
+At $17$ one has $(s,t)=(5,7)$ and $S+J=914\ge786$.
+Hence (1) contains every even $k>M(n-1)$ up to $M(n)$. Adjoining one
+absorbing element to an order $n-1$ table handles all lower attainable
+values. This proves the induction step.
+
+\subhead{Finite positive witnesses for the induction base}
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n$ & Even $k$ in \texttt{spectrum.tsv} & Count & Remaining upper tail\\
+\midrule
+5 & $4$ through $100$ & 49 & none\\
+6--14 & $M(n-1)+2$ through $M(n)$ & 1,224 & none\\
+15 & $2550$ through $2652$ & 52 & (1) from $2654$\\
+16 & $3152$ through $3162$ & 6 & (1) from $3164$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $15,16$ the splits are $(5,5,5)$ and $(5,5,6)$. At each order above
+five, pad earlier witnesses by absorption for the lower interval.
+A chain has defect zero. The file supplies one table per listed target.
+Direct evaluation of its ordered triples suffices to check each row.
+Together with page 3 this proves Theorem A.
+
+\newpage
+\topic{06 \quad UNIFORM DISTANCE}{An explicit bound at every realizable order}
+\lead{Input from the project.} Sections 2--3 of \wref\ provide a table
+$A_{m,r}$ with an absorbing zero for all positive integers $m,r$. It has
+$1+14m+6r$ points, defect $24m$ and repair cost at least $mr$.
+This lower bound still holds after adding disjoint tables whose mixed
+products with the original block and with each other go to the original
+zero. Mixed triples associate, so defects add. The argument in \wref\
+allows any output and any changes to the zero row.
+
+\lead{Upper bound.} As in \wref, let $E$ be the set of elements that occur
+in a failure. By the multiset count on page 3, $|E|\le D$. Its complement
+is closed under the operation. Indeed for $c,d$ in that complement and arbitrary $x,y$,
+\[
+ (cd)(xy)=c(d(xy))=c((dx)y)=((cd)x)y .
+\]
+Exchanging $x,y$ gives the other bracketing, so $cd$ cannot occur in
+a failure. The complement, if nonempty, is a semilattice. Keep it and
+place $E$ in a chain above it. This costs at most $n|E|$, giving
+$\delta\le n\min\{D,n\}$.
+
+\lead{Lower bound.} Fix a realizable $k\ge24$, $k\ne26$. For $n\le55$
+the claimed lower bound is at most $55^2/3072<1$, and every table of
+positive defect requires a change. For $n\ge56$ put
+$b_0=\lfloor n/3\rfloor-1\ge17$ and $L=\min\{k,n\}$.
+
+\lead{Case 1.} Suppose $k\le M(b_0)$. Choose
+\[
+ m=\max\{1,\lfloor L/48\rfloor\},\quad r=\lfloor n/16\rfloor,\quad
+ b=n-1-14m-6r .
+\]
+Since $m\le n/48$, we have $b\ge n/3-1\ge b_0$.
+If $m=1$, then $q=k-24m$ is zero or even and at least four.
+If $m>1$, then $q\ge k/2$. In either case $q\le M(b)$, so Theorem A
+supplies a table on exactly $b$ elements of defect $q$. Attach it as in
+the input above. Since $m\ge L/96$ and $r\ge n/32$, this gives
+$\delta\ge mr\ge nL/3072$.
+
+\lead{Case 2.} Suppose $k>M(b_0)$. Let $h$ be least with $M(h)\ge k$.
+Then $n\ge h>b_0$, so $h\ge18$ and $h\ge n/4$. Since $k>M(h-1)$,
+page 5 realizes $k$ at order $h$ by a gluing with $s\ge h/4$. Adjoin
+$n-h$ successive absorbing elements. The disjoint constraints of page 2
+survive all such extensions, giving
+$\delta\ge s^2\ge n^2/256\ge nL/3072$.
+This proves Theorem B.
+
+\subhead{References and scope}
+{\small
+\dref\ A. Dr\'apal, J. Je\v{z}ek and T. Kepka. \emph{Groupoids and the
+associative law IX}. Acta Univ. Carolin. Math. Phys. 38(1) (1997), 39--52.
+By Sections 1.1 and 11.2(ii), only nonassociative tables count. For
+$n\ge3$ the maximum successful count is $n^3-4$ and the minimum is
+$n^2$ except at $n=4$, where it is $22$. Both extrema are $-1$ by convention
+for orders one and two.
+
+\wref\ \emph{Semilattice repair at a prescribed associativity defect}, project draft,
+revision \texttt{623d347}, \texttt{work5/paper.tex}. The repair statements
+here require semilattice targets. Arbitrary associative targets are outside
+their scope.}
+\end{document}

@@ -1,0 +1,45 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,geometry,xcolor}
+\geometry{left=20mm,right=20mm,top=18mm,bottom=17mm}
+\definecolor{ink}{HTML}{153B55}
+\definecolor{greenink}{HTML}{006059}
+\usepackage{hyperref}
+\hypersetup{pdftitle={第六轮研究摘要：结合失败数谱与全范围修复增长},colorlinks=true,urlcolor=greenink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\large\bfseries\color{ink}#1}\par}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedright\arraybackslash}X}
+\newcommand{\key}[1]{\leavevmode{\color{greenink}\bfseries #1}}
+\begin{document}
+{\small\color{greenink}\bfseries 有限代数 \quad / \quad 第六轮研究 \hfill 独立审查摘要 \quad 1 / 1}\par
+{\color{greenink}\hrule height 0.75pt}
+\vspace{9pt}
+{\LARGE\bfseries\color{ink}结合失败数谱与全范围修复增长}\par
+交换幂等表的阶为 $n$。$D$ 计失败的有序三元组，包含重复输入。成功数为 $n^3-D$。令 $M(n)=n^2(n-1)$。本轮核查支持补稿的两种拼接、完整谱和全范围增长定理。
+\head{修复下界覆盖最大缺陷}
+在原集合上修成半格，按改变的非对角无序对计费。$g_n(k)$ 是所有恰有 $k$ 个失败的表中，最小修复费用的最大值。每个可实现的 $k\ge24$ 且 $k\ne26$ 都满足
+\[
+\color{greenink}\boxed{\displaystyle
+\frac{n\min\{k,n\}}{3072}\ \le\ g_n(k)\ \le\ n\min\{k,n\}} .
+\]
+常数与阶数、失败密度无关。26 可以实现，其有界性见固定缺陷稿。拼接中有 $s^2$ 组互不相交的强制地址，即使修复可输出扩张后的新点，下界仍成立。
+\head{成功数极值与完整失败数谱}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}L{18mm}L{28mm}L{29mm}R@{}}
+\toprule
+阶数 & 最大成功数 & 最小成功数 & 全部可实现的失败数\\ \midrule
+$1,2$ & $-1$ & $-1$ & $0$\\
+$3$ & $23$ & $9$ & $0,4,6,10,18$\\
+$4$ & $60$ & $22$ & $0$ 及 $4$ 至 $42$ 的全部偶数\\
+$\ge5$ & $n^3-4$ & $n^2$ & $0$ 及 $4$ 至 $M(n)$ 的全部偶数\\ \bottomrule
+\end{tabularx}
+{\small 极值只取非结合表。前两阶的 $-1$ 是全结合时的约定。失败数谱包含结合表。}\par
+\head{哪些结论需要计算}
+\key{正文可逐项纸笔检查。} 三块允许重复使用置换类型后，重数 $m_p$ 额外贡献 $2s\sum_p m_p(m_p-1)$ 个成功。在 $5,7,9,11$ 阶，各阶局部谱与自身的和集覆盖从零到两倍上限的偶数，唯独缺少 2。由此从 15 阶起证明完整谱，17 阶起得到高端距离证书。全阶增长定理只需正文印出的少量小表算术。
+\par\key{小阶完整谱单列计算机辅助证明。} 原档案 1,331 个目标全部通过，共直接检查 2,203,331 个有序三元组。另一份证书用八张底表和 96 个修改码补足 5 至 14 阶，已核对英文稿。
+\head{文献与适用边界}
+\href{https://dml.cz/handle/10338.dmlcz/142684}{Drápal、Ježek、Kepka 第 IX 篇问题 11.2(ii)} 只问两端。奇数阶最小成功数已由旧结果推出。未核实到给出全部答案的后续论文，引文索引存在漏项，保留优先权判断。
+\par 同载体任意半群的稳定性反例另有证明。该例补一点即可低成本还原为群，允许添点的稳定性仍待研究。
+\end{document}
