@@ -1,0 +1,25 @@
+4513 4564 zywx swap True
+  parameter 1 n 10 D 80 benchmark 80
+  parameter 2 n 18 D 576 benchmark 576
+  parameter 3 n 36 D 7776 benchmark 7776
+4371 4686 xwzy swap True
+  parameter 1 n 11 D 176 benchmark 176
+  parameter 2 n 20 D 1280 benchmark 1280
+  parameter 3 n 39 D 16848 benchmark 16848
+4526 4568 yzwx swap True
+  parameter 1 n 5 D 155 benchmark 1000
+  parameter 2 n 8 D 672 benchmark 4096
+  parameter 3 n 11 D 1793 benchmark 10648
+4543 4553 ywzx swap True
+  parameter 1 n 6 D 488 benchmark 2640
+  parameter 2 n 19 D 25845 benchmark 92036
+  parameter 3 n 48 D 528084 benchmark 1607040
+4517 4537 zwyx swap True
+  parameter 1 n 6 D 6 benchmark 6
+  parameter 2 n 11 D 22 benchmark 22
+  parameter 3 n 16 D 48 benchmark 48
+4535 4567 xzwy swap True
+  parameter 1 n 6 D 6 benchmark 6
+  parameter 2 n 11 D 22 benchmark 22
+  parameter 3 n 16 D 48 benchmark 48
+PASS

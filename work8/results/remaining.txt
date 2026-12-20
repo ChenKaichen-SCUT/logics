@@ -1,0 +1,59 @@
+4513 4564 zywx True
+4371 4686 xwzy True
+4526 4568 yzwx True
+4543 4553 ywzx True
+4517 4537 zwyx True
+4535 4567 xzwy True
+4552 4552 xwzy True
+4562 4562 xywz True
+4558 4558 yxwz True
+3338 4150 yxwz False
+3535 4001 yxwz False
+3541 3947 yxwz False
+3634 3933 yxwz False
+3738 3798 yxwz False
+3744 3744 yxwz False
+4519 4559 zxwy True
+4520 4520 zwxy True
+[(('gap', 'all (vacuous)'), 75), (('identical', 'all'), 1), (('stable', '1'), 72), (('stable', '1/2'), 55), (('stable', '1/3'), 2), (('stable', '[1/3,1/2]'), 2), (('stable', '[1/8,1/2]'), 1), (('stable', '[1/9,1/2]'), 1), (('unstable', 'none'), 129)]
+[(('gap', 'all (vacuous)'), 75), (('identical', 'all'), 1), (('stable', '1'), 72), (('stable', '1/2'), 58), (('stable', '1/3'), 2), (('stable', '[1/3,1/2]'), 3), (('stable', 'sup=1/2 (endpoint open)'), 2), (('unstable', 'none'), 125)]
+4552 family 1 n 12 D 564 <= 62208
+4552 family 2 n 15 D 3072 <= 121500
+4552 family 3 n 18 D 8748 <= 209952
+4562 family 1 n 12 D 564 <= 62208
+4562 family 2 n 15 D 3072 <= 121500
+4562 family 3 n 18 D 8748 <= 209952
+4558 family 1 n 7 D 576 <= 5488
+4558 family 2 n 10 D 2624 <= 16000
+4558 family 3 n 13 D 7008 <= 35152
+3338 family 1 n 3 D 10 <= 36
+3338 family 2 n 4 D 21 <= 64
+3338 family 3 n 5 D 36 <= 100
+3535 family 1 n 3 D 9 <= 9
+3535 family 2 n 4 D 16 <= 16
+3535 family 3 n 5 D 25 <= 25
+3535 separation 1 n 6 D 144 <= 864
+3535 separation 2 n 16 D 12288 <= 32768
+3535 separation 3 n 40 D 537600 <= 1024000
+3541 family 1 n 3 D 3 <= 3
+3541 family 2 n 4 D 8 <= 8
+3541 family 3 n 5 D 15 <= 15
+3541 separation 1 n 4 D 28 <= 128
+3541 separation 2 n 6 D 128 <= 432
+3541 separation 3 n 10 D 736 <= 2000
+3634 family 1 n 10 D 80 <= 80
+3634 family 2 n 20 D 640 <= 640
+3634 family 3 n 40 D 8640 <= 8640
+3738 family 1 n 4 D 64 <= 64
+3738 family 2 n 6 D 192 <= 192
+3738 family 3 n 8 D 384 <= 384
+3744 family 1 n 4 D 64 <= 64
+3744 family 2 n 6 D 192 <= 192
+3744 family 3 n 8 D 384 <= 384
+4519 family 1 n 6 D 6 <= 6
+4519 family 2 n 11 D 22 <= 22
+4519 family 3 n 16 D 48 <= 48
+4520 family 1 n 6 D 6 <= 6
+4520 family 2 n 11 D 22 <= 22
+4520 family 3 n 16 D 48 <= 48
+PASS

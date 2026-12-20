@@ -1,0 +1,14 @@
+3338 necessary conditions / 16 tables, exact 6
+3535 necessary conditions / 16 tables, exact 4
+3541 necessary conditions / 16 tables, exact 5
+3634 necessary conditions / 16 tables, exact 3
+4552 necessary conditions / 16 tables, exact 2
+4558 necessary conditions / 16 tables, exact 2
+4562 necessary conditions / 16 tables, exact 2
+3738 necessary conditions / 16 tables, exact 3
+3744 necessary conditions / 16 tables, exact 4
+4519 18 exact grids, 18 perturbed grids, 240 random inputs, (1) and (2) OK
+4520 18 exact grids, 18 perturbed grids, 240 random inputs, (1) and (2) OK
+3738 18 exact grids, 18 perturbed grids, 240 random inputs, (1) and (2) OK
+3744 18 exact grids, 18 perturbed grids, 240 random inputs, (1) and (2) OK
+PASS

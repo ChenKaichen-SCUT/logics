@@ -1,0 +1,11 @@
+reverse alias C 1 YES 1 NO 0
+reverse alias C 2 YES 1/2 NO 0
+reverse alias C 3 YES 1/3 NO 0
+reverse alias C 4 YES 1/4 NO 0
+adaptive terminal mismatch rate 2/5 posterior H equals revealed coordinate
+ideal adaptive seven-step histories 4 coin tapes 128 all unused coordinates conditionally free
+k=4 type patterns incl. one consolidated inert type 50625
+YES singleton assignments (one copy per vector) 98304
+NO shift 0 selected 32768 cells per node 256 multiplicity 128 max combined 256
+NO shift 1 selected 32768 cells per node 256 multiplicity 128 max combined 256
+PASS

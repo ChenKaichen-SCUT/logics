@@ -1,0 +1,8 @@
+two labels / biases multiple of 1/5 576 zero success 112 unreachable bad pairs 8 max mean 13/9
+fresh table / term combinations 1500
+rare gate / conditional mean 10^12, unconditional 1/2 rejection 1/4000000000000
+pointwise ratio 2 blocks 1/2
+pointwise ratio 4 blocks 1/4
+pointwise ratio 8 blocks 1/8
+pointwise ratio 16 blocks 1/16
+PASS

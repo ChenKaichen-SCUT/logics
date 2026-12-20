@@ -1,0 +1,6 @@
+binary abstract instances 32768 selected sizes [(0, 26000), (1, 5256), (2, 1512)]
+nonuniform abstract samples 4000 selected sizes [(0, 2545), (1, 875), (2, 389), (3, 131), (4, 41), (5, 11), (6, 8)]
+4517 1086 postconditions [('exact', 51), ('fixed', 751), ('no-fixed', 284)]
+4535 1086 postconditions [('exact', 29), ('symmetric', 1057)]
+4543 1086 postconditions [('cubic', 963), ('empty', 94), ('exact', 29)]
+PASS
