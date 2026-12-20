@@ -1,0 +1,15 @@
+*	u	x	y	f	g	0	a	c	p	q	b	t	r	s
+u	u	u	u	u	u	0	0	c	0	0	0	c	0	c
+x	u	x	u	x	u	0	0	c	p	0	0	c	p	c
+y	u	u	y	u	y	0	0	c	0	q	0	c	q	c
+f	u	x	u	f	t	0	a	c	p	0	b	t	p	t
+g	u	u	y	t	g	0	a	c	0	q	a	t	q	s
+0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+a	0	0	0	a	a	0	a	0	0	0	a	a	0	a
+c	c	c	c	c	c	0	0	c	0	0	0	c	0	c
+p	0	p	0	p	0	0	0	0	p	0	0	0	p	0
+q	0	0	q	0	q	0	0	0	0	q	0	0	q	0
+b	0	0	0	b	a	0	a	0	0	0	b	a	0	a
+t	c	c	c	t	t	0	a	c	0	0	a	t	0	t
+r	0	p	q	p	q	0	0	0	p	q	0	0	r	0
+s	c	c	c	t	s	0	a	c	0	0	a	t	0	s

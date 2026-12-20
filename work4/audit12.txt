@@ -1,0 +1,52 @@
+16-point edits [('uy', '0'), ('ug', '0'), ('xy', '0'), ('xg', '0'), ('yf', '0')]
+u f g u 0
+u g f u 0
+x f g u 0
+x g f u 0
+y f g u 0
+y g f u 0
+f g u 0 u
+f g x 0 u
+f g y 0 u
+g f u 0 u
+g f x 0 u
+g f y 0 u
+16-point ordinary cost <= 4 UNSAT
+16-point ordinary cost <= 5 SAT
+exceptional certificate <= 4 UNSAT
+exceptional certificate <= 5 SAT
+m=4 unit=4 zero=5 code=000125
+0 0 0 0 0 5
+0 1 1 2 1 5
+0 1 2 5 2 5
+0 2 5 3 3 5
+0 1 2 3 4 5
+5 5 5 5 5 5
+x y z (xy)z x(yz)
+0 2 3 0 5
+0 3 2 0 5
+1 1 3 2 1
+1 2 3 2 5
+1 3 2 2 5
+1 3 3 5 2
+2 3 0 5 0
+2 3 1 5 2
+3 1 1 1 2
+3 2 0 5 0
+3 2 1 5 2
+3 3 1 2 5
+valid edits 122 232
+valid edits 01523 02523 03523 122 13523
+long certificate 5 0000001206 5
+length counts [(1, 90), (2, 381), (3, 295), (5, 1)]
+m shapes labelled_shapes fixed_tables orbits labelled_tables
+2 0 0 0 0 0
+3 9 36 3 2 12
+4 38 686 114 45 838
+5 37 2035 767 142 14340
+6 18 2275 798 216 120510
+7 6 1785 3661 223 843990
+8 2 1120 2817 89 2139480
+9 1 280 35721 50 10001880
+totals 111 8217 43881 767 13121050
+All residual SAT instances UNSAT. Direct enumeration through m=4 agrees.

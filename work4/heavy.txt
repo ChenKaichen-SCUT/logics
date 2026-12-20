@@ -1,0 +1,10 @@
+exception 5 0000001206 (0, 1, 2) locked certificate UNSAT
+m d marked_representatives
+5 8 32
+5 12 65
+6 8 162
+6 12 184
+7 12 684
+8 12 960
+9 12 1350
+total 3437

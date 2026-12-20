@@ -1,0 +1,5 @@
+order 14 defect 12 nucleus 0acpqbtrs
+ordinary <= 4 UNSAT
+ordinary <= 5 SAT
+order 15 defect 24 nucleus 0cpqtzi
+preserving UNSAT

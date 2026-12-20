@@ -1,0 +1,1690 @@
+% Compile twice with pdflatex. No external figures or bibliography files.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=29mm,top=27mm,bottom=28mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{booktabs,enumitem,fancyhdr,xcolor}
+\usepackage[hyphens]{url}
+\definecolor{ink}{HTML}{183E53}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Associativity Defects and Distance to Semilattices in Finite Commutative Idempotent Magmas}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Associativity defects and semilattice distance}
+\fancyhead[R]{\footnotesize\scshape Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Nuc}{\mathcal N}
+\newcommand{\Fail}{\operatorname{Fail}}
+\newcommand{\dk}{\delta_{\Nuc}}
+\newcommand{\kinf}{k_{\infty}}
+\newcommand{\dd}{\mathord{\downarrow}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape Research draft\par}
+\vspace{10pt}
+{\LARGE\bfseries\color{ink} Associativity Defects and Distance to Semilattices\\[4pt]
+in Finite Commutative Idempotent Magmas\par}
+\end{center}
+
+\begin{abstract}
+We count the ordered triples violating associativity and the unordered
+off-diagonal pairs that must be changed to obtain a semilattice on the
+same set. For a fixed number $k$ of violations, let $g(k)$ be the
+supremum of this distance over all finite orders. We prove that the
+first $k$ with $g(k)=\infty$ is $24$. The lower bound follows by repairing
+a projected ideal without introducing new failures. For the upper bound
+we give a $17$-element example and amplify it by copying elements of
+the nucleus. The quarter bound $g(k)\le\lfloor k/4\rfloor$ first
+fails at $12$. In fact $g(12)=5$. A direct argument gives a witness of
+order $16$. The exclusion of smaller defects for the quarter bound
+uses an archived computer-assisted lemma. The upper bound at twelve
+also uses a classification of $767$ small tables up to isomorphism. Further computer-assisted
+results give $g(14)=3$ and minimum orders $14$ for distance five at
+twelve failures and $15$ for a nucleus-preserving obstruction at twenty-four.
+The finiteness classification is independent of all enumerations.
+We characterize $g(k)$ by repairs that leave the nucleus rows unchanged,
+prove an eventual constant versus linear dichotomy in the order, and
+give a finite reduction of size $2^{O(k^2)}$. Among realizable inputs,
+$g(k)$ is finite exactly when $k<24$ or $k=26$.
+\end{abstract}
+
+\section{Two thresholds}
+
+Throughout, $A$ is finite and nonempty, $xy=yx$, and $xx=x$. Write
+\[
+ \Fail(A)=\{(x,y,z)\in A^3:(xy)z\ne x(yz)\},\qquad D(A)=|\Fail(A)|.
+\]
+A repair is a commutative, idempotent, associative operation $\star$ on
+$A$. It is the meet for the order $x\le y$ if and only if $x\star y=x$.
+Its cost is the number of two-element subsets $\{x,y\}$ with
+$x\star y\ne xy$. Write $\delta(A)$ for the minimum cost. Any chain
+on $A$ supplies a repair. For a realizable $k$ put
+\[
+ g(k)=\sup_{D(A)=k}\delta(A),\qquad
+ g_n(k)=\max_{\substack{D(A)=k\\|A|=n}}\delta(A)
+\]
+whenever the latter class is nonempty. We ask when a bound proportional
+to the defect first fails and when \emph{every} bound depending only on
+the defect fails.
+
+\begin{theorem}\label{th:main}
+The two thresholds are
+\[
+ k_1=\min\{k:g(k)>\lfloor k/4\rfloor\}=12,\qquad
+ \kinf=\min\{k:g(k)=\infty\}=24 .
+\]
+In fact $g(12)=5$. For realizable $k$, $g(k)$ is finite
+exactly when $k<24$ or $k=26$.
+For each realizable $k$, either $g_n(k)$ eventually equals the finite
+value $g(k)$, or $g_n(k)=\Theta_k(n)$.
+\end{theorem}
+
+Our obstruction at the first unbounded defect has eight active inputs.
+Three of them have nontrivial fibres in a lower projection. Below $24$
+there can be at most two such points in the projection we use. This
+leaves at most one pair whose prescribed value could obstruct a local
+repair. Section~\ref{sec:descent} resolves that single constraint.
+The same argument fails for three points for a concrete order-theoretic
+reason exhibited in Section~\ref{sec:examples}.
+
+\paragraph{Relation to prior work.}
+The index of nonassociativity counts precisely our ordered failures.
+For unrestricted groupoids Kepka and Trch \cite[Section 1]{KT}
+minimize the number of changed ordered cells over all semigroup
+targets on the same set. Thus their distance is at most $2\delta$ on
+our inputs. Their Theorem 12.2 bounds the defect when that distance
+is one. We fix the defect and ask how large the cost can be subject to
+the two additional laws. For a comparison with graph algebras, where
+the target category changes again, see \cite[Sections 2 and 5]{KW}.
+
+A single failing triple can coexist with arbitrarily large semigroup
+distance. Trch \cite[Corollary 3.12]{Trch} gives finite examples,
+and Bat\'ikov\'a, Dvo\v{r}\'akov\'a and Trch \cite[Section 5]{BDT}
+prove exact distances for finite two-generator examples. In related
+constructions, indexed extensions force separate costs
+\cite[Section 4]{TrchA}. In our setting even one failure is impossible.
+The issue is which absolute counts force a bounded distance throughout
+the class. Dr\'apal, Je\v{z}ek and Kepka \cite[Problem 11.2(ii)]{DJK}
+ask a different extremal question for the same class, about the number
+of successful triples at fixed order.
+
+The stability question posed by the Equational Theories Project
+\cite[Section 14, question (8)]{ETP} concerns the proportion of
+assignments satisfying a law. At fixed $k$ our failure fraction is
+$k/n^3$ and the changed fraction $2\delta/n^2$ is $O_k(1/n)$ even in
+the unbounded case. Our results leave the general regime $k=o(n^3)$ open.
+
+\paragraph{Provenance and proof status.}
+We build on the project notes and archived computations \cite{repo}.
+The supplied independent manuscript \cite{note} proposes the nucleus
+criterion, dichotomy, effective reduction and a $14$-point obstruction
+at defect $48$. We give proofs, refine the reductions, and use a different
+obstruction to locate the two thresholds. The proof of $\kinf=24$ and the full finiteness list
+uses no computational lemma. The exclusion $k_1\ge12$ uses
+Appendix~\ref{app:old}. Section~\ref{sec:twelve} incorporates the
+supplied supplement \cite{twelve}, including its direct witness,
+single-layer interpretation and finite lemma. The upper bound there
+uses both Appendices~\ref{app:old} and~\ref{app:new}. The order-$16$
+lower bound uses neither. The examples at defect twelve with
+different ordinary costs illustrate why the maximum over extensions
+matters. No priority or formal verification claim is made.
+
+\section{Counting and projecting defects}\label{sec:pre}
+
+A point is \emph{active} if it occurs as an input in $\Fail(A)$. Put
+$S=S(A)$, $s=|S|$, and $\Nuc=A\setminus S$. By commutativity the
+nucleus $\Nuc$ consists of the elements $c$ satisfying
+\begin{equation}\label{eq:nuc}
+  c(xy)=(cx)y=x(cy)\qquad(x,y\in A).
+\end{equation}
+
+\begin{lemma}\label{lem:count}
+Let $R$ count ordered pairs $(x,y)$ for which $x(xy)\ne xy$.
+For three distinct points consider $(xy)z,(xz)y,(yz)x$. Let $T$ and
+$U$ count three-element sets giving respectively two and three values.
+Then
+\[
+ D=2R+4T+6U,\qquad
+ s\le 3(T+U)+2\lfloor R/2\rfloor\le3D/4 .
+\]
+The realizable defects are $0$ and the even integers at least $4$.
+\end{lemma}
+\begin{proof}
+For a repeated input the two orders with adjacent copies of that input
+fail together. For distinct inputs each pair of bracket values is
+compared twice. If $x(xy)\ne xy=y(xy)$, then $v=xy$ differs from
+both endpoints and $(xy)v=v\ne(yv)x$. Thus each one-sided failure
+is covered by a defective three-element set. Only pairs failing both
+ways need two extra points. In particular $D=2$ is impossible.
+
+For disjoint blocks in a linear order, let an interblock product return
+the input in the lower block. A mixed triple reduces to its unique
+lowest input or to the product of its two lowest inputs in a common
+block. Defects therefore add. On $\{0,1,2\}$ the lists of values at
+$01,02,12$ given by $012$ and $021$ have defects four and six,
+respectively. The first has two failed absorptions and the second has
+three different bracket values on distinct inputs. These blocks realize
+all the claimed positive defects. In particular at each $n\ge3$
+the maximum number of associative triples among nonassociative
+commutative idempotent tables is $n^3-4$, by adding singleton blocks
+to the first example. This gives the maximum side of
+\cite[Problem 11.2(ii)]{DJK}.
+\end{proof}
+
+\begin{lemma}\label{lem:proj}
+The nucleus is closed and, if nonempty, is a meet-semilattice.
+For $c,d\in\Nuc$ the maps $P_c(x)=cx$ are idempotent endomorphisms
+with $P_cP_d=P_{cd}$. The image $I=cA$ is an ideal, and
+$S(I)=S(A)\cap I$. Writing $w_v=|P_c^{-1}(v)|$, we have
+\begin{equation}\label{eq:weight}
+ D(A)\ \ge\ \sum_{(x,y,z)\in\Fail(I)} w_xw_yw_z .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Using \eqref{eq:nuc} twice gives $(cd)(xy)=c((dx)y)=((cd)x)y$.
+Interchange $x,y$ for the third bracketing. The projection identities
+follow from \eqref{eq:nuc} and $(cx)(cy)=c(c(xy))=c(xy)$.
+If $cx=x$ then $c(xy)=xy$. Consequently every bracket value of a
+triple with an input in $I$ is fixed by $P_c$. Projecting all inputs
+preserves these values, proving the assertion about activity. Conversely,
+all preimages of a failed projected triple fail. Repeated coordinates
+also have independently chosen preimages, proving \eqref{eq:weight}.
+\end{proof}
+
+\section{Amplification and growth}\label{sec:amp}
+
+Let $\dk(A)$ be the least cost of a repair satisfying
+$c\star x=cx$ for every $c\in\Nuc$ and $x\in A$, with value $\infty$
+if none exists. Call such repairs nucleus-preserving. Finite values are
+at most $\binom{s}{2}$. Adjoining a fresh identity $e$ leaves the defect
+and this cost unchanged. In a preserving repair $e$ stays greatest,
+so that the old domain stays closed.
+
+\begin{lemma}[Amplification]\label{lem:amp}
+For any $m\ge1$ an extension $B$ of $A$ exists with
+\[
+ D(B)=D(A),\quad |B|=|A|+1+(m+1)(|\Nuc|+1),\quad
+ \min\{m,\dk(A)\}\le\delta(B)\le\dk(A).
+\]
+The distance bounds persist upon adding any number of extra copies
+in the construction.
+\end{lemma}
+\begin{proof}
+Adjoin a fresh identity $e$ to obtain $V$. For each $d\in\Nuc\cup\{e\}$
+adjoin at least $m+1$ copies. Let $\pi$ fix $V$ and send copies to
+their prototypes. Use $xy=\pi(x)\pi(y)$ for distinct inputs and $xx=x$.
+On a nonconstant triple containing a copy each bracket value agrees
+with that on the prototypes. If two copies are the same input, their
+square is sent back to the prototype at the outer multiplication.
+Constant triples associate. Thus no new failure occurs. A preserving
+repair extends at the same cost by performing this construction after
+repair.
+
+Consider any repair of cost less than $m$. Fix a prototype $d$. If
+$q$ copies have an edited position against $V$, at least $q$ edits
+have been spent. Among $m+1-q=j\ge2$ remaining copies an unedited
+pair $\alpha,\beta$ exists since $\binom j2\ge j-1=m-q$. For $x\in V$,
+\[
+ d\star x=(\alpha\star\beta)\star x
+ =\alpha\star(\beta\star x)=d(dx)=dx .
+\]
+To prove closure, suppose $x,y\in V$ and $x\star y=t$ is a copy.
+Among the copies of $e$ other than $t$ there are at least $m$ choices
+of $\gamma$. The sets of their positions against $V\cup\{t\}$ are
+pairwise disjoint. For some $\gamma$ all those positions are intact,
+giving $t=(\gamma\star x)\star y=\gamma\star t=\pi(t)$, a contradiction.
+Now $V$ is closed and $e$ is its greatest element. Thus $A$ is closed
+as well, yielding the required preserving repair on restriction.
+\end{proof}
+
+\begin{theorem}[Criterion and dichotomy]\label{th:criterion}
+For every realizable $k$,
+\[
+ g(k)=\sup_{D(A)=k}\dk(A).
+\]
+If $g(k)<\infty$ then $g(k)\le\binom{\lfloor3k/4\rfloor}{2}$ and
+$g_n(k)=g(k)$ for all sufficiently large $n$. Otherwise some fixed
+$A$ of defect $k$ has no preserving repair and $g_n(k)=\Theta_k(n)$.
+\end{theorem}
+\begin{proof}
+One inequality is pointwise. For the other apply Lemma~\ref{lem:amp}
+at every integer threshold $m$. All finite preserving costs are bounded
+by Lemma~\ref{lem:count}. If the supremum is finite it is attained.
+Take $m$ larger than it and add copies to reach each sufficiently large
+order. Otherwise fix one obstruction $A$ and take
+$m=\lfloor(n-|A|-1)/(|\Nuc|+1)\rfloor-1$, again filling the remaining
+places with copies. This gives a linear lower bound. Keeping $\Nuc$
+and placing a chain on $S$ above it gives an upper bound
+$s(n-s)+\binom s2\le3kn/4$, with the same conclusion for empty nucleus.
+\end{proof}
+
+\begin{proposition}\label{prop:super}
+For realizable $k,l$ we have $g(k+l)\ge g(k)+g(l)$.
+\end{proposition}
+\begin{proof}
+Take two disjoint tables. Below each put two new incomparable points,
+each of which multiplies with every old point of its block to itself.
+Give both blocks a common new zero. Multiply the two new incomparable
+points of a block to zero and use zero for every cross-block product.
+All triples involving a new point or meeting both blocks associate.
+In a preserving repair the two new points of a block lie below each of
+its old elements. Their only common upper bounds are the old elements
+of that block. Thus both old domains are closed under the repaired
+meet. Restricting to them and applying Theorem~\ref{th:criterion}
+proves the inequality, including infinite values.
+\end{proof}
+
+In particular, the two three-point examples in Lemma~\ref{lem:count}
+give $g(k)\ge\lfloor k/4\rfloor$ for even $k\ge4$. Merely summing
+ordinary distances of blocks would require a separate closure argument.
+
+\section{Repair below twenty-four defects}\label{sec:descent}
+
+Adjoin an identity if necessary. Suppose $D>0$. Choose a minimal
+$h\in\Nuc$ among the nucleus elements fixing at least one active
+point. Set
+\[
+ P=P_h,\qquad I=hA,\qquad F=I\cap S,\qquad
+ L=\{d\in\Nuc:d<h\},\qquad H=\{x\in F:|P^{-1}(x)|>1\}.
+\]
+Then $I=L\sqcup F\sqcup\{h\}$ with identity $h$. By minimality,
+$dA\subseteq\Nuc$ for $d\in L$, since any active element of $dA$
+would be fixed by $d$. We call the points of $H$ heavy and those of
+$F\setminus H$ light.
+
+\begin{lemma}\label{lem:budget}
+We have $8|H|\le D$. If $D<24$ there are at most two heavy points.
+If $D<32$ the product of two distinct heavy points cannot be $h$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:weight} a defective three-element set containing $j$ heavy
+points contributes at least $4\cdot2^j\ge8j$. A pair failing absorption
+in both directions contributes $2w_xw_y(w_x+w_y)$, again at least
+eight times the number of heavy endpoints. These sets cover $F$ by
+Lemma~\ref{lem:count}. A pair of distinct heavy points multiplying
+to the identity fails both ways and costs at least $32$.
+\end{proof}
+
+\begin{lemma}[Local replacement]\label{lem:lift}
+Suppose a semilattice operation $\star$ on $I$ preserves the rows
+of $L\cup\{h\}$ and satisfies
+\begin{equation}\label{eq:heavy}
+ x,y\in H,\quad xy\notin F\setminus H
+       \quad\Longrightarrow\quad x\star y=xy .
+\end{equation}
+Then there is a commutative idempotent operation on $A$ preserving
+all original nucleus rows with a strictly smaller set of failed triples.
+\end{lemma}
+\begin{proof}
+Simultaneously set
+\[
+ x\circ y=\begin{cases}
+ Px\star Py & xy\in I,\\
+ xy & xy\notin I .
+ \end{cases}
+\]
+This preserves the diagonal, symmetry and all nucleus rows. Indeed a
+nucleus input projects into $L\cup\{h\}$, and $P(xy)=xy$ on $I$.
+If $xy\notin I$, both inputs lie outside the old ideal, and none of
+$Px,Py,P(xy)$ is light. Thus \eqref{eq:heavy} implies
+$P(x\circ y)=Px\star Py$ in this case too.
+
+A product enters $I$ exactly when it previously did. A bracketing
+previously ending outside $I$ is computed without any change. One
+previously ending inside $I$ still ends there, since an inner value
+in $I$ forces the outer value into $I$. In the latter case the new
+result is the product of the three projections under $\star$. No
+success becomes a failure, and all failures within $I$ disappear.
+There is at least one such failure by Lemma~\ref{lem:proj}.
+\end{proof}
+
+\begin{lemma}[Completion with one prescribed pair]\label{lem:completion}
+If $|H|\le2$ and no pair of distinct heavy points multiplies to $h$,
+the local operation required by Lemma~\ref{lem:lift} exists.
+\end{lemma}
+\begin{proof}
+For $x\in I$ let $\sigma_x=\{d\in L:dx=d\}$. For $d\in L$ both
+$dx,dy$ are in the nucleus below $d$. Hence $d(xy)=(dx)(dy)$ equals
+$d$ precisely when both factors equal $d$. In particular
+\begin{equation}\label{eq:sig}
+ \sigma_{xy}=\sigma_x\cap\sigma_y.
+\end{equation}
+Call a signature principal if it equals $\sigma_d=\dd d$ for some
+$d\in L$. If $\sigma_x\subseteq\sigma_d$, then
+$\sigma_x=\sigma_{dx}$ is principal. This observation applies also
+when $L$ is empty, in which case there are no principal signatures.
+
+Choose one active representative of each nonprincipal signature
+occurring in $F$. If $H=\{x,y\}$ and $xy=x$ with $\sigma_x$
+nonprincipal, choose $x$ for its signature, interchanging names if
+needed. Order $I$ by keeping $L$, putting $h$ at the top, and placing
+$d\in L$ below $x\in F$ exactly when $d\in\sigma_x$. No active point
+is below an element of $L$. Among distinct active points put a
+representative $r$ below every point $v$ with
+$\sigma_r\subseteq\sigma_v$, with no further comparisons. The relation
+is transitive by inclusion and antisymmetric by uniqueness of the
+representatives.
+
+For distinct active points, take the intersection of their signatures.
+If it is principal, its generator is their meet, since a nonprincipal
+signature cannot lie inside a principal one. Otherwise the representative
+of the intersection is their meet. It exists by \eqref{eq:sig}, since
+even when the old product is $h$ the two inputs have full signature.
+Every common active lower bound is a representative and is below this
+meet. The meet of $d\in L$ and $v\in F$ is still $dv$ by
+\eqref{eq:sig}. This proves all required row identities.
+
+Only the possible pair $H=\{x,y\}$ needs checking. An old value in
+$L$ is already preserved. A light old value entails no requirement.
+In the remaining case write $xy=x$. Then
+$\sigma_x\subseteq\sigma_y$. If $\sigma_x$ is nonprincipal the
+choice of representative already gives $x\le y$. Otherwise $x$ has
+only lower bounds in $L$ apart from itself, and its sole strict upper
+bound is $h$. Insert $x<y$. All strict lower bounds of $x$ were already
+below $y$. If $x$ becomes a common lower bound of two other points,
+both were above $y$, so their old meet still dominates $x$.
+For a pair containing $x$ the new comparison directly gives its meet.
+This preserves the required rows and completes the proof.
+\end{proof}
+
+\begin{theorem}\label{th:below}
+Every table with $D<24$ has a nucleus-preserving repair.
+\end{theorem}
+\begin{proof}
+Apply Lemmas~\ref{lem:budget}--\ref{lem:completion} repeatedly. The
+failure set strictly decreases and the nucleus can only grow. Thus
+every originally fixed row is preserved throughout. A formally
+adjoined identity can be deleted at the end.
+\end{proof}
+
+\section{The exceptional count of twenty-six}\label{sec:26}
+
+Adding an independent block to a defect-$24$ obstruction cannot
+produce defect $26$. In fact this next realizable count is bounded.
+
+\begin{theorem}\label{th:26}
+Every table with $D=26$ has a nucleus-preserving repair.
+Consequently $g(26)\le\binom{19}{2}=171$.
+\end{theorem}
+\begin{proof}
+Use $P,I,F,H$ from Section~\ref{sec:descent}. If $|H|\le2$,
+the product of two distinct heavy points still cannot be $h$, since
+this would cost at least $32$. Local replacement removes at least
+$D(I)\ge4$ failures, so Theorem~\ref{th:below} applies.
+It remains to consider $|H|=3$.
+
+\paragraph{Accounting for the two remaining failures.}
+In the covering argument of Lemma~\ref{lem:budget}, an item containing
+$j$ heavy points has only two units of slack above $8j$. A pair failing
+both absorptions costs at least $4,12,32$ for $j=0,1,2$, respectively.
+A defective three-element set with $j=0$ or $3$ also exceeds its
+allowance by at least four. For $j=1,2$ only the minimum contribution
+is possible. A third bracket value or a larger heavy fibre would
+increase it by at least four. Thus each heavy point is covered exactly
+once, and the lifted three-element sets account for exactly $24$
+failures. Each lift has a light input, so its three bracket values are
+unchanged by projection. Further defective three-element sets would
+cost at least four. There is therefore exactly one failed absorption,
+say
+\[
+ ab=v,\qquad av=w\ne v,\qquad bv=v .
+\]
+The set $\{a,b,v\}$ is one of the lifts by Lemma~\ref{lem:count}.
+In particular $v\in I$, since otherwise both $a,b$ would be outside
+$I$ and the set would have no light input. Now $(Pa)v=av\ne v$.
+The two orders for this failed absorption in $I$ contribute
+$2w_{Pa}^2w_{Pb}\le2$. Hence $a,b$ are light and $v$ is heavy.
+
+We will use the following consequence in the full table. Whenever
+$\{a,b,d\}$ is a defective three-element set, it is the only defective
+three-element set containing $d$. Indeed $Pd$ is heavy and occurs in
+only one such set in $I$, and $a,b$ each have a unique preimage.
+
+\paragraph{A change in one cell.}
+Replace $ab$ by $w$ and denote the new operation by $\circ$.
+First consider $J=vA$ under the old operation. All absorptions involving
+$v$ hold, so $J$ is its fixed set, containing $v,w$ and excluding $b$.
+It is an ideal. For $d\in J$ we have $v(dt)=(vd)t=dt$ except possibly
+when $\{d,t\}=\{a,b\}$, whose product is itself $v$. Thus $J$ remains
+an ideal after the change and its internal operation is unchanged.
+
+For $d\in J\setminus\{a\}$, reassociating with $v$ gives $bd=d$ and
+$ad=wd$. If $a\in J$ then $w=a$. Thus any $d\in J$ with $wd\ne d$
+differs from $a$ and satisfies
+\[
+ (ab)d=d\ne wd=a(bd).
+\]
+Such a $d$ belongs to the nucleus of $J$, since its sole defective
+three-element set in the full table contains $b\notin J$ and the
+only failed absorption also involves $b$.
+
+It follows that $w$ belongs to the nucleus of $J$. In a triple $w,x,y$
+in $J$ this is immediate if $x$ or $y$ is not fixed by $w$, by the
+preceding paragraph. If both are fixed and $t=xy$ is not, then $t$ is
+in the nucleus of $J$. Absorption in $J$ gives $tx=t$, whence
+$tw=(tx)w=t(xw)=t$, a contradiction.
+
+\paragraph{The new projection.}
+The row of $v$ has not changed. We claim that $v$ is now in the
+nucleus of the whole table. In the expressions $v(xy),(vx)y,x(vy)$
+the edited cell can only be queried for $\{x,y\}=\{a,b\}$. Indeed
+$vx\ne b$, and $vx=a$ implies $x=a$, since otherwise
+$(vx)b=v$ and $(vb)x=a$ give another defective set containing $v$.
+At the exceptional pair the three new values satisfy
+\[
+ vw=w,\qquad w\circ b=w,\qquad a\circ v=w .
+\]
+The middle equality uses the edited cell when $w=a$, and $bd=d$
+for $d=w$ otherwise.
+
+Consider any previously successful triple. If a computation queried
+$ab$, its common old value was in $J$, and both new bracket values
+are still in $J$ by the ideal property. At least one input was $a$
+or $b$, even when the query was the outer multiplication. Projecting
+by the new nucleus element $v$ preserves the two final values and gives
+a triple containing $w$ or $v$, both in the nucleus of $J$. Thus these
+values agree. Computations that avoided the cell are unchanged.
+The two repeated failures and the four on $\{a,b,v\}$ disappear.
+Only an active pair was edited. The remaining defect is at most $20$,
+so Theorem~\ref{th:below} finishes the proof.
+\end{proof}
+
+\section{Examples at the two thresholds}\label{sec:examples}
+
+\subsection{Twelve defects and five forced changes}
+
+Define a table $R$ on $0,z,p,q,r,s,t,u,x,y,f,g$. The point $0$ is
+absorbing and $z$ is an identity. Call $p,q,r,s,t$ markers. Different
+markers multiply to $0$. A marker times a point in the following table
+returns the marker if listed and $0$ otherwise.
+\[
+\begin{array}{c|ccccc}
+ \text{point}&u&x&y&f&g\\ \hline
+ \text{markers}&\varnothing&\{p,q\}&\{r,s\}&\{p,q,t\}&\{r,s,t\}
+\end{array}
+\]
+Among these five points the non-diagonal products are $u$ except for
+\begin{equation}\label{eq:R}
+ xf=x,\qquad yg=y,\qquad fg=t.
+\end{equation}
+Impose commutativity and idempotence throughout.
+
+\begin{proposition}\label{prop:R}
+The table $R$ has $D=12$, $\delta=2$ and $\dk=5$.
+\end{proposition}
+\begin{proof}
+Marker sets intersect under multiplication, with all markers assigned
+to $z$ and each marker carrying itself alone. Thus every marker is in
+the nucleus. Every pair satisfies both absorptions. Omitting either
+$f$ or $g$ from the five points gives a four-point semilattice with
+bottom $u$ and just one strict comparison above it. For $v=u,x,y$,
+\[
+ (vf)g=(vg)f=u,\qquad (fg)v=0 .
+\]
+These are the three defective sets, each contributing four orders.
+The nucleus consists of $0,z$ and the markers.
+
+In a preserving repair the markers of a product must be the intersection
+of those of the inputs, since membership means lying above the marker
+in the new order. The three intersections in \eqref{eq:R} each have a
+unique representative. Consequently $x\star g,f\star y,x\star y$
+must be below $t$ and lack its marker, so all three are $0$. Also $u$
+cannot lie below both $f,g$, nor below both $x,y$, since $u\star t=0$.
+This costs at least two further changes. Setting $xg,fy,xy,ug,uy$ to
+$0$ attains five. The repaired order between bottom and top is generated
+by
+\[
+ u<x<f,\qquad y<g,\qquad p,q<x,\qquad r,s<y,\qquad t<f,g .
+\]
+
+For an ordinary repair change $fg$ to $u$ and $tf$ to $0$. The order
+now has $u<x<f$, $u<y<g$, $p,q<x$, $r,s<y$, and $t<g$ between
+bottom and top. A single edit would have to hit both computations on
+$(x,f,g)$ and $(y,g,f)$. Their only common queried pair is $fg$.
+Changing just this pair preserves every marker row, which forces
+$fg=t$ as before.
+\end{proof}
+
+Theorem~\ref{th:criterion} already gives $g(12)\ge5$. A smaller direct
+witness to crossing the quarter bound can be given without amplification.
+
+\begin{proposition}\label{prop:13}
+Deleting $z$ from $R$ and adjoining two copies $v,w$ of $t$ yields
+a table of order $13$, defect $12$ and ordinary distance $4$.
+\end{proposition}
+\begin{proof}
+Write $T_0=\{t,v,w\}$. The copying rule of Lemma~\ref{lem:amp}
+preserves the defect. Repairing $R$ in two positions as above and
+then deleting the top and duplicating $t$ amounts to changing $fg$
+to $u$ and $df$ to $0$ for each $d\in T_0$.
+
+Suppose at most three edits suffice. If $fg$ stays $t$, the three
+failures on $(x,f,g)$, $(y,g,f)$ and $(u,f,g)$ require edits in the
+following sets, respectively.
+\[
+ \{xf,xg,tx\},\qquad\{yg,yf,ty\},\qquad\{uf,ug,tu\}.
+\]
+Here a two-letter string names an unordered cell. Missing all queries
+of a computation leaves its intermediate values and thus its addresses
+unchanged. These sets are disjoint, so exactly one cell in each changes.
+The untouched $p,q$ rows force $x\star f$ to be $x$ or $f$. If it is
+$f$, then $t\le f\le x$, so $tx$ must change as well. Thus $x\le f$
+and similarly $y\le g$. As $ux,uy$ are intact, $u\le t\le v$,
+contradicting $uv=0$.
+
+If $f\star g=d\in T_0\setminus\{t\}$, making $df=dg=d$ consumes
+both remaining edits. The triple $(x,f,g)$ still fails. If $f\star g=f$,
+then $f\le g$ forces an edit against each of $p,q$, leaving
+$x\le f$ but $x\star g=u$. The case $f\star g=g$ is symmetric.
+Finally if $b=f\star g$ is outside $T_0\cup\{f,g\}$, each $d\in T_0$
+requires an edit among $df,dg,db$, since their old values are $t,t,0$.
+These three disjoint requirements exceed the remaining budget.
+\end{proof}
+
+\subsection{Twenty-four defects and no preserving repair}
+
+Take the direct product of $R$ with the meet-semilattice of subsets of
+$\{i,j\}$. Keep all pairs with second coordinate empty and identify them
+with $R$. Adjoin just the five points
+\[
+ U=(u,\{i,j\}),\quad X=(x,\{i,j\}),\quad Y=(y,\{i,j\}),
+ \quad (0,\{i\}),\quad(0,\{j\}).
+\]
+Name the last two $i,j$ and the resulting table $E$.
+
+\begin{theorem}\label{th:obstruction}
+$E$ is a closed $17$-element table with $D(E)=24$, $\delta(E)=2$
+and $\dk(E)=\infty$.
+\end{theorem}
+\begin{proof}
+Closure follows from closure of $\{u,x,y\}$ in $R$ and absorption by
+$0$. As the second coordinate always associates, failures are exactly
+the preimages of those of $R$. Only $u,x,y$ have acquired extra
+preimages among the active points, one apiece. Thus there are four
+failed orders of each $\{a,f,g\}$ for $a\in\{u,x,y,U,X,Y\}$.
+The two-edit repair of $R$ keeps the displayed subtable closed, and
+the same two queried triples as before exclude one edit.
+
+The nucleus now contains seven markers $p,q,r,s,t,i,j$ as well as
+$0,z$. If all their rows are preserved, the intersection of the markers
+of $U$ and $X$ is precisely $\{i,j\}$, represented only by $U$.
+The same holds with $Y$ in place of $X$. Thus $U\le X,Y$. In any
+semilattice, meeting with $z$ is an endomorphism. Its prescribed values
+on these points give $u\le x,y$. The three marker intersections in
+\eqref{eq:R} are still unique, since each new point carries $i$ or $j$.
+Therefore
+\[
+ u\le x\le f,\qquad u\le y\le g,\qquad f\star g=t.
+\]
+This forces $u\le t$, whereas $u\star t=0$. Every point of the
+expanded domain was allowed as a candidate in this argument.
+\end{proof}
+
+This explains the limit of Lemma~\ref{lem:completion}. Under projection
+by $z$ the heavy set is $\{u,x,y\}$, already a semilattice on its own.
+Preserving its two comparisons forces $u$ below two points whose meet
+is constrained by a different marker.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Theorems~\ref{th:below} and \ref{th:obstruction}, together with
+Theorem~\ref{th:criterion}, give $\kinf=24$. In particular the
+amplification of $E$ with $28+10m$ points costs at least $m$ edits.
+Proposition~\ref{prop:super} and Lemma~\ref{lem:count} give unboundedness
+at every even $k\ge28$, including $50=24+26$. Theorem~\ref{th:26}
+completes the list of bounded inputs. This finishes the finiteness
+classification independently of any calculation on small tables.
+Proposition~\ref{prop:R} and Theorem~\ref{th:criterion} give $g(12)\ge5$.
+Appendix~\ref{app:old} supplies the computer-assisted exclusion through
+ten, giving $k_1=12$. The remaining upper bound $g(12)\le5$ is
+proved in Theorem~\ref{th:twelve} below.
+The growth assertion is Theorem~\ref{th:criterion}.
+\end{proof}
+
+\section{Sharp distance at twelve defects}\label{sec:twelve}
+
+\subsection{What a block certificate guarantees}
+
+A \emph{block} has an identity $h$, an absorbing zero $\bot\ne h$
+and $m$ other labels, all active. A \emph{single-layer extension}
+replaces $\bot$ by a nonempty ideal $L$ contained in the nucleus.
+The other labels are unchanged, $h$ is still the identity and collapsing
+$L$ recovers the block. We use this description also for the original
+block, with $L=\{\bot\}$.
+
+A Boolean vector on the nonzero labels is admissible if $b_h=1$
+and $b_{ij}=b_i b_j$ whenever the old product is nonzero.
+A \emph{certificate} repairs the block by editing only pairs of distinct
+active inputs. Each edit of $ij$ has one of two justifications, tested
+on all admissible vectors of the original block.
+\begin{enumerate}[label=(\roman*)]
+\item An active output $v$ satisfies $b_v=b_i b_j$.
+\item A zero output has a specified pair $r,s$ of active labels with
+old product $\bot$ and $b_i b_j\le b_r b_s$.
+\end{enumerate}
+Let $c(B)$ denote the minimum length, with infinity allowed.
+
+\begin{theorem}[Worst single-layer extension]\label{th:worst}
+For any block $B$, every single-layer extension has the same failed
+triples as $B$, and
+\[
+ c(B)=\max_{A\ \mathrm{extending}\ B}\dk(A)
+\]
+where the maximum is over these extensions.
+\end{theorem}
+\begin{proof}
+For $d\in L$ the projection $P_d$ maps into the semilattice $L$.
+If two bracket values $p,q$ on the same inputs lie in $L$, then
+$dp=dq$ for every $d\in L$. Taking $d=p,q$ gives $p=pq=q$.
+Thus collapsing $L$ preserves failures exactly.
+
+Lift an active edit verbatim. For a zero edit use $(ij)(rs)\in L$,
+evaluating both factors and their product before making any edits.
+For $a\in L$ with $a\le d$, the assignment $b_i=[a\le di]$ is
+admissible by Lemma~\ref{lem:proj}. In case (i) the old and new
+outputs have the same lower bounds after projection by $d$.
+In case (ii) we have $d(ij)\le d(rs)$, so taking the extra meet
+does not affect that projection either. The rows of $L$ remain
+nuclear since products involving $L$ are unchanged and the action of
+each $d$ on every product is preserved. The repaired quotient associates.
+The same separation of two lower values now proves associativity
+in the extension. This proves the upper bound.
+
+For the converse let $\Omega$ contain two copies of each admissible
+vector. Put $H_i=\{b\in\Omega:b_i=1\}$, so $H_h=\Omega$.
+As disjoint lower labels take the empty set, every singleton of $\Omega$
+and all distinct sets of the form
+\[
+ \bigcap_{i\in J} H_i,\qquad
+ J\text{ containing a pair } r,s\text{ with }rs=\bot .
+\]
+Use intersection below, $di=d\cap H_i$ for mixed products, and
+replace old upper zero products by $H_i\cap H_j$. All products are
+defined since the family below is closed under intersection with
+each signature. With each lower label representing itself, signatures
+intersect under every multiplication. Thus triples meeting the lower
+ideal associate, since both results lie there and are determined by
+their signatures. This is a finite extension of the required kind.
+
+In a preserving repair the singleton rows force the signature of
+$i\star j$ to be $H_i\cap H_j$ by the lower-bound property of meet.
+This intersection contains both copies of the all-ones vector.
+Hence a lower output must come from a displayed intersection, giving
+a witness pair for (ii). An active output gives (i). Distinct upper
+inputs cannot have meet $h$. Two different lower labels never have
+the same signature, so no change from one lower value to another is
+possible. Collapsing the still fixed ideal gives a certificate of
+exactly the repair cost. This proves attainment.
+\end{proof}
+
+\begin{remark}
+In Section~\ref{sec:descent}, collapsing the nonempty $L$ gives such
+a block. If $L$ is empty, simply adjoin a zero. No old active pair
+then gives zero, so (ii) cannot be used and the added zero can be
+deleted after repair. The construction of Theorem~\ref{th:worst}
+does not identify the ordinary distance of any particular extension.
+\end{remark}
+
+\subsection{The upper bound}
+
+\begin{lemma}[Finite classification at twelve, computer-assisted]\label{lem:12}
+There are $767$ block types at defect twelve, with $h,\bot$
+distinguished. Of these, $766$ have certificates of length at most
+three. The remaining type admits a certificate of length five. In
+the label order $(u,x,y,g,f)$, with $h=5$ and $\bot=6$, its upper
+triangle is \texttt{0000001206}.
+\end{lemma}
+Appendix~\ref{app:new} gives the computation. The necessity of length
+five for this type follows also from Proposition~\ref{prop:R} by
+Theorem~\ref{th:worst}, taking $z$ as $h$ and collapsing $0$ and
+the five markers.
+
+\begin{theorem}[Computer-assisted upper bound]\label{th:twelve}
+If $D(A)=12$, then $\dk(A)\le5$. If $\delta(A)=5$ then
+$A$ has exactly five active points and the minimal projection below
+gives the exceptional block of Lemma~\ref{lem:12}.
+\end{theorem}
+\begin{proof}
+Use the minimal projection of Section~\ref{sec:descent}, adjoining
+a fresh identity first. Put $d=D(I)>0$. By Lemma~\ref{lem:budget}
+there is at most one heavy point. Let $w$ be its fibre size, or one
+if all active fibres are trivial. Each active point occurs in at least
+four failures of $I$ by the covering argument of Lemma~\ref{lem:count}.
+Thus at least $d+4(w-1)$ failures are counted in \eqref{eq:weight}.
+In particular $w\le3$.
+
+Any preserving repair of $I$ meets \eqref{eq:heavy}.
+Each edited pair has two distinct active endpoints and therefore
+lifts to at most $w$ edits. Each projected failure has at least two
+different active inputs, including a light point. Every lift consequently
+has an input in $I$, so both bracket values lie there. Lemma~\ref{lem:lift}
+eliminates \emph{all} failures counted by \eqref{eq:weight} and
+introduces none.
+
+If $d<12$, use Proposition~\ref{prop:small} and
+Theorem~\ref{th:criterion} first in $I$, then on the remaining table.
+The nucleus can only grow. The cost is at most
+\[
+ w\lfloor d/4\rfloor+
+ \left\lfloor\frac{12-d-4(w-1)}4\right\rfloor
+ \le
+ \begin{cases}
+ 3 & w=1,\\
+ 4 & w=2,\\
+ 3 & w=3.
+ \end{cases}
+\]
+Indeed $4\le d\le 12-4(w-1)$ and $d$ is even and at most ten.
+If $d=12$ then $w=1$ and all failures already occur in $I$, so
+$S(A)=F$. Collapse the lower ideal and apply Lemma~\ref{lem:12}
+and the lifting argument of Theorem~\ref{th:worst}. Each edited pair
+lifts just once. Only the stated type can require five edits.
+In all cases the extra identity stays greatest and can be deleted.
+\end{proof}
+
+\subsection{A direct ordinary-distance witness}
+
+\begin{proposition}\label{prop:16}
+There is a table of order $16$ with $D=12$ and $\delta=5$.
+\end{proposition}
+\begin{proof}
+Use $0,u,x,y,f,g$ and three disjoint sets $P,Q,T$ of sizes $3,3,4$.
+Fix $t\in T$. Among the five points $u,x,y,f,g$ use the products
+of \eqref{eq:R}, all other off-diagonal products among them being $u$.
+The remaining nonzero off-diagonal entries are
+\[
+ px=pf=p\ (p\in P),\quad qy=qg=q\ (q\in Q),\quad
+ df=dg=t\ (d\in T),\quad de=t\ (d\ne e\text{ in }T).
+\]
+Use symmetry and idempotence. As in Proposition~\ref{prop:R},
+$P,Q,t$ are markers and the other members of $T$ are copies of $t$.
+The three defective sets are $\{a,f,g\}$ for $a=u,x,y$, each
+contributing four orders. Changing $xg,fy,xy,ug,uy$ to $0$ gives
+the meet order generated above bottom $0$ by
+\[
+ u<x<f,\quad y<g,\quad P<x,\quad Q<y,\quad t<f,g,\quad
+ t<d\quad(d\in T\setminus\{t\}).
+\]
+
+Suppose a repair costs at most four. We impose no restriction on
+any row, including that of $0$. Write $\le$ for the repaired order.
+
+\emph{If $f\star g=b\ne t$,} first suppose $b\notin T\cup\{f,g\}$.
+For each $d\in T$ at least one of $df,dg,db$ changes, since
+$d\star b=(d\star f)\star(d\star g)$ and the old values are
+$t,t,0$. These four requirements are disjoint and exclude $fg$.
+If $b=f$, then $f\le g$ forces an edit at $pf$ or $pg$ for each
+$p\in P$. The budget is exhausted, leaving $x\le f\le g$ but
+$x\star g=u$. The case $b=g$ is symmetric. If $b=d\in T\setminus
+\{t\}$, both $df,dg$ must become $d$. The one remaining edit cannot
+hit both $\{xf,xg,xd\}$ and $\{yg,yf,yd\}$, required by associativity
+with $f,g$.
+
+\emph{If $f\star g=t$,} the failed computations on $(x,f,g),(y,g,f)$
+and $(u,f,g)$ require at least one edit in each of
+\[
+ \{xf,xg,tx\},\qquad\{yg,yf,ty\},\qquad\{uf,ug,tu\}.
+\]
+At most one extra edit is available. For some $d\in T\setminus\{t\}$
+both $dt=t$ and $du=0$ survive, so $u\not\le t$.
+If $x\star f=b\notin\{x,f\}$, each $p\in P\setminus\{b\}$ needs
+an edit at $px,pf$ or $pb$, by meeting $b$ with $p$. These require
+at least two extra edits. If $x\star f=f$, then $t\le f\le x$ forces
+a second change in the first group at $tx$. No extra edit remains,
+so $0\le t$ and $t=d\star f\le d\star x=0$ for $d\in T\setminus\{t\}$,
+a contradiction. Thus $x\le f$ and symmetrically $y\le g$. It follows
+that $x\star y\le t$, requiring a change at $xy$. At least one of
+$ux,uy$ must change too, since otherwise $u\le t$. Both changes
+are outside the three groups, which is impossible.
+\end{proof}
+
+Together with Theorem~\ref{th:twelve} this proves $g(12)=5$.
+
+\section{Effective reduction and complexity}\label{sec:decision}
+
+Our classification decides finiteness directly. We give a second,
+effective procedure which also computes the exact finite values of $g$.
+The reduction is independent of the classification.
+
+\subsection{Which nucleus rows need to be tested?}
+
+Adjoin an identity. For $x\in A$ put $L_x=\{d\in\Nuc:dx=d\}$,
+now using the entire nucleus. For $x\in S$ let $h(x)$ denote the
+least nucleus element fixing $x$. It exists because the set of such
+elements contains the identity and is closed under meets. It is upward
+closed, so $cx=x$ exactly when $h(x)\le c$ for $c\in\Nuc$.
+For $c\in\Nuc$ and any $x$,
+\begin{equation}\label{eq:trace}
+ L_{cx}=L_c\cap L_x.
+\end{equation}
+Indeed $d(cx)=d$ implies $cd=c(d(cx))=d(cx)=d$, and then $dx=d$.
+The converse follows from \eqref{eq:nuc}.
+
+\begin{lemma}\label{lem:mixed}
+For a commutative idempotent candidate $\star$ retaining the nucleus
+rows, all mixed triples associate provided that for every $x,y\in S$
+\begin{align}
+ L_{x\star y}&=L_x\cap L_y, \label{eq:mask}\\
+ d(x\star y)&=(dx)\star y
+   &&\text{for all }d=h(u),\ u\in S . \label{eq:height}
+\end{align}
+Both conditions are necessary for any preserving repair.
+\end{lemma}
+\begin{proof}
+Necessity follows by taking lower bounds in the repaired order and
+using associativity. Both tests hold automatically when $x$ or $y$
+is in the nucleus. Fix $c\in\Nuc$. Compare $v=c(x\star y)$ and
+$w=(cx)\star y$. Their lower sets in the nucleus coincide by
+\eqref{eq:trace} and \eqref{eq:mask}. Both are fixed by $c$. For $w$
+this follows from \eqref{eq:nuc} if $cx\in\Nuc$ and from
+\eqref{eq:height} at $h(cx)\le c$ otherwise. To compare the values without assuming associativity
+for $c$, use $d=h(v)$ if $v$ is active or $d=h(w)$ if $w$ is active.
+In either case $d\le c$ and hence
+\[
+ dv=d(x\star y)=(dx)\star y=(d(cx))\star y=dw.
+\]
+A nucleus element cannot project onto an active point. If both are
+active these special projections take each point to the other, and
+commuting the projections gives $v=w$. If both are in the nucleus use
+equality of their principal ideals. Interchanging $x,y$ finishes.
+\end{proof}
+
+\begin{theorem}[Finite model bound]\label{th:finite}
+For realizable $k$, put $s_0=\lfloor3k/4\rfloor$ and
+$M=s_0+2^{3s_0+4\binom{s_0}{2}}$. Then
+\[
+ g(k)=\max\{\dk(A):D(A)=k,\ |A|\le M\}.
+\]
+\end{theorem}
+\begin{proof}
+The case $s=0$ needs one point. Suppose $s>0$ and put $b=\binom s2$.
+For each distinct active pair $x,y$, any nucleus value for $x\star y$
+must be the greatest element of $L_x\cap L_y$, by
+\eqref{eq:mask}. Mark that greatest element if it exists. For a nonempty
+intersection without a greatest element mark two distinct maximal
+elements. They have no common upper bound within the intersection.
+Also mark the old product if in the nucleus. This uses at most $3b$
+marks. Mark the identity and all $h(x)$.
+
+Finally separate all distinct sets among the $L_x$ for $x\in S$ and
+the pairwise intersections just considered. At most $s+b-1$ more
+marks suffice, since a point of the symmetric difference of two as yet
+indistinguishable sets increases the number of distinct traces.
+Let $B$ consist of these at most $2s+4b$ marked nucleus elements.
+
+Generate an old subalgebra from $S\cup B$. Every failure remains,
+so its nucleus is precisely the part of the original nucleus retained.
+No new greatest element of a candidate intersection can appear, by
+the maximal witnesses. Thus the common list of possible values of an
+active pair consists of all active labels and at most one nucleus label.
+An original preserving repair restricts to this subalgebra. Conversely
+copy a preserving repair of the subalgebra back on the active pairs.
+For an active output the separating marks imply \eqref{eq:mask} on
+the full nucleus. For a nucleus output it holds by the greatest-element
+test. The tested rows in \eqref{eq:height} are all present. By
+Lemma~\ref{lem:mixed} the mixed triples associate, and all-active
+triples are computed within the subalgebra. Both transfers preserve cost.
+
+By \eqref{eq:trace} every generated nucleus point has a principal
+ideal equal to an intersection of the $L_x$ for $x\in S\cup B$.
+This follows by induction on the generating terms, since an old product
+of two active points in the nucleus was marked at the outset. Distinct
+nucleus points have distinct principal ideals. This gives the bound on
+size, and Theorem~\ref{th:criterion} proves the formula.
+\end{proof}
+
+\subsection{A succinct description}
+
+\begin{proposition}\label{prop:time}
+There is a uniform deterministic algorithm computing $g(k)$, with
+$\infty$ allowed, in time $2^{\poly(k)}$.
+\end{proposition}
+\begin{proof}
+Enlarge $B$ above by at most $k$ marks. For every failed triple whose
+two results are different nucleus points, separate their principal
+ideals by one mark. Put $T_x=L_x\cap B$. Replace nucleus points by
+their masks $T_x$, keeping all active labels distinct and disjoint
+from masks.
+
+This defines a quotient. Two masks multiply by intersection. To
+multiply the mask $M=T_c$ by an active label $x$, consider
+\[
+ \{v\in S:h(v)\in M,\ h(v)x=v\}.
+\]
+For every such $v$, $h(v)(cx)=v$, so $cx$ is active and $h(v)\le h(cx)$.
+Conversely, when $cx$ is active it is itself a candidate. Thus the
+candidate of greatest height gives the unique output, and in the
+empty case the result is $M\cap T_x$ by \eqref{eq:trace}. Order
+among the marked heights is detected by inclusion of masks. Products
+of active labels are read from the projected table. No failure is lost
+by the extra marks.
+
+Take the subalgebra generated by all active labels and the marked masks.
+For every marked $b_0$, its image is a nucleus lower bound of a point
+$x$ in the quotient precisely when $b_0x=b_0$ originally. In fact
+equality after projection forces $b_0x$ into the nucleus with $b_0$
+below it, while $b_0x\le b_0$. More generally, if $T_c$ is a common
+nucleus lower bound of $x,y$ in the quotient, $cx,cy$ are nucleus
+points with mask $T_c$. Their meet is a common nucleus lower bound
+in the original table with this same mask, since $(cx)x=cx$ and
+$(cy)y=cy$. Thus the two marked maximal witnesses cannot acquire a
+common upper bound within a candidate intersection. An original
+greatest element remains greatest. Candidate nucleus values therefore
+correspond exactly.
+
+A preserving repair descends to the quotient because all nucleus rows
+are unchanged, and restricts to the generated subalgebra by the candidate
+test. Conversely lift the repaired active products using that same test.
+The separating marks give \eqref{eq:mask}. For \eqref{eq:height},
+the two sides agree after projection. If either is active the equality
+is exact. If both are nucleus values their full principal ideals
+coincide by \eqref{eq:mask} and \eqref{eq:trace}. The same reasoning
+applies to both bracketings of any three active inputs. This proves
+associativity. All old nucleus outputs on active pairs were marked,
+so costs are unchanged.
+
+For clarity, in this quotient there is at most one label of
+greatest height among the candidates. Two candidates of the same
+height $d$ must both equal $dx$. Here a candidate is a label and
+its height is compared via the mask of $d$.
+A description now needs only $O(k^2)$ mask positions, the masks of the
+marks and active labels, the heights and their actions on active labels,
+and the projected products on active pairs. These data use polynomially
+many bits. Enumerate all such descriptions, generating the closed table
+by the preceding rules. Reject inconsistent masks, ambiguous greatest heights or
+inconsistent products. Generate only masks reached by closing the
+specified labels and marked masks under the rules, merging repeated
+masks and retaining active labels separately. Check
+the actual table for the two axioms, the designated active set and the
+defect. Each accepted table is a genuine instance. At most
+$s+2^{|B|}$ labels occur. Try at most $(s+1)^{\binom s2}$ assignments
+by the greatest-element criterion and check each on the whole table.
+All these operations, including enumeration of the descriptions, fit
+the claimed time bound. The quotient argument guarantees a description
+for every cost that has to be detected.
+\end{proof}
+
+\paragraph{Input conventions.}
+For unary $k$ the displayed algorithm uses singly exponential time
+in a polynomial of the input length. For standard binary numerals
+it gives a doubly exponential upper bound in the bit length. These
+are bounds for a uniform numerical algorithm. The language of
+realizable $k$ with finite $g(k)$ is finite in either encoding, hence
+regular. Its numerical set is precisely $\{0,4,6,8,10,12,14,16,18,20,22,26\}$.
+Scanning a valid input with the running value capped at $27$ suffices.
+For a different problem, with an explicit table as input, existence of a
+preserving repair is in NP by a table certificate. The candidate
+test yields an algorithm with running time
+$\poly(|A|)(s+1)^{\binom{s}{2}}$, fixed-parameter tractable in $D$.
+
+\section{Further results from the review}\label{sec:further}
+
+The proof of Theorem~\ref{th:main} uses no result of this section. We obtain
+$g(14)=3$ and the minimum orders $14$ and $15$ for two different
+extremal problems. The upper bound on $g(14)$ and both exclusions of
+smaller orders are computer-assisted. The two constructions and the
+extension result at the end have direct proofs.
+
+\subsection{The drop at fourteen}
+
+\begin{theorem}\label{th:14}
+We have $g(14)=3$. In particular $g$ is not monotone on realizable defects.
+\end{theorem}
+\begin{proof}
+The lower bound follows from $14=4+4+6$ and
+Proposition~\ref{prop:super}. Use the minimal projection as in
+Theorem~\ref{th:twelve}. Again $d=D(I)$ and $w$ is the unique
+heavy fibre size or one. We have $d+4(w-1)\le14$, and every
+failure counted by \eqref{eq:weight} disappears on local repair.
+
+First, $d=12$ is impossible. It would give $w=1$, so all exterior
+inputs project into the nucleus of $I$. Every triple meeting both
+$I$ and its complement then associates. A preserving repair of $I$
+exists by Theorem~\ref{th:below}. It changes only interior pairs and
+cannot affect a computation with all three inputs outside, since even
+an outer lookup has an exterior input. Local replacement would leave
+exactly two failures, contrary to Lemma~\ref{lem:count}.
+
+For $d\le10$ and $w=1$ the two costs sum to at most
+$\lfloor d/4\rfloor+\lfloor(14-d)/4\rfloor\le3$.
+If $w=2$ and $d\le6$, one local edit lifts to at most two and
+removes at least eight failures, leaving a cost of at most one.
+If $w=3$ then $d\le6$, one edit lifts to at most three and
+at most two failures remain, hence none.
+
+For $w=2$ and $d=8,10$, mark the heavy label on the projected
+block and give weight two to edits incident with it, one elsewhere.
+Every marking for which the sum in \eqref{eq:weight} is at most
+fourteen has a certificate of weight at most three
+(Appendix~\ref{app:further}). At least twelve failures disappear.
+Finally $d=14$ gives $w=1$ and the entire defect lies in the image.
+The same appendix gives certificates of length at most three for
+all such blocks. All lifts preserve the original nucleus.
+\end{proof}
+
+\subsection{The exceptional block and three inexpensive repairs}
+
+We record the structure needed for both minimum-order arguments.
+Suppose all active points are $u,x,y,f,g$ with the exceptional block
+of Lemma~\ref{lem:12} under projection by $h$. Write $t=fg\in L$.
+As before $xf=x$, $yg=y$ and the other active off-diagonal products
+are $u$. In the nucleus let $K$ consist of all points not above $h$.
+Every point above or equal to $h$ fixes all five active points.
+For $d\in K$ and an active $v$, $dv=(dh)v\in L$. Denote by
+$U,X,Y,F,G$ the respective sets of points of $K$ below the five
+labels, where below means fixed by multiplication. We use $F$
+here only for the signature of $f$. Put $T=\dd t$ and $c=ut$.
+The product $dv$ is the greatest element of the signature of $v$
+below $d$. Indeed it is itself fixed by $v$ by nuclearity of $d$,
+and every such lower bound fixes $dv$. By intersection,
+\[
+ X\subseteq F,\quad Y\subseteq G,\quad F\cap G=T,\quad
+ X\cap G=Y\cap F=X\cap Y=U=\dd c .
+\]
+For the last equality use $U\subseteq T$ and $ut=c$.
+If $c=t$ then changing $fg$ to $u$ alone gives a meet.
+Otherwise the following moves are available, also with $x,f$
+and $y,g$ interchanged. A replacement signature specifies every
+mixed product by the same greatest-element rule. All operations in
+the last column refer to the old table.
+
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+Move & Signature change & Active edits & Additional cost\\
+\midrule
+A & $F\gets X$ & $fg\gets u$ & $|\{d\in K:df\notin X\}|$\\
+B & $F\gets T$ & $fg\gets f,\ xf\gets u$ & $|\{d\in K:df\notin T\}|$\\
+C & $X\gets\dd v$ & $xf\gets v,\ uf,yf\gets c$ & $|\{d\in K:dx\not\le v\}|$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In C take $v\in X$ with $c\le v$. To verify the moves, keep the
+nucleus order, put all active points below every nucleus element
+above or equal to $h$, and take the indicated signatures below the
+active points. The active orders are generated respectively by
+\[
+ \begin{array}{ll}
+ \mathrm{A}:&u<x<f,\quad u<y<g,\\
+ \mathrm{B}:&u<f<g,\quad u<y<g,\quad u<x,\\
+ \mathrm{C}:&u<x,\quad u<y<g,\quad f\text{ incomparable with the rest}.
+ \end{array}
+\]
+These orders respect signature inclusion. All signatures lie in $L$,
+so any comparison through an active point respects the nucleus
+order. Every active meet within the active order has signature equal
+to the intersection. In C the pairs of $f$ with $x,u,y,g$ have no
+active lower bounds and the intersections are generated by $v,c,c,t$
+respectively. Mixed meets exist because each new signature is an old
+one or principal. Nuclear meets stay unchanged, since any two nuclear
+points above an active point are both above or equal to $h$.
+This proves the claimed costs. The case $c=t$ uses the order in A
+with the old signatures.
+
+\subsection{Least order attaining five at twelve}
+
+\begin{theorem}\label{th:min14}
+The least order at which $D=12$ and $\delta=5$ is $14$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{th:twelve} the preceding description applies.
+Suppose there are at most thirteen points. Then $|K|\le8$ even
+if an identity has been adjoined, and $c<t$. Neither $X$ nor $Y$
+is principal by C. Put
+\[
+ P=X\setminus U,\quad Q=Y\setminus U,\quad C_0=K\setminus(X\cup Y).
+\]
+Both private sets are nonempty. Move A incurs additional cost only
+on $C_0$, since $d\in Y$ implies $df\in U$. Thus $|C_0|\ge4$.
+If $|U|=1$ then $c$ is bottom and each private set needs at least
+two points by nonprincipality, exceeding the bound on $|K|$. Hence
+\[
+ |U|=2,\quad P=\{p\},\quad Q=\{q\},\quad |C_0|=4 .
+\]
+In particular $c$ is incomparable with $p$ and $q$. Both orientations
+of A must charge every $d\in C_0$, so $df\notin X$ and $dg\notin Y$.
+
+Taking $v=c$ in C, at least two points must have $dx=p$.
+Choose such a $d>p$. Then $d\in C_0$ and
+$a=df\in C_0\cap(F\setminus G)$ since $a\ge p$ and $a\notin X$.
+Similarly obtain $b\in C_0\cap(G\setminus F)$. Now $ag\in T\setminus U$
+since $a\in C_0$. If $ag=t$, then $a$ dominates both $c,p$,
+so $ax$ would dominate both in $X$, an impossibility. Thus
+$C_0=\{a,b,t,ag\}$. Its last three points belong to $G$. Among
+$X\cup Y$ only $p$ can have $df\notin T$. Consequently B costs at
+most four in total, a contradiction.
+
+\paragraph{Construction.}
+Take $K=\{0,a,c,p,q,b,t,r,s\}$ with bottom $0$ and order generated by
+\[
+ a<b,\qquad a,c<t<s,\qquad p,q<r.
+\]
+Use meet in $K$, the exceptional active products and the following
+signatures, taking mixed products by the greatest-element rule.
+\[
+ U=\{0,c\},\quad X=U\cup\{p\},\quad Y=U\cup\{q\},\quad
+ F=X\cup\{a,b,t\},\quad G=Y\cup\{a,t,s\}.
+\]
+Each intersection of a signature with a principal ideal is principal.
+Signatures intersect under multiplication, so all triples meeting
+$K$ associate. The only defective sets are $\{w,f,g\}$ for $w=u,x,y$,
+with values $u,u,c$. Changing $xg,fy,xy,ug,uy$ to $c$ gives the
+meet with active order generated by $u<x<f$ and $y<g$.
+
+\paragraph{Excluding four arbitrary edits.}
+Write $\star$ for a hypothetical repair and $\le$ for its order.
+If $f\star g=v\notin\{a,b,t,s,f,g\}$, each $d=a,b,t,s$ requires
+an edit among $df,dg,dv$. Indeed one of the first two old products
+is $d$ and the other is $a$ or $t$, whereas $dv$ is $0$ or $c$.
+These four groups are disjoint. If $v=f$, monotonicity under
+$f\le g$ requires an edit in each of
+\[
+ \{pf,pg\},\quad\{rf,rg,pq\},\quad\{bf,bg\},\quad\{xf,xg\}.
+\]
+For $v=g$ use $\{qg,qf\},\{rg,rf,pq\},\{sg,sf\},\{yg,yf\}$.
+If $v=a,b,s$, associativity with $f,g$ requires an edit in each
+$\{wf,wg,wv\}$ for $w=u,x,y$. Use $xf$ first for $x$ and $yg$
+first for $y$. In addition $v=b$ requires $bg$, $v=s$ requires
+$sf$, and $v=a$ requires one of $tf,tg,ta$. All cases exceed four.
+
+It remains that $f\star g=t$. Each of
+$\{xf,xg,tx\},\{yg,yf,ty\},\{uf,ug,tu\}$ needs an edit, so at most
+one extra edit is possible. We have $c\le x,f$. If $cx$ changes,
+$cu,ux$ survive. If $cf$ changes, $ct$ survives and $t\le f$.
+Also $p\le x,f$ since at least one of the pairs of entries
+$(px,pf)$ and $(rx,rf)$ stays intact, with both outputs $p$.
+Thus $v=x\star f$ dominates $c,p$.
+If $v\notin\{x,f,p,r\}$, the old $pv\ne p$ must change.
+The intact $rx=rf=p$ then forces $rv=p$, a second extra change.
+The value $r$ requires both $rx,rf$ to change. The value $p$
+requires changing $cp$, leaving $c\le p\le r$ but $cr=0$.
+Finally $v=f$ forces $t\le x$, using the extra edit at $tx$.
+Then $st=t,sx=c$ imply $t\le c$, contradicting $tc=c$.
+
+So $x\le f$. The same argument with $q,y,g$ and the same $r,s$
+gives $y\le g$. Also $c\le u$, since if $cu$ changes then $cx,cy,xy$
+are all intact. At least one of $st,sf$ survives, so $t\le s$.
+If $u\le t$ then $u\le s$, and one of $(ux,sx)$ and $(uy,sy)$
+survives, forcing $u\le c$. Hence $u\not\le t$. Now $x\star y\le t$
+requires changing $xy$, and one of $ux,uy$ must change too.
+Both are extra edits, the final contradiction.
+\end{proof}
+
+\subsection{Least preserving obstruction at twenty-four}
+
+\begin{theorem}\label{th:min15}
+The least order with $D=24$ and $\dk=\infty$ is $15$.
+\end{theorem}
+\begin{proof}
+First use the five active labels of the exceptional block, bottom $0$,
+identity $z$, and intermediate nuclear labels $c,p,q,t$ with only
+$c<t$ between them. Use the same $U,X,Y$ as in
+Theorem~\ref{th:min14} and take $F=X\cup\{t\}, G=Y\cup\{t\}$.
+The same signature calculation gives exactly twelve failures.
+Take the product with the two-element chain, retaining all points
+with second coordinate zero and adding only
+\[
+ U'=(u,1),\quad X'=(x,1),\quad Y'=(y,1),\quad i=(0,1).
+\]
+This is closed since $\{0,u,x,y\}$ is closed. The two lifts of each
+of the three defective sets give $24$ failures.
+The common nuclear lower bounds of $U',X'$ and of $U',Y'$ are
+$0,c,i$ in both cases. Only $U'$ has that exact set. Thus any
+preserving repair forces $U'\le X',Y'$. Meeting with $z$ gives
+$u\le x,y$. The nuclear lower sets of the products $xf,yg,fg$ force
+$x,y,t$ respectively, so $u\le t$ contradicts $ut=c$.
+
+Conversely, an obstruction at $24$ needs three heavy points by
+Lemmas~\ref{lem:budget}--\ref{lem:completion} and Theorem~\ref{th:below}.
+The entire budget is tight. Only two-valued defective three-element
+sets with one or two heavy inputs can occur. Each heavy point belongs
+to just one such set and has fibre size two. No absorption failure is
+affordable. Thus the image has two or three defective sets, of total
+defect eight or twelve. All failures are lifts, so there are precisely
+three more active points outside the image.
+
+Appendix~\ref{app:further} gives certificates preserving every
+required heavy pair in \eqref{eq:heavy} except for one marked block.
+Such certificates would permit local descent below $24$, leaving
+only the exceptional block of Lemma~\ref{lem:12}, with $H=\{u,x,y\}$.
+Apply the three-move discussion inside $I$ with $K=L$. We must have
+$c<t$, and both $X,Y$ must be nonprincipal. Otherwise the single
+change at $fg$ or move C with a principal generator would preserve
+all nuclear rows and the three heavy pairs. It follows that $|L|\ge5$.
+For $|U|=1$ each private set needs at least two points. Otherwise count
+two points of $U$, one private point on either side and $t$.
+The projection point $h$ cannot be a newly adjoined identity, which
+has no heavy fibre. Thus the original order is at least $5+3+5+1=14$.
+
+At equality there are no further nuclear points. Repair $I$ preserving
+its nuclear rows by Theorem~\ref{th:below}, and treat the three
+exterior points as copies of their projections. On unequal inputs
+take the repaired meet of the prototypes, retaining the diagonal.
+Every nonconstant triple evaluates to the meet of its prototypes.
+For $d\in L\cup\{h\}$ the original equality $dx=d(hx)$ protects
+the whole row. This contradicts obstruction and proves minimality.
+\end{proof}
+
+\subsection{Extensions in the presence of intermediate nucleus elements}
+
+\begin{proposition}\label{prop:layers}
+Let $B$ be any finite commutative idempotent table with a designated
+identity and absorbing zero. Allow nuclear points among the other
+labels. Expand only the zero into a nonempty nuclear ideal, as in
+Theorem~\ref{th:worst}. The maximum preserving cost is the least
+certificate length with the following modifications. The quotient repair
+must preserve all original nucleus rows. Use all nonzero labels in the
+Boolean test, allow nuclear nonzero outputs, and allow the witness
+pair to involve any two nonzero labels.
+\end{proposition}
+\begin{proof}
+Lower projections still separate lower values. Consequently failures
+and the activity status of all upper points are preserved by collapse.
+The lifting proof of Theorem~\ref{th:worst} uses only these projections
+and the old product identities, so applies to the enlarged set of labels.
+It leaves every additional nuclear row intact. Conversely carry out the
+two-copy construction using all upper labels. Their signatures still
+intersect on old nonzero products, including those involving intermediate
+nucleus points. The fixed singleton rows force the same signature
+condition, and all additional nuclear rows remain fixed on collapse.
+The correspondence preserves cost in both directions needed for the
+maximum, including infinite values.
+\end{proof}
+
+In particular the upper table can already have several levels of
+nuclear projections. The statement does not allow splitting nonzero
+fibres, which can change the defect itself.
+
+\section{Remaining questions}
+
+Can one avoid finite classification altogether in the upper bound at
+twelve? An isolated defective input set can sometimes be removed by
+one edit, but an exterior product can redirect another computation
+to that edited address. The companion note \texttt{work4/further.md}
+gives a sufficient condition and a six-point counterexample to the
+unguarded rule. The next numerical question is the exact value of
+$g(16)$. It would also be useful to understand worst costs for
+extensions in which several nonzero labels can split.
+
+
+\appendix
+\section{The computer-assisted input for the first threshold}\label{app:old}
+
+The following is the only part needed to rule out $k_1<12$. We state
+the archived computation precisely and explain its passage to
+arbitrary orders. The files at the pinned revision \cite{repo} supply
+both the witnesses and the separate coverage checks. We have used
+those results without rerunning the old enumerations.
+
+\begin{lemma}[Archived finite lemma]\label{lem:finite}
+Consider a table consisting of $m$ active points, an identity and an
+absorbing zero $\bot$, with $0<D\le10$. It admits a repair
+of at most $\lfloor D/4\rfloor$ active pairs certified in the
+sense of Section~\ref{sec:twelve}.
+\end{lemma}
+
+The required range is $2\le m\le6$ by Lemma~\ref{lem:count}, using
+$R+2T+3U=5$ explicitly for $D=10$. The numbers of classes fixing the
+two distinguished elements are as follows.
+\[
+\begin{array}{crrrr}
+\toprule
+m&D=4&D=6&D=8&D=10\\
+\midrule
+2&1&0&0&0\\
+3&2&3&5&3\\
+4&0&0&17&16\\
+5&0&0&10&16\\
+6&0&0&9&25\\
+\bottomrule
+\end{array}
+\]
+For each representative the old and new failures can be checked
+directly and at most $64$ assignments tested. The two archives cover
+$5199$ and $14102$ labelled blocks respectively. For coverage, one
+enumeration fixes the possible failure supports and rejects a partial
+table only on already determined contradictions. The separate SAT
+checks ask for an uncovered table with every ordinary label active.
+For each $i<k$ and each $j$, a flag records inequality of the two
+bracketings of $(i,j,k)$. There are $D/2$ true flags. A clause per
+labelled member of the certified orbits excludes exactly that table.
+The archived checks report unsatisfiability at each size. No formal
+proof-assistant verification is asserted.
+
+\begin{proposition}[Computer-assisted]\label{prop:small}
+For $D\le10$, $\delta(A)\le\lfloor D/4\rfloor$.
+\end{proposition}
+\begin{proof}
+If $D=0$ there is nothing to prove. Otherwise
+use the minimal projection of Section~\ref{sec:descent}. Collapse
+$L$ to a zero or add a zero if $L$ is empty. This is a quotient when
+$L$ is nonempty because $L$ is an ideal of $I$. Two distinct bracket
+values $p,q$ cannot both belong to $L$. Indeed each $d\in L$ maps
+the calculation to a semilattice, so $dp=dq$. Taking $d=p,q$ gives
+$p=pq=q$. Thus the active labels and defect $D(I)$ are unchanged.
+
+Apply the lifting part of Theorem~\ref{th:worst} to the certificate
+from Lemma~\ref{lem:finite}, with the empty-ideal convention above.
+
+By Lemma~\ref{lem:budget} there is at most one heavy point. Thus
+\eqref{eq:heavy} holds. If there are none, the operation of
+Lemma~\ref{lem:lift} edits precisely the selected pairs in $I$, and
+eliminates at least $D(I)$ failures. Induct on the remaining defect.
+Otherwise the heavy point occurs in at least four ordered failures
+in $I$, by the covering argument in Lemma~\ref{lem:count}. Thus
+$D(I)\le6$ and the heavy fibre has size exactly two, since size
+three already costs at least $D(I)+8$. One local edit lifts to at most
+two edits. Every failure counted by \eqref{eq:weight} has a light
+coordinate and hence an input in $I$. All of these disappear, at
+least eight in total. At most two remain, so none remain. This proves
+the bound.
+\end{proof}
+
+\section{The computation at twelve}\label{app:new}
+
+For Lemma~\ref{lem:12} we classify the failure patterns first.
+A pattern consists of directed failures of absorption and two families
+of three-element sets, with two and three bracket values respectively.
+By Lemma~\ref{lem:count}, $R+2T+3U=6$ and $m\le9$.
+For each $m$ choose labelled triples and their types, then choose the
+pairs failing both ways so their union with the triples covers all
+vertices. Complete the pattern by choosing edges of those triples
+outside the bidirectional pairs and orienting each once. This is
+exhaustive by the one-sided implication in Lemma~\ref{lem:count}.
+Two labels alone cannot carry six arrows.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Patterns up to & Labelled & Fixed-pattern & Block & Labelled\\
+& permutation & patterns & blocks & orbits & blocks\\
+\midrule
+3&9&36&3&2&12\\
+4&38&686&114&45&838\\
+5&37&2,035&767&142&14,340\\
+6&18&2,275&798&216&120,510\\
+7&6&1,785&3,661&223&843,990\\
+8&2&1,120&2,817&89&2,139,480\\
+9&1&280&35,721&50&10,001,880\\
+\midrule
+Total&111&8,217&43,881&767&13,121,050\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The fourth column sums over one labelling of each pattern type.
+For each such labelling, transport the submitted blocks to it, then
+expand under its stabilizer in the full symmetric group on active
+labels. A block isomorphism preserves its pattern, so disjointness
+under the stabilizer gives precisely the required orbit test.
+Multiplying each fixed-pattern count by its pattern orbit size before
+summing gives the last column.
+
+The supplement used two searches, propagating forced entries and
+intersecting domains. The independent checker here reads only the
+representatives and edit witnesses. For each pattern it gives one
+Boolean variable per possible value of each unordered cell and
+requires exactly one. Diagonal, zero and unit are fixed. For each
+possible $ij=v$, the corresponding literal implies that the result
+vector for $(ij)k$ equals that for $vk$. A good triple uses a shared
+result vector. A defective triple has exactly one equal pair of results
+or none, as specified. Absorption or its failure is imposed directly
+for each direction. Every table with this pattern extends to a model
+by actual evaluation, and conversely every model realizes the pattern.
+A known table is first accepted as a positive control for every
+nonempty pattern. After excluding each certified table by one
+clause, all $111$ formulas are unsatisfiable. Direct enumeration
+through $m=4$ agrees.
+
+Each representative is checked by evaluating all ordered triples,
+enumerating all admissible vectors, checking the stated edits against
+the old table and verifying associativity after simultaneous replacement.
+The supplied lengths $1,2,3,4,5$ occur $90,381,295,0,1$ times.
+Only the last requires an optimality argument. For \texttt{0000001206}
+one may edit $xg,fy,xy,ug,uy$ to zero with witness $fg$ in each case.
+Indeed $b_u\le b_f b_g$ follows from $uf=ug=u$.
+
+\paragraph{Independent checks.}
+From the repository root, with Python 3.13 and
+\texttt{python-sat 1.9.dev2}, run
+\begin{verbatim}
+python -B work4/audit.py
+python -B work4/extension_test.py
+\end{verbatim}
+The first reads \texttt{work4/cert12.tsv} and the two order-$16$
+tables. The first two fields of each certificate are $m$ and the strict
+upper triangle in lexicographic order on pairs, with $h=m$ and
+$\bot=m+1$ and digit A for ten. Each remaining field gives the two
+inputs and the output, followed for a zero edit by the two witness
+labels. The order-based check encodes a meet by transitivity, lower
+bounds and greatestness, with no fixed rows for ordinary distance.
+The second script compares the constructed worst extension and the
+certificate optimum for all fully active blocks with $m\le3$.
+These last tests are checks on the mathematical proofs.
+The log and source review are in \texttt{work4/}.
+
+\section{Verification of the further results}\label{app:further}
+
+\paragraph{Fourteen.}
+Use $R+2T+3U=7$ and Lemma~\ref{lem:count}, giving $m\le9$.
+The SAT encoding of Appendix~\ref{app:new} enumerates models by
+excluding whole stabilizer orbits. For each representative, try the
+permitted certificate outputs at the queried cells of a current
+failure. Only positive witnesses are used.
+An independent program assigns labels by first occurrence in the
+bidirectional pairs and the two types of triples, then adds single
+arrows. Relabelling the first occurrences is always possible.
+It encodes patterns by sorted input multisets with their half-counts
+of failures. The second counter branches over all possible values of
+an unset pair. For each multiset the three bracket results must have
+one, two or three distinct values as prescribed. Known values in
+excess of that number are impossible. A known result in a successful
+multiset forces the same result in every other known address. At
+leaves all tests are exact. The counts agree separately for every
+pattern with the union of the disjoint stabilizer orbits. The
+certificate checker here uses Horn closure rather than truth tables.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+$m$ & Pattern orbits & Labelled patterns & Fixed blocks & Block orbits & Labelled blocks\\
+\midrule
+3&5&21&6&4&18\\
+4&91&1,956&86&52&1,248\\
+5&129&10,900&526&174&19,620\\
+6&73&23,320&756&310&192,480\\
+7&30&30,450&3,071&533&2,107,560\\
+8&8&21,560&2,397&286&7,442,400\\
+9&2&5,880&13,770&211&44,906,400\\
+\midrule
+Total&338&94,087&20,612&1,570&54,669,726\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $115$, $783$ and $672$ certificates of lengths one, two and three,
+respectively. As in Appendix~\ref{app:new}, the fixed column sums
+over one labelling per pattern orbit.
+
+\paragraph{Marked inputs.}
+On each representative in the earlier lists, try all choices of the
+marked subset $H$, without quotienting again by automorphisms.
+Assign fibre size two to its elements and one to the others. Write
+$W$ for the right side of \eqref{eq:weight}. For $|H|=1$, retain
+$W\le14$, getting $131$ markings at defect eight and $160$ at ten.
+The corresponding lists have weighted cost at most three in every
+case. For $|H|=3$, retain $W=24$, getting $194$ markings at eight
+and $3,243$ at twelve. Keep unchanged each pair in $H$ whose old
+output is not a light label. For all but the indicated exception in
+Theorem~\ref{th:min15}, the files give a valid certificate avoiding
+all locked pairs. No negative search is needed for that exception.
+Relabelling a representative transports both the marked set and the
+certificate, so all relevant markings are covered.
+
+\paragraph{Commands.}
+The data are \texttt{cert14.tsv}, \texttt{weighted.tsv} and
+\texttt{heavy.tsv} in \texttt{work4/}. To check them from the
+repository root on a system with Python and a C++17 compiler, run
+\begin{verbatim}
+python -B work4/audit.py 14
+mkdir -p work4/tmp
+g++ -std=c++17 -O3 work4/count14.cpp -o work4/tmp/count14
+python -B work4/verify_new.py work4/tmp/count14
+python -B work4/direct.py
+\end{verbatim}
+The last script independently checks the examples, using exhaustive
+branching through four edits for the order-$14$ table and the full
+nuclear lower sets for the order-$15$ table. Neither example needs
+this computation for its upper bound on the minimum order. The older
+unmarked classifications remain archived inputs.
+
+
+\section{Archived computations and provenance}\label{app:repro}
+
+The commands below document earlier computations. They were not
+rerun in this review. Run from the project root with assertions
+enabled in Python 3.13.
+The SAT checks use \texttt{python-sat~1.9.dev2}.
+
+\noindent The following commands regenerate the example tables, perform an
+independent search for cheaper edits, and test the descent and compression.
+\begin{verbatim}
+python -B work3/obstruction24.py
+python -B work3/verify_threshold.py
+python -B work3/check_descent.py
+python -B work3/check26.py
+python -B work3/compress.py
+python -B work3/obstructions.py
+python -B work3/check_products.py
+\end{verbatim}
+For each $n=12,13,17,19$ the files \texttt{work3/tableN.tsv} and
+\texttt{work3/failuresN.tsv}, replacing \texttt{N} by $n$, record the
+whole table and all failed triples with both values. The $19$-point
+variant gives $X,Y$ one additional private marker each. The independent
+distance checker selects a current failure and branches on all remaining
+queried pairs and all values. Any final repair must change one of these
+positions, since otherwise the computation is unchanged. The marker
+tests use the entire domain. The SAT verifier assigns one output to
+each unordered pair and fixes precisely the diagonal and nucleus rows.
+For a failed trial table it adds the valid implications
+\[
+ (ij=a)\land(jk=b)\land(ak=c)\ \Longrightarrow\ ib=c.
+\]
+These tests are independent checks of examples proved in the text.
+At defect $26$, \texttt{check26.py} tests $103$ constructed records,
+including both possibilities $w=a$ and $w\ne a$ in Theorem~\ref{th:26}.
+The proof does not require this experiment.
+
+The exploratory search in \texttt{work3/obstructions.py} examined
+marked products over bases with at most four active labels. Its
+$39133$ records below defect $48$ all admitted product repairs.
+These are construction records, possibly isomorphic. The example
+of Theorem~\ref{th:obstruction} requires five active labels in its
+base, illustrating why that experiment cannot establish a threshold.
+
+The earlier certificate lists are \texttt{work/certificates.tsv} and
+\texttt{work2/certificates10.tsv}. At the archived revision one can
+check them and the coverage assertions separately with
+\begin{verbatim}
+python -B work/verify.py --sat
+python -B work2/verify10.py --sat
+\end{verbatim}
+The earlier search implementations are \texttt{work/blocks.py} and
+\texttt{work2/search10.py}. This revision treats
+Lemma~\ref{lem:finite} as a computer-assisted input.
+
+\paragraph{Contributions and limitations.}
+The project owner supplied the research questions, baseline and
+independent materials. The defect-twelve upper bound, the order-$16$
+example and the single-layer construction originate in \cite{twelve}.
+AI assistance was used for the mathematical review,
+the further results in Section~\ref{sec:further}, additional verification
+code, literature search and preparation of this
+revision. The calculations reported here are reproducible experiments
+or explicitly identified computer-assisted lemmas. No external referee
+endorsement is implied.
+
+\begin{thebibliography}{99}
+\bibitem{BDT}
+B.~Bat\'ikov\'a, \v{S}.~Dvo\v{r}\'akov\'a and M.~Trch,
+\href{https://ijpam.uniud.it/online_issue/201432/51-BatikovaDvorakovaTrch.pdf}
+{Semigroup distances of finite groupoids},
+\emph{Italian Journal of Pure and Applied Mathematics}
+\textbf{32} (2014), 547--560.
+
+\bibitem{DJK}
+A.~Dr\'apal, J.~Je\v{z}ek and T.~Kepka,
+\href{https://dml.cz/handle/10338.dmlcz/142684}
+{Groupoids and the associative law IX. (Associative triples in some
+classes of groupoids)}, \emph{Acta Univ. Carolin. Math. Phys.}
+\textbf{38} (1997), no.~1, 39--52.
+
+\bibitem{KT}
+T.~Kepka and M.~Trch,
+\href{https://dml.cz/handle/10338.dmlcz/142652}
+{Groupoids and the associative law II. (Groupoids with small semigroup
+distance)}, \emph{Acta Univ. Carolin. Math. Phys.}
+\textbf{34} (1993), no.~1, 67--83.
+
+\bibitem{TrchA}
+M.~Trch,
+\href{https://dml.cz/handle/10338.dmlcz/142761}
+{Groupoids and the associative law VIIA. (SH-groupoids of type
+(A, B, A) and their semigroup distances)},
+\emph{Acta Univ. Carolin. Math. Phys.} \textbf{48} (2007), no.~1, 43--54.
+
+\bibitem{Trch}
+M.~Trch,
+\href{https://dml.cz/handle/10338.dmlcz/142781}
+{Groupoids and the associative law IIIA. (Primitive extensions of
+SH-groupoids and their semigroup distances)},
+\emph{Acta Univ. Carolin. Math. Phys.} \textbf{50} (2009), no.~1, 73--82.
+
+\bibitem{ETP}
+M.~Bolan et al.,
+\href{https://arxiv.org/abs/2512.07087}{The Equational Theories Project:
+Advancing Collaborative Mathematical Research at Scale},
+arXiv:2512.07087, 2025.
+
+\bibitem{KW}
+K.~K\'atai-Urb\'an and T.~Waldhauser,
+\href{https://doi.org/10.1007/s00012-024-00854-8}{Measuring associativity:
+graph algebras of undirected graphs},
+\emph{Algebra Universalis} \textbf{85} (2024), article 25.
+
+\bibitem{repo}
+\href{https://github.com/ChenKaichen-SCUT/logics/tree/edece1eed98c2bd5f0bdedb32ed0382af3808fea}
+{\texttt{ChenKaichen-SCUT/logics}}, project proofs, programs and finite
+certificates, revision \texttt{edece1e}, directories \texttt{work/}
+and \texttt{work2/}.
+
+\bibitem{note}
+\emph{Repair distance at a fixed number of associativity failures}
+(translated title), unpublished independent research note supplied
+to the project as \texttt{kernel\_repair\_note.md}, undated.
+\bibitem{twelve}
+\emph{The exact repair distance at twelve associativity defects},
+unpublished supplement supplied as \texttt{g12-proof.zip}, undated.
+The baseline is \href{https://github.com/ChenKaichen-SCUT/logics/tree/5248f73ff7e08b3681cbb01a7dae651372fcc0e3/work3}
+{project revision \texttt{5248f73}}. The new certificate data and
+independent auditor are distributed with this revision.
+\end{thebibliography}
+\end{document}

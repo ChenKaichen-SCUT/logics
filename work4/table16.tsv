@@ -1,0 +1,17 @@
+*	0	u	x	y	f	g	p1	p2	p3	q1	q2	q3	t	v	w	z
+0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0
+u	0	u	u	u	u	u	0	0	0	0	0	0	0	0	0	0
+x	0	u	x	u	x	u	p1	p2	p3	0	0	0	0	0	0	0
+y	0	u	u	y	u	y	0	0	0	q1	q2	q3	0	0	0	0
+f	0	u	x	u	f	t	p1	p2	p3	0	0	0	t	t	t	t
+g	0	u	u	y	t	g	0	0	0	q1	q2	q3	t	t	t	t
+p1	0	0	p1	0	p1	0	p1	0	0	0	0	0	0	0	0	0
+p2	0	0	p2	0	p2	0	0	p2	0	0	0	0	0	0	0	0
+p3	0	0	p3	0	p3	0	0	0	p3	0	0	0	0	0	0	0
+q1	0	0	0	q1	0	q1	0	0	0	q1	0	0	0	0	0	0
+q2	0	0	0	q2	0	q2	0	0	0	0	q2	0	0	0	0	0
+q3	0	0	0	q3	0	q3	0	0	0	0	0	q3	0	0	0	0
+t	0	0	0	0	t	t	0	0	0	0	0	0	t	t	t	t
+v	0	0	0	0	t	t	0	0	0	0	0	0	t	v	t	t
+w	0	0	0	0	t	t	0	0	0	0	0	0	t	t	w	t
+z	0	0	0	0	t	t	0	0	0	0	0	0	t	t	t	z

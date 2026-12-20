@@ -1,0 +1,7 @@
+14 ordinary cost 5. Nodes by depth 1 52 1989 56693 1282398
+U X forced U
+U Y forced U
+x f forced x
+y g forced y
+f g forced t
+15 projection forces u <= t, incompatible with fixed tu

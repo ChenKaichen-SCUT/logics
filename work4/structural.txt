@@ -1,0 +1,8 @@
+all tables n 1 isolated sets []
+all tables n 2 isolated sets []
+all tables n 3 isolated sets [((2, 4), 3), ((3, 6), 2)]
+all tables n 4 isolated sets [((2, 4), 24), ((3, 4), 36), ((3, 6), 16)]
+D 12 orbits with isolated sets 379 [(5, 2), (6, 47), (7, 191), (8, 89), (9, 50)]
+D 12 other orbits 388 [(3, 2), (4, 45), (5, 140), (6, 169), (7, 32)]
+D 14 orbits with isolated sets 699 [(5, 1), (6, 36), (7, 253), (8, 198), (9, 211)]
+D 14 other orbits 871 [(3, 4), (4, 52), (5, 173), (6, 274), (7, 280), (8, 88)]

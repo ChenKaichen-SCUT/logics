@@ -1,0 +1,8 @@
+m active proper_active_projection cost labelled_blocks
+3 2 False 1 6
+4 2 False 1 54
+4 3 False 1 960
+4 3 False 2 276
+4 3 False 3 8
+4 3 True 2 24
+All 1328 worst-extension minima agree.

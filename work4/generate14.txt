@@ -1,0 +1,9 @@
+m 2 patterns 0 labelled blocks 0 lengths []
+m 3 patterns 5 labelled blocks 18 lengths [(2, 4)]
+m 4 patterns 91 labelled blocks 1248 lengths [(1, 20), (2, 32)]
+m 5 patterns 129 labelled blocks 19620 lengths [(1, 80), (2, 87), (3, 7)]
+m 6 patterns 73 labelled blocks 192480 lengths [(1, 15), (2, 243), (3, 52)]
+m 7 patterns 30 labelled blocks 2107560 lengths [(2, 343), (3, 190)]
+m 8 patterns 8 labelled blocks 7442400 lengths [(2, 74), (3, 212)]
+m 9 patterns 2 labelled blocks 44906400 lengths [(3, 211)]
+orbits 1570

@@ -1,0 +1,13 @@
+length counts [(1, 115), (2, 783), (3, 672)]
+m shapes labelled_shapes fixed_tables orbits labelled_tables
+2 0 0 0 0 0
+3 5 21 6 4 18
+4 91 1956 86 52 1248
+5 129 10900 526 174 19620
+6 73 23320 756 310 192480
+7 30 30450 3071 533 2107560
+8 8 21560 2397 286 7442400
+9 2 5880 13770 211 44906400
+10 0 0 0 0 0
+totals 338 94087 20612 1570 54669726
+All residual SAT instances UNSAT. Direct enumeration through m=4 agrees.

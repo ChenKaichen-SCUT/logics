@@ -1,0 +1,4 @@
+weighted {8: 131, 10: 160}
+heavy {8: 194, 12: 3242, 'exception': 1}
+Independent C++ counts match for every pattern.
+D=14 patterns 338 orbits 1570 fixed 20612 labelled 54669726

@@ -1,0 +1,47 @@
+README.md: OK
+g12.pdf: OK
+g12.tex: OK
+shapes.py: OK
+shapes.txt: OK
+blocks12.cpp: OK
+blocks.txt: OK
+counts.txt: OK
+witnesses.py: OK
+repairs.jsonl: OK
+witness_stats.txt: OK
+count_again.cpp: OK
+checkcounts.txt: OK
+verify.py: OK
+audit.txt: OK
+lower16.cpp: OK
+lower16.txt: OK
+table16.tsv: OK
+fixed16.tsv: OK
+reproduce.py: OK
+package_test.txt: OK
+m 3 witness lengths 1..5:  1 1 0 0 0
+m 4 witness lengths 1..5:  31 14 0 0 0
+m 5 witness lengths 1..5:  42 69 30 0 1
+m 6 witness lengths 1..5:  16 146 54 0 0
+m 7 witness lengths 1..5:  0 122 101 0 0
+m 8 witness lengths 1..5:  0 29 60 0 0
+m 9 witness lengths 1..5:  0 0 50 0 0
+orbits 767 labelled 13121050
+
+m  shapes  labelled_shapes  fixed_blocks  orbits  labelled_blocks  max_cost
+2 0 0 0 0 0 0
+3 9 36 3 2 12 2
+4 38 686 114 45 838 2
+5 37 2035 767 142 14340 5
+6 18 2275 798 216 120510 3
+7 6 1785 3661 223 843990 3
+8 2 1120 2817 89 2139480 3
+9 1 280 35721 50 10001880 3
+Totals 111 8217 43881 767 13121050
+Verified labelled pattern coverage, block counts, disjoint orbits, and every repair.
+
+Defect before: 12
+No repair with cost <=4. Search nodes at depths 0..4: 1 60 2700 91185 2455515
+Defect after five specified edits: 0
+
+All D=12 checks completed.

@@ -1,0 +1,6 @@
+m certificate_minimum labelled_blocks
+2 1 1
+3 1 68
+3 2 31
+3 3 1
+All 101 extension minima agree.

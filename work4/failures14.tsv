@@ -1,0 +1,13 @@
+x	y	z	(xy)z	x(yz)
+u	f	g	u	c
+u	g	f	u	c
+x	f	g	u	c
+x	g	f	u	c
+y	f	g	u	c
+y	g	f	u	c
+f	g	u	c	u
+f	g	x	c	u
+f	g	y	c	u
+g	f	u	c	u
+g	f	x	c	u
+g	f	y	c	u
