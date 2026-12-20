@@ -1,0 +1,3 @@
+ordinary witness n=69, D=16, checked seven-edit repair
+all changed to c: [('x', 'y'), ('x', 'g'), ('y', 'f'), ('u', 'g'), ('u', 'y'), ('u_1', 'g'), ('u_1', 'y')]
+lower bound by protected rows and closure, see g16.md section 1.2

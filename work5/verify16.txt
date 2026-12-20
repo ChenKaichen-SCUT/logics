@@ -1,0 +1,23 @@
+all labelled candidate shapes by m (0..12) [0, 0, 0, 7, 4478, 47955, 174790, 341530, 393225, 313635, 198450, 84700, 15400]
+verified through 0
+verified through 200
+verified through 400
+verified through 600
+verified through 800
+verified through 1000
+verified through 1200
+verified through 1400
+m lemma check fixed orbits labelled (last three for residual cases only)
+3 0 2 0 0 0
+4 0 213 110 70 1464
+5 0 516 1902 469 48735
+6 7 427 14604 1578 971055
+7 24 205 17844 3088 13039740
+8 33 50 37957 2981 96414780
+9 13 14 23770 1153 293222160
+10 6 1 13904 196 394178400
+11 2 0 0 0 0
+12 1 0 0 0 0
+totals {'check': 1428, 'fixed': 110091, 'orbits': 9535, 'labelled': 797876334, 'lemma': 86}
+supplied lengths [(1, 426), (2, 3708), (3, 3785), (4, 1600), (5, 2), (6, 8), (7, 6)]
+SAT complement checks: all UNSAT

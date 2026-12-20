@@ -1,0 +1,17 @@
+n 1 unital labelled with specified identity 1 weight tests 1
+n 2 unital labelled with specified identity 1 weight tests 1
+n 3 unital labelled with specified identity 3 weight tests 6
+n 4 unital labelled with specified identity 64 weight tests 425
+uxy 2 1 1 D 16 preserving 7
+ordinary minimum by SAT 2 edits [('f', 'g', 'u'), ('f', 't', 'c')]
+uxy 1 2 2 D 20 preserving 11
+ordinary minimum by SAT 2 edits [('f', 'g', 'u'), ('f', 't', 'c')]
+uxy 1 1 2 D 16 preserving 7
+uxy 2 3 1 D 24 preserving 11
+uxy 3 1 3 D 28 preserving 13
+universal optimum at 722252242222222 7
+universal optimum at 722252342222222 7
+universal optimum at 722252342222322 7
+universal optimum at 722452325222222 7
+universal optimum at 722452325225255 7
+universal optimum at 722452344222224 7

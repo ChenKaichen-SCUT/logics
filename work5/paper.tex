@@ -1,0 +1,511 @@
+% Compile with pdflatex twice. All proofs of the main results are self-contained.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=28mm,top=27mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{marine}{HTML}{17435B}
+\definecolor{teal}{HTML}{00635E}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Semilattice repair at a prescribed associativity defect}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{marine}Semilattice repair at a prescribed defect}
+\fancyhead[R]{\small\sffamily\color{marine}Research draft}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parskip}{2pt plus 0.5pt}
+\setlength{\emergencystretch}{1.4em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\sd}{\operatorname{sdist}}
+\newcommand{\C}{\mathcal C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\sh}[2]{[#1]_{#2}}
+\newcommand{\ed}{\mathcal E}
+\newcommand{\ck}{\sqrt[3]{k}}
+\newcommand{\repo}{https://github.com/ChenKaichen-SCUT/logics/blob/fa77874ddd1047868c9fe6f213bb928173ec5d2a/work4}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\sffamily\bfseries\color{teal} FINITE ALGEBRA \enspace / \enspace RESEARCH DRAFT}\par
+\vspace{8pt}
+{\LARGE\bfseries\color{marine}Semilattice repair at a prescribed\\[4pt] associativity defect\par}
+\end{center}
+
+\begin{abstract}
+How many entries of a finite commutative idempotent operation must change
+to make it associative? If an $n$-element table has $D=o(n)$ failed
+ordered triples, then $o(n^2)$ changes suffice. At linear defect there
+are already examples that require a positive fraction of the table to
+change. More precisely, for each fixed $0<\lambda<1$ we prove uniform
+bounds of order $n\min\{k,n\}$ on the largest repair distance at
+\emph{exactly} $k$ failed ordered triples, for all sufficiently large
+$n$ and even $24\le k\le\lambda n^3$ other than $26$. Sharing six
+actions across many copies of a finite table gives the sparse examples.
+We also show that a projective Steiner quasigroup has vanishing failure
+density but remains at normalized distance at least $1/4-o(1)$ from
+every associative operation on its carrier. Both arguments are elementary.
+\end{abstract}
+
+\section{The threshold for a positive edit fraction}
+
+Let $A$ be a set of $n$ elements with a binary operation denoted by
+juxtaposition. Assume $xy=yx$ and $xx=x$. Count failures by
+\[
+ D(A)=|\{(x,y,z)\in A^3:(xy)z\ne x(yz)\}|.
+\]
+All ordered triples count, including those with repeated entries.
+A \emph{repair} is a meet-semilattice operation $\star$ on $A$.
+Write $\delta(A)$ for the minimum number of unordered pairs
+$\{x,y\}$ with $x\ne y$ and $x\star y\ne xy$. All rows may change,
+and every element of $A$ is available as an output. The corresponding
+normalized Hamming distance on the whole table is $2\delta(A)/n^2$.
+For realizable parameters put
+\[
+ g_n(k)=\max\{\delta(A): |A|=n,\ D(A)=k\}.
+\]
+
+\begin{theorem}\label{main}
+Fix $0<\lambda<1$. For all sufficiently large $n$ and every even
+$k$ with $24\le k\le\lambda n^3$ and $k\ne26$, the defining class
+is nonempty and
+\begin{equation}\label{eq:main}
+ \frac{n\min\{k,n\}}{3072}\ \le\ g_n(k)\ \le\ n\min\{k,n\}.
+\end{equation}
+For $24\le k\le(n/20)^3$ with the same parity and exception,
+the conclusion holds for every $n\ge96$.
+\end{theorem}
+
+\begin{corollary}\label{transition}
+If $D(A)=o(n)$ then $\delta(A)=o(n^2)$. There is a sequence
+with $n=20m+1$, $D=24m$ and $\delta\ge m^2$, hence
+\[
+ D/n^3=\Theta(n^{-2}),\qquad
+ \liminf_{m\to\infty}2\delta/n^2\ge 1/200 .
+\]
+\end{corollary}
+
+The lower conclusion is existential. At the very same $n$ and $D$,
+take $4m$ disjoint three-point cycles (each pair returns its winner)
+and $8m+1$ singleton blocks. Order the blocks, returning the input
+in the earlier block on cross pairs. A mixed triple evaluates to its
+unique lowest input or the product of its two lowest inputs in one
+block. Each cycle has six failures and becomes a chain after one
+reversal. The total cost is at most $4m$.
+
+\paragraph{Context.}
+The count $D$ is the index of nonassociativity. Dr\'apal, Je\v{z}ek and
+Kepka \cite[Problem 11.2(ii)]{DJK} ask for extremal numbers of associative
+triples in the commutative idempotent class. Our parameter fixes this
+count and asks for the worst distance to a semilattice. For general
+groupoids Trch \cite[Corollary 3.12]{Trch} realizes arbitrarily large
+semigroup distance with a single failed triple. That failure count
+is impossible here, since reversal pairs all failures. The fixed-defect
+analysis in \cite[Sections 3--6]{fixed} gives eventual linear growth for
+each fixed even $k\ge24$ other than $26$ and bounded distance at $26$.
+The exception in Theorem~\ref{main} concerns growth. For instance, $26$
+is realizable by taking five blocks of defect four and one of defect six.
+The proof below uses only a table described explicitly in Section~\ref{seed}.
+It needs neither fixed-defect classification nor computational lemmas.
+
+Section~\ref{ordinary} treats the separate question of proximity to
+\emph{any} semigroup. This distinction matters even for the examples
+in Corollary~\ref{transition}.
+
+\paragraph{Upper bound.}
+Let $S$ be the set of inputs appearing in failures. Its complement $C$,
+the nucleus, consists of the $c$ satisfying
+$c(xy)=(cx)y=x(cy)$ for all $x,y$. For $c,d\in C$,
+\[
+ (cd)(xy)=c(d(xy))=c((dx)y)=((cd)x)y .
+\]
+Interchanging $x,y$ gives the remaining equality. Hence $C$ is closed
+and, if nonempty, a semilattice. Keep it and put $S$ in a chain above
+it, using just a chain when $C$ is empty. This takes at most $n|S|$
+edits. A defective input multiset on two points contributes two failures.
+On three distinct points, each unequal pair among $(xy)z,(yz)x,(zx)y$
+is compared twice, giving four or six failures. Thus $|S|\le D$.
+Together with $\delta(A)\le\binom n2$ this proves the upper bound and
+the universal assertion of Corollary~\ref{transition}.
+
+\section{The local table and its shared actions}\label{seed}
+
+We reconstruct the fifteen-element table of \cite[Section 9.4]{fixed}.
+Begin with a meet-semilattice on $0,c,p,q,t,z$ with least element $0$,
+greatest element $z$, and only $c<t$ among the middle four.
+Give each of its elements $d$ its principal lower set $S_d$.
+Add $u,x,y,f,g$ with sets
+\[
+\begin{array}{c|ccccc}
+ v &u&x&y&f&g\\ \midrule
+ S_v&\{0,c\}&\{0,c,p\}&\{0,c,q\}&\{0,c,p,t\}&\{0,c,q,t\}.
+\end{array}
+\]
+Keep $z$ as identity. For $d<z$ in the old semilattice take $dv$ to be
+the greatest element of $S_d\cap S_v$. This exists, since every such
+$S_d$ is a chain. Among the five new elements put
+\[
+ xf=x,\qquad yg=y,\qquad fg=t
+\]
+and give all other distinct pairs value $u$. Impose commutativity and
+idempotence.
+
+Every product satisfies $S_{ab}=S_a\cap S_b$. This follows for mixed
+products from the lower-set rule, and for the five new elements by
+the three displayed exceptions and the intersection $\{0,c\}$ on all
+other distinct pairs. Both evaluations of a triple involving $d<z$
+are in the old semilattice, where their identical lower sets determine
+the result. The identity $z$ causes no failure.
+All pairs obey absorption, meaning $a(ab)=ab=b(ab)$. For three
+distinct new inputs omitting at least one of $f,g$, all three values
+are $u$. The sets $\{v,f,g\}$ for $v=u,x,y$ have values $u,u,c$.
+This gives twelve failures.
+
+Take the product with $\{0,1\}$ under minimum. Retain the entire
+lower level and the following four points of the upper level.
+\[
+ U=(u,1),\quad X=(x,1),\quad Y=(y,1),\quad i=(0,1).
+\]
+This subset is closed since $\{u,x,y,0\}$ is closed.
+Use the old names for the lower level and call the resulting operation
+$B$. The two bracketings always agree in the second coordinate.
+Each bad set has exactly two lifts as a set, since $f,g$ have no
+upper copies. Consequently $D(B)=24$. The nucleus is precisely
+$\C=\{0,c,p,q,t,z,i\}$, since the remaining eight points occur
+in these six bad sets. In particular $zU=u$, $zX=x$ and $zY=y$.
+
+\paragraph{Sharing the actions.}
+For integers $m,r\ge1$ take $m$ copies of $B$ with just their zeros
+identified. Let $V_a$ be the fourteen nonzero elements in copy $a$,
+written $v_a$. Set $0_a=0$ and multiply across distinct copies to $0$.
+Add disjoint sets $J_j=\{\sh d j:d\in\C\setminus\{0\}\}$,
+$1\le j\le r$, and use $\sh 0 j=0$ as a convention. Put
+\[
+ \sh d j\,\sh e\ell=\sh{de}{\min(j,\ell)},\qquad
+ \sh d j\,v_a=(dv)_a .
+\]
+Write $A_{m,r}$ for the result.
+
+\begin{lemma}\label{count}
+The order and defect of $A_{m,r}$ are $1+14m+6r$ and $24m$.
+\end{lemma}
+\begin{proof}
+The shared points with zero form the product of $\C$ and a chain
+with all zero fibres collapsed. Two shared points act successively
+on a local input by $d(ev)=(de)v$. One shared point and two local
+inputs in the same copy associate by nuclearity. With local inputs
+in two copies all final products are zero. These arguments include
+equal inputs. Zero absorbs, so only failures within a single copy
+remain.
+\end{proof}
+
+We can adjoin any disjoint tables as extra blocks. Give every pair
+between different blocks, including a block and $A_{m,r}$, product
+$0$ in the original table. Mixed triples evaluate to $0$ in both
+orders. Defects therefore add, and singleton blocks can fill unused
+places.
+
+\section{A repair may use outside values}
+
+\begin{lemma}\label{rect}
+Even after adjoining arbitrary blocks as above, every semilattice
+repair of $A_{m,r}$ costs at least $mr$.
+\end{lemma}
+\begin{proof}
+Fix a repair $\star$, and write $x\le y$ when $x\star y=x$.
+For each $(a,j)$ let $R_{aj}$ consist of the $84$ unordered pairs
+joining $V_a$ to $J_j$. These rectangles are disjoint. A rectangle is
+intact if none of its entries has changed. Write $I$ for the set of
+intact indices and $P$ for the other indices.
+
+\smallskip
+\noindent\emph{The constraints within an intact rectangle.}
+Fix $(a,j)\in I$ and suppress the local subscript $a$. For every
+point $w$ of the entire carrier define
+\[
+ \rho(w)=(\sh d j\star w)_{d=c,p,q,t,i}.
+\]
+The coordinates on the nonzero local points are known.
+\[
+\begin{array}{c|*{14}{c}}
+  &u&x&y&f&g&c&p&q&t&z&U&X&Y&i\\ \midrule
+ c&c&c&c&c&c&c&0&0&c&c&c&c&c&0\\
+ p&0&p&0&p&0&0&p&0&0&p&0&p&0&0\\
+ q&0&0&q&0&q&0&0&q&0&q&0&0&q&0\\
+ t&c&c&c&t&t&c&0&0&t&t&c&c&c&0\\
+ i&0&0&0&0&0&0&0&0&0&0&i&i&i&i
+\end{array}
+\]
+The entries of each row form a chain in the repaired order. Indeed
+$\sh p j\star c=0$ and $\sh c j\star t=c$ imply $0\le c\le t$.
+For $v=p,q,i$ the relation $\sh c j\star v=0$ gives $0\le v$.
+We have used no assumption on the repaired zero row.
+
+Each map $w\mapsto\sh d j\star w$ preserves meet by associativity,
+commutativity and idempotence. For two local inputs the output
+column is therefore the coordinatewise minimum. For the five pairs
+\[
+ \{U,X\},\quad\{U,Y\},\quad\{x,f\},\quad\{y,g\},\quad\{f,g\}
+\]
+these minima are the columns of $U,U,x,y,t$, respectively.
+Each target column occurs only once among the fourteen columns.
+The columns of $u$ and $c$ coincide, which causes no ambiguity here.
+
+If all five outputs belonged to $V_a$, the first two would give
+$U\le X,Y$. Meeting with $\sh z j$ gives $u\le x,y$. The remaining
+three imply $x\le f$, $y\le g$ and $f\star g=t$, so $u\le t$.
+But $\sh t j\star t=t$ forces $t\le\sh t j$, contradicting
+$\sh t j\star u=c\ne u$.
+
+\smallskip
+\noindent\emph{An outside value forces two edits.}
+Choose one of the five outputs $w\notin V_a$ for each intact
+rectangle. Restoring subscripts, the minima above give
+\[
+ \sh c j\star w=c_a,\qquad \sh t j\star w\in\{c_a,t_a\}.
+\]
+Neither result was possible at that address. An input $w$ in another
+copy gave zero or a point of that copy. A shared input gave a shared
+point or zero, and $w=0$ or a point of an extra block gave zero.
+The two addresses are distinct, and neither is diagonal, since a
+shared point squared cannot equal a nonzero local point.
+
+\smallskip
+\noindent\emph{Counting unordered addresses.}
+Let $\ed$ be the set of all edits, let
+$e_R=|\ed\cap R|$ for each damaged rectangle, and let
+$e_0=|\ed\setminus\bigcup R_{aj}|$.
+For each intact index record just the two edits selected above.
+Let $b_R$ count records in $R$ with multiplicity and $b_0$ the
+records outside the rectangles. An address in $R$ has only one
+shared endpoint, which determines $j$. Its new output determines the
+requesting copy $a$. Hence $b_R\le e_R$. If $b_R>0$, then $w$ belongs
+to another local copy, so both edits for that request occur in $R$
+and $e_R\ge2$. If $b_R=0$, still $e_R\ge1$. Thus
+\[
+ b_R\le 2(e_R-1).
+\]
+Outside all rectangles each of the at most two shared endpoints can
+account for at most one record, again by the new output. Hence $b_0\le2e_0$.
+It follows that
+\[
+  2|I|=b_0+\sum_{R\ {\rm damaged}}b_R
+  \le 2e_0+2\sum_{R\ {\rm damaged}}(e_R-1)
+  =2(|\ed|-|P|).
+\]
+This proves $|\ed|\ge |I|+|P|=mr$.
+\end{proof}
+
+Taking $m=r$ proves the remaining assertion of Corollary~\ref{transition}.
+
+\section{Realizing an exact defect}
+
+\begin{lemma}\label{fill}
+For $q=0$ or even $q\ge4$ one can add blocks of total defect $q$
+using at most $6\lceil(q/6)^{1/3}\rceil+7$ additional points in
+the presence of a common absorbing zero.
+\end{lemma}
+\begin{proof}
+For zero use no blocks. Otherwise write $q=4a+6b$ with $a=0,2,1$
+according as $q$ is $0,2,4$ modulo $6$. Here $b\ge0$, since the
+first admissible residue-two case is $8$. Use $a$ disjoint copies
+of the three-element table on local labels $A,B,C$ with
+$AB=A$, $AC=B$, $BC=C$. Only $AC$ fails absorption, at both ends,
+and the three distinct inputs give $B$ in every bracketing. Each
+copy costs three points and contributes four failures.
+
+If $b>0$, let $h=\lceil b^{1/3}\rceil$ and divide to obtain
+$b=b_2h^2+b_1h+b_0$, with $b_2\le h$ and $0\le b_1,b_0<h$.
+This includes $b=h=1$. Take blocks with the following part sizes,
+omitting any block with an empty part,
+\[
+ (h,h,b_2),\qquad(h,1,b_1),\qquad(1,1,b_0).
+\]
+Within each part return the earlier input in a fixed total order.
+Between parts let the first part beat the second, the second beat the
+third, and the third beat the first, returning the winner. A triple
+meeting at most two parts sees a total order, even with repetitions.
+On three different parts the outer single input wins each time.
+The six orders all fail, giving $6b$ failures in total.
+The three blocks have at most $3h,2h,h+1$ points respectively.
+With the first $3a\le6$ points this gives the bound.
+\end{proof}
+
+\paragraph{Sparse range.}
+Suppose $n\ge96$ and $k\le(n/20)^3$ under the hypotheses of
+Theorem~\ref{main}. Put
+\[
+ t=\min\{k,n\},\qquad m=\max\{1,\lfloor t/48\rfloor\},
+ \qquad r=\lfloor n/16\rfloor .
+\]
+If $m=1$, $q=k-24m$ is zero or even and at least four by the
+exception at $26$. Otherwise $q\ge k/2$. Since $m\le n/48$,
+$A_{m,r}$ has at most $1+2n/3$ points. The blocks for $q$ need at
+most $6^{2/3}n/20+13\le n/6+13$ more. The sum is at most $n$.
+Add singletons to obtain exactly $n$ points and $k$ failures.
+As $m\ge t/96$ and $r\ge n/32$, Lemma~\ref{rect} gives
+$\delta\ge nt/3072$.
+
+\paragraph{Dense range.}
+Suppose $(n/20)^3<k\le\lambda n^3$. Take $s$ to be the largest odd
+integer at most $\ck$. On $\mathbb Z/s\mathbb Z$ use the midpoint
+operation $xy=(x+y)/2$. Since $2$ and $4$ are units even at odd
+composite moduli,
+\[
+ (xy)z-x(yz)=(z-x)/4,\qquad D=s^3-s^2.
+\]
+For sufficiently large $n$ we have $s\ge3$. The even remainder
+$q=k-s^3+s^2$ is at least $s^2$, so the problematic value two
+cannot occur. In fact $\ck-s<2$ gives $q\le7k^{2/3}$.
+Allowing a fresh zero, the midpoint block and Lemma~\ref{fill}
+require at most
+\[
+ \ck+8k^{2/9}+14\ \le\ \lambda^{1/3}n+8n^{2/3}+14\ \le\ n
+\]
+for all sufficiently large $n$ depending only on $\lambda$.
+Fill any remaining places with singleton blocks.
+
+Let a repair retain a distinct midpoint pair $\{x,y\}$, and put
+$v=(x+y)/2$. Then $v$ differs from both endpoints and is below both
+in the repaired order. The pairs $\{x,v\},\{y,v\}$ must now return
+$v$, whereas neither midpoint did. No changed pair can be required
+twice. Its new value identifies the endpoint $v$, and its other
+endpoint $x$ recovers the requesting pair via $y=2v-x$. This argument
+uses only the retained pairs and remains valid with arbitrary exterior
+outputs elsewhere. Thus at most a third of the $\binom s2$ internal
+pairs survive. For $n\ge160$ we have $s-1> n/20-3\ge n/32$.
+Consequently $\delta\ge s(s-1)/3\ge n^2/3072$.
+This completes the proof of Theorem~\ref{main}. \hfill$\square$
+
+The uniform estimate does not address sequences with $k/n^3\to1$.
+In that regime the order available for prescribing a remainder may
+be smaller than the cost of the auxiliary blocks.
+
+\clearpage
+\section{Distance to arbitrary semigroups}\label{ordinary}
+
+Now write $\sd(A)$ for the minimum number of \emph{ordered} entries
+to change to get any associative operation on the same set, including
+changes on the diagonal. We have $\sd(A)\le2\delta(A)$.
+For $A_{m,r}$ itself there is a much cheaper repair in this model.
+Replace every product within each $V_a$ by $0$, including the squares.
+With at least two local inputs all bracketings end in zero, and with
+one the composition of shared actions is unchanged. The shared points
+and zero still form a semilattice. This gives $\sd(A_{m,r})\le196m$.
+
+Question (8) in Section 14 of the Equational Theories Project
+\cite{ETP} asks about perturbing a table that satisfies a law on
+most assignments. For associativity, fix the carrier and use
+normalized Hamming distance. Under these conventions the following
+example gives a negative answer even with commutative idempotent inputs.
+
+\begin{lemma}\label{rows}
+Let $Q$ be a proper subset of a finite group $G$, with $n=|Q|>|G|/2$.
+For an associative operation $\star$ on $Q$ let
+$E=|\{(a,x)\in Q^2:a\star x\ne ax\}|$, comparing values in $G$.
+Then $4E\ge n(2n-|G|)$.
+\end{lemma}
+\begin{proof}
+Let $e_a$ be the error count in row $a$. For each $v\in G$ there are
+at least $2n-|G|$ representations $v=ab$ with $a,b\in Q$, by
+intersecting $Q$ with $vQ^{-1}$. No first factor or second factor
+occurs twice in its respective position. Thus some representation has
+$e_a+e_b\le 2E/(2n-|G|)$.
+
+The row of $a\star b$ agrees with the translation $x\mapsto vx$ on
+$Q$ except at most $e_a+e_b$ times. Indeed,
+$(a\star b)\star x=a\star(b\star x)$. Outside the $e_b$ errors,
+the values $b\star x=bx$ are distinct elements of $Q$, so at most
+$e_a$ encounter an error in the next row. This estimate requires
+no agreement at $(a,b)$ itself. Choose one such row for each $v$.
+Since $|G|>n$, two different translations are assigned the same row.
+They disagree everywhere on $Q$, so $n\le4E/(2n-|G|)$.
+\end{proof}
+
+\begin{theorem}\label{steiner}
+For $d\ge2$, the projective Steiner quasigroup $Q$ of order
+$n=2^d-1$ satisfies
+\[
+ D(Q)=3n(n-1),\qquad \sd(Q)\ge n(n-5)/4 .
+\]
+Thus $D(Q)/n^3\to0$ while $\liminf\sd(Q)/n^2\ge1/4$.
+\end{theorem}
+\begin{proof}
+In the standard construction \cite[Section 3]{Steiner} take
+$G=\F_2^d$, $Q=G\setminus\{0\}$, with $xx=x$ and $xy=x+y$
+for distinct points. Each row fixes its label and interchanges the
+remaining points in pairs. The repeated-input failures are precisely
+$x=y\ne z$ and $x\ne y=z$, giving $2n(n-1)$. On distinct inputs
+both bracketings give $x+y+z$ unless $x+y=z$, when the two results
+are $z$ and $x$. This contributes $n(n-1)$ more.
+
+In Lemma~\ref{rows} the translation by zero has $n$ representations
+and every other translation has $n-1$. The resulting error count
+$E\ge n(n-1)/4$ includes every diagonal cell, since the group square
+is zero. Comparison with the idempotent operation removes at most
+$n$ errors, proving the assertion.
+\end{proof}
+
+\paragraph{Scope.}
+The fixed carrier is essential to the last proof. Restoring the one
+missing point and changing the old squares recovers the group table.
+Dr\'apal's estimate for quasigroups \cite{Drapal} bounds the distance
+to a group when $0<D<3n^2/32$. Theorem~\ref{steiner} lies outside that
+range and allows every semigroup as a target. Gowers and Long
+\cite{GL} study agreement of parts of multiplication tables with
+metric groups under separate injectivity. Property testing of group
+classes also distinguishes table substitutions from row and column
+insertions or deletions \cite[Definition 3]{LY}. The result here
+concerns the relation between a failure proportion and distance.
+It does not give a lower bound for general query algorithms.
+One remaining quantitative question is whether $o(n^2)$ failures
+always allow $o(n^2)$ ordered changes to an arbitrary semigroup
+for commutative idempotent inputs.
+
+\clearpage
+\begin{thebibliography}{10}\normalsize
+\setlength{\itemsep}{6pt}
+\bibitem{ETP} M. Bolan et al.,
+\href{https://arxiv.org/pdf/2512.07087\#page=65}{The Equational
+Theories Project: Advancing Collaborative Mathematical Research at Scale},
+arXiv:2512.07087, Section 14, question (8).
+
+\bibitem{Steiner} D. M. Donovan, T. S. Griggs, T. A. McCourt,
+J. Opr\v{s}al and D. Stanovsk\'y,
+\href{https://doi.org/10.4153/CMB-2015-053-2}{Distributive and
+anti-distributive Mendelsohn triple systems},
+\emph{Canad. Math. Bull.} \textbf{59} (2016), 36--49.
+
+\bibitem{Drapal} A. Dr\'apal,
+\href{https://doi.org/10.1016/0012-365X(83)90189-9}{On quasigroups
+rich in associative triples},
+\emph{Discrete Math.} \textbf{44} (1983), 251--265.
+
+\bibitem{DJK} A. Dr\'apal, J. Je\v{z}ek and T. Kepka,
+\href{https://dml.cz/handle/10338.dmlcz/142684}{Groupoids and the
+associative law IX. (Associative triples in some classes of groupoids)},
+\emph{Acta Univ. Carolin. Math. Phys.} \textbf{38} (1997), no. 1, 39--52.
+
+\bibitem{GL} W. T. Gowers and J. Long,
+\href{https://doi.org/10.1007/s00039-020-00553-1}{Partial associativity
+and rough approximate groups},
+\emph{Geom. Funct. Anal.} \textbf{30} (2020), 1583--1647.
+
+\bibitem{LY} F. Le Gall and Y. Yoshida,
+\href{https://arxiv.org/abs/1105.1842}{Property testing for cyclic
+groups and beyond}, arXiv:1105.1842 (2011).
+
+\bibitem{Trch} M. Trch,
+\href{https://dml.cz/handle/10338.dmlcz/142781}{Groupoids and the
+associative law IIIA. (Primitive extensions of SH-groupoids and their
+semigroup distances)}, \emph{Acta Univ. Carolin. Math. Phys.}
+\textbf{50} (2009), no. 1, 73--82.
+
+\bibitem{fixed}
+\href{\repo/paper.pdf}{Fixed-defect companion manuscript}, project
+revision \texttt{fa77874}, Sections 3--6 and 9.4.
+The \href{\repo/table15.tsv}{fifteen-element table} is included there.
+\end{thebibliography}
+\end{document}

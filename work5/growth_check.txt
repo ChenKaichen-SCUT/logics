@@ -1,0 +1,16 @@
+seed matches all 225 cells. D=12,24. columns {'u': 'c00c0', 'x': 'cp0c0', 'y': 'c0qc0', 'f': 'cp0t0', 'g': 'c0qt0', 'c': 'c00c0', 'p': '0p000', 'q': '00q00', 't': 'c00t0', 'z': 'cpqt0', 'U': 'c00ci', 'X': 'cp0ci', 'Y': 'c0qci', 'i': '0000i'}
+m r pad 1 1 0 n 21 relaxation UNSAT at 0 unbounded SAT
+m r pad 1 2 1 n 31 relaxation UNSAT at 1 unbounded SAT
+m r pad 2 1 1 n 39 relaxation UNSAT at 1 unbounded SAT
+m r pad 2 2 1 n 45 relaxation UNSAT at 3 unbounded SAT
+m r pad 3 2 0 n 55 relaxation UNSAT at 5 unbounded SAT
+filler q=0 and even 4..20000. cyclic sizes 1..5. sparse n=96..300. odd midpoint 3..49.
+Steiner d=2..7. composition inequality for all 113 labelled semigroups on three points.
+translation lemma C3 subset/operation tests 24
+translation lemma C4 subset/operation tests 48
+translation lemma C5 subset/operation tests 200
+translation lemma C6 subset/operation tests 360
+translation lemma C7 subset/operation tests 1148
+translation lemma C8 subset/operation tests 2016
+translation lemma K4 subset/operation tests 48
+translation lemma S3 subset/operation tests 360

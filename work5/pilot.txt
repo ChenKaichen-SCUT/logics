@@ -1,0 +1,8 @@
+unrestricted n 1 labelled 1 isolation tests 0
+active slots 1 all labelled fillings 1 D=16 fully active 0 fixed patterns checked 0
+unrestricted n 2 labelled 2 isolation tests 0
+active slots 2 all labelled fillings 4 D=16 fully active 0 fixed patterns checked 0
+unrestricted n 3 labelled 27 isolation tests 5
+active slots 3 all labelled fillings 125 D=16 fully active 0 fixed patterns checked 2
+unrestricted n 4 labelled 4096 isolation tests 76
+active slots 4 all labelled fillings 46656 D=16 fully active 1464 fixed patterns checked 213

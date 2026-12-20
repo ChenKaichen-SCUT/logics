@@ -1,0 +1,48 @@
+\documentclass[UTF8,zihao=-4,fontset=fandol,a4paper]{ctexart}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,geometry,xcolor}
+\geometry{left=19mm,right=19mm,top=18mm,bottom=16mm}
+\definecolor{navy}{HTML}{123951}
+\definecolor{deep}{HTML}{00685F}
+\usepackage{hyperref}
+\hypersetup{pdftitle={第五轮研究结论与证明依赖},colorlinks=true,urlcolor=deep}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\large\bfseries\color{navy}#1}\par}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}{>{\raggedright\arraybackslash}X}
+\newcommand{\tagg}[1]{\leavevmode{\color{deep}\bfseries #1}}
+\begin{document}
+{\small\color{deep}\bfseries 有限代数 \quad / \quad 第五轮研究 \hfill 结论与证明依赖 \quad 1 / 1}\par
+{\color{deep}\hrule height 0.75pt}
+\vspace{9pt}
+{\LARGE\bfseries\color{navy}线性量级的结合失败可能带来二次修复代价}\par
+输入交换、幂等。$D$ 计有序失败，含重复。$\delta$ 在原集上修成半格，按非对角无序对计费。$g_n(k)$ 固定阶数和恰好 $k$ 个失败取最坏值，$g(k)$ 再对阶数取上确界。
+\head{精确缺陷下的增长}
+固定 $0<\lambda<1$。对充分大的 $n$ 和每个偶数 $24\le k\le\lambda n^3$ 且 $k\ne26$，所需表存在且
+\[
+ \color{deep}\boxed{\displaystyle\frac{n\min(k,n)}{3072}\le g_n(k)\le n\min(k,n)} .
+\]
+\noindent $D=o(n)$ 保证 $\delta=o(n^2)$。在同样的 $n=20m+1,\ D=24m$ 下，一族 $\delta\ge m^2$，另一族 $\delta\le 4m$。前者的归一化编辑比例下极限至少为 $1/200$。
+\head{证据和依赖}
+\begingroup\small
+\renewcommand{\arraystretch}{1.38}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{40mm} L{34mm} R@{}}
+\toprule
+\bfseries 结论 &\bfseries 证明性质 &\bfseries 核心依据和适用范围\\
+\midrule
+增长及精确补齐 & \tagg{纯数学} & 十五元表、共享核作用、无序格计费及中点表。无需有限分类或十五元最小性。\\
+任意半群目标的反例 & \tagg{纯数学} & $n=2^d-1$，射影 Steiner 拟群的 $D=3n(n-1)$。用行复合与平移计数得固定载体的有序格距离至少为 $n(n-5)/4$。\\
+加权复制与放大 & \tagg{纯数学} & $g(16)\ge7,\ g(20)\ge11,\ g(22)\ge8,\ g(26)\ge12$。所用的两张复制表自身普通距离均为 $2$。\\
+$g(16)=\max(7,C_{16})$ & \tagg{依赖旧有限引理} & 核投影和最坏扩张定理。静态核对八缺陷的 194 条标记及七个四标签行。\\
+$C_{16}=g(16)=7$ & \tagg{计算机辅助} & 结构引理处理 86 种形状。余下 1428 种有 9535 个块同构类，逐项核验证书并用 SAT 排漏。七对下界及 69 元见证另有纸证。\\
+小阶反驳检查 & 仅作证据 & 共享层偏序松弛试至 55 元，复制与孤立消元均有小阶对照。一般结论由相应证明给出。\\
+线性缺陷一律远 & 已反驳 & 三元循环的有序和给出上文同阶、同缺陷的近例。\\
+极稠密区间 & 未决 & 尚未处理 $k/n^3\to1$ 的统一精确实现及最坏距离。\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\head{阅读建议}
+$C_{16}$ 表示十六缺陷块的最短通用证书长度的最大值。增长定理与两个修复目标适合独立成篇。十六缺陷分类属于固定参数研究。计算部分没有证明助手形式化，文献查新不构成优先权认定。详见同目录英文稿、审查记录与复现说明。
+\end{document}

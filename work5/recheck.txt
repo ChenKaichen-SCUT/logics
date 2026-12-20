@@ -1,0 +1,22 @@
+growth_check.txt matches
+reduction.txt matches
+shapes16.txt matches
+pilot.txt matches
+C++ 1428 shapes, 37813454 nodes, 110091 fixed-pattern tables
+certify16.txt matches
+verify16.txt matches
+copies.txt matches
+witness.txt matches
+cert16.tsv matches
+copy16_failures.tsv matches
+copy16_fixed.tsv matches
+copy16_table.tsv matches
+copy20_failures.tsv matches
+copy20_fixed.tsv matches
+copy20_table.tsv matches
+counts16.tsv matches
+patterns16.tsv matches
+witness69_failures.tsv matches
+witness69_fixed.tsv matches
+witness69_table.tsv matches
+Isolated round-five rebuild passed.

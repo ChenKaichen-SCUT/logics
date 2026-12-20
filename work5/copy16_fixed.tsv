@@ -1,0 +1,13 @@
+*	u	x	y	f	g	0	c	p	q	t	z	u_1
+u	u	u	u	u	u	0	c	0	0	c	u	u
+x	u	x	u	x	u	0	c	p	0	c	x	u
+y	u	u	y	u	y	0	c	0	q	c	y	u
+f	u	x	u	f	u	0	c	p	0	c	f	u
+g	u	u	y	u	g	0	c	0	q	t	g	u
+0	0	0	0	0	0	0	0	0	0	0	0	0
+c	c	c	c	c	c	0	c	0	0	c	c	c
+p	0	p	0	p	0	0	0	p	0	0	p	0
+q	0	0	q	0	q	0	0	0	q	0	q	0
+t	c	c	c	c	t	0	c	0	0	t	t	c
+z	u	x	y	f	g	0	c	p	q	t	z	u
+u_1	u	u	u	u	u	0	c	0	0	c	u	u_1

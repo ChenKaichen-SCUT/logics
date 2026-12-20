@@ -1,0 +1,19 @@
+image 4 unweighted 6 one heavy w=2,3,... [4, 4, 4]
+image 6 unweighted 3 one heavy w=2,3,... [3, 3]
+image 8 unweighted 4 one heavy w=2,3,... [5, 6]
+image 10 unweighted 3 one heavy w=2,3,... [4]
+image 12 unweighted 6 one heavy w=2,3,... special argument
+image 14 unweighted 3 one heavy w=2,3,... []
+static D=8 triples of marks 194 lengths [(1, 12), (2, 182)]
+relative to 41 stored representatives, possible pairs of marks [('four', 16), ('mark', 113)]
+per augmented choice, original cost [(1, 12), (2, 74), (3, 182), (4, 120)]
+000005 01 02 12
+000015 01 02 12
+000115 01 02 12
+005015 02 01 12
+005152 01 02 12
+005533 03 01 13
+023555 23 02 03
+D=12 exceptional changes 13 24 12 03 02 costs at u,x,y [7, 7, 8]
+D=12 exceptional changes 24 13 12 04 01 costs at u,x,y [7, 8, 7]
+D=16 tight block f,g,u,U,y,x 722252242222222. Seven edits checked.
